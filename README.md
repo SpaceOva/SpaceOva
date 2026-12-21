@@ -22,7 +22,7 @@ SpaceOva is a personal creator website for Aban Ahmed Mohamed, built around a co
 
 ## Development status
 
-Repository initialized. Frontend integration, administrator authentication, and deployment configuration are tracked as upcoming implementation work.
+V1.8 frontend foundation committed: responsive home and projects pages, Arabic/English switching, dark/light themes, and Supabase-backed published-project loading. Browser verification, administrator provisioning, and GitHub Pages deployment remain pending.
 
 ## Security
 
