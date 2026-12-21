@@ -42,4 +42,4 @@ Adjust the relative import path according to the importing file's directory.
 
 ## Deployment status
 
-The first frontend foundation is now present: `index.html`, `projects.html`, `css/styles.css`, `js/app.js`, and `js/projects.js`. Both public pages import the existing Supabase singleton and request published project records from `public.projects`. The admin account has not yet been provisioned, and GitHub Pages has not yet been configured or verified. Browser-level integration and live database behavior still need testing.
+The first frontend foundation is now present: `index.html`, `projects.html`, `css/styles.css`, `js/app.js`, and `js/projects.js`. Both public pages import the existing Supabase singleton and request published project records from `public.projects`. The private admin sign-in and dashboard have been added. GitHub Pages deployment is configured through `.github/workflows/pages.yml`; the first workflow run must complete before the public URL can be considered live. The administrator identity must still be provisioned in Supabase Auth with `app_metadata.role = admin`. Browser-level integration and live database behavior still need testing.
