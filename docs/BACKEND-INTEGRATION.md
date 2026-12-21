@@ -42,4 +42,4 @@ Adjust the relative import path according to the importing file's directory.
 
 ## Deployment status
 
-This repository currently contains the project README and the backend client foundation only. The website pages have not yet been uploaded, the admin account has not yet been provisioned, and GitHub Pages has not yet been configured or verified.
+The first frontend foundation is now present: `index.html`, `projects.html`, `css/styles.css`, `js/app.js`, and `js/projects.js`. Both public pages import the existing Supabase singleton and request published project records from `public.projects`. The admin account has not yet been provisioned, and GitHub Pages has not yet been configured or verified. Browser-level integration and live database behavior still need testing.
