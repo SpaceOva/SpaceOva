@@ -11,4 +11,4 @@ npm install
 npm run typecheck
 ```
 
-The starter is intentionally small and does not change the production website yet.
+The shared production navigation source is maintained at `../../../js/navigation.ts`. GitHub Actions compiles it into `js/navigation.js` during the Pages deployment. Keep edits in the TypeScript source; the generated JavaScript file is a build output.
