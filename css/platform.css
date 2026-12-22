@@ -94,3 +94,38 @@ body:not(.light){--platform-panel:rgba(18,27,45,.82);--platform-line:rgba(148,16
 .member-social-actions .platform-button{padding:9px 14px;font-size:11px}
 .member-social-actions .platform-button.secondary{background:transparent;color:var(--platform-muted);border:1px solid var(--platform-line)}
 @media(max-width:480px){.member-social-actions{gap:8px}}
+
+
+/* SPACEOVA V6 — private direct messages */
+.messages-shell{display:grid;grid-template-columns:minmax(245px,.78fr) minmax(0,1.5fr);gap:18px;min-height:560px}
+.messages-sidebar,.messages-chat{min-width:0;display:flex;flex-direction:column}
+.messages-search{width:100%;box-sizing:border-box;border:1px solid var(--platform-line);border-radius:11px;padding:11px 12px;background:rgba(127,145,175,.07);color:var(--platform-text);font:inherit;font-size:12px;outline:none;margin:0 0 12px}
+.messages-search:focus,.messages-compose textarea:focus{border-color:var(--platform-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--platform-accent) 14%,transparent)}
+.messages-list{display:grid;gap:7px;overflow:auto;max-height:480px}
+.messages-conversation{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid transparent;border-radius:13px;padding:10px;background:transparent;color:var(--platform-text);cursor:pointer}
+.messages-conversation:hover,.messages-conversation.is-active{background:rgba(127,145,175,.09);border-color:var(--platform-line)}
+.messages-person-avatar{width:39px;height:39px;flex:none;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#526df5,#9a72ed);color:#fff;font-weight:800}
+.messages-person-avatar img{width:100%;height:100%;object-fit:cover}
+.messages-person-copy{min-width:0;flex:1;display:grid;gap:4px}
+.messages-person-copy strong{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.messages-person-copy small{font-size:10px;color:var(--platform-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.messages-unread{min-width:18px;height:18px;border-radius:999px;background:var(--platform-accent);color:white;font-size:10px;display:grid;place-items:center}
+.messages-chat-head{display:flex;align-items:center;gap:11px;padding-bottom:14px;border-bottom:1px solid var(--platform-line)}
+.messages-chat-head h2{font:650 17px 'Space Grotesk';margin:0}
+.messages-chat-head p{font-size:10px;color:var(--platform-muted);margin:4px 0 0}
+.messages-chat-body{display:flex;flex-direction:column;gap:9px;overflow:auto;min-height:300px;max-height:440px;padding:16px 2px}
+.messages-bubble{max-width:min(78%,480px);align-self:flex-start;padding:10px 13px;border:1px solid var(--platform-line);border-radius:15px 15px 15px 4px;background:rgba(127,145,175,.09);overflow-wrap:anywhere}
+.messages-bubble.mine{align-self:flex-end;border-color:color-mix(in srgb,var(--platform-accent) 25%,var(--platform-line));background:color-mix(in srgb,var(--platform-accent) 10%,transparent);border-radius:15px 15px 4px 15px}
+.messages-bubble p{white-space:pre-wrap;line-height:1.55;font-size:12px;margin:0}
+.messages-bubble small{display:block;text-align:right;color:var(--platform-muted);font-size:9px;margin-top:6px}
+.messages-compose{display:flex;align-items:flex-end;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--platform-line)}
+.messages-compose textarea{flex:1;min-width:0;resize:vertical;max-height:130px;border:1px solid var(--platform-line);border-radius:12px;background:rgba(127,145,175,.07);color:var(--platform-text);padding:11px 12px;font:inherit;font-size:12px;line-height:1.5;outline:none}
+.messages-compose button{white-space:nowrap}
+.messages-empty{margin:auto;text-align:center;color:var(--platform-muted);font-size:12px;line-height:1.7;padding:28px 12px}
+.messages-directory{margin-top:14px;padding-top:14px;border-top:1px solid var(--platform-line)}
+.messages-directory h3{font:600 12px 'Space Grotesk';margin:0 0 9px}
+.messages-directory-list{display:grid;gap:6px}
+.messages-directory-item{display:flex;align-items:center;gap:8px;padding:7px 2px}
+.messages-directory-item .messages-person-copy{flex:1}
+.messages-directory-item button{border:1px solid var(--platform-line);border-radius:999px;background:transparent;color:var(--platform-accent);font-size:10px;padding:6px 9px;cursor:pointer}
+@media(max-width:760px){.messages-shell{grid-template-columns:1fr;min-height:0}.messages-list{max-height:250px}.messages-chat-body{min-height:260px;max-height:55vh}.messages-chat{min-height:470px}.messages-sidebar{order:0}.messages-chat{order:1}}
