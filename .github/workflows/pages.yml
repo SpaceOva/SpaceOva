@@ -61,6 +61,41 @@ jobs:
           for file in js/*.js admin/*.js; do
             node --check --input-type=module < "$file"
           done
+      - name: Validate technology lab starters
+        run: |
+          python - <<'PY'
+          import ast
+          import json
+          from pathlib import Path
+
+          required = [
+              "tech-stack/README.md",
+              "tech-stack/architecture.md",
+              "tech-stack/frontend/typescript/src/index.ts",
+              "tech-stack/backend/nodejs/src/server.ts",
+              "tech-stack/data/sql/examples.sql",
+              "tech-stack/automation/python/main.py",
+              "tech-stack/services/ruby/hello.rb",
+              "tech-stack/services/php/index.php",
+              "tech-stack/services/java/Main.java",
+              "tech-stack/services/cpp/main.cpp",
+              "tech-stack/services/csharp/Program.cs",
+              "tech-stack/ui-ux/tokens.css",
+          ]
+          missing = [path for path in required if not Path(path).is_file()]
+          if missing:
+              raise SystemExit("Missing technology lab files:\n" + "\n".join(missing))
+
+          ast.parse(Path("tech-stack/automation/python/main.py").read_text(encoding="utf-8"))
+          for path in (
+              "tech-stack/frontend/typescript/package.json",
+              "tech-stack/backend/nodejs/package.json",
+              "tech-stack/frontend/typescript/tsconfig.json",
+              "tech-stack/backend/nodejs/tsconfig.json",
+          ):
+              json.loads(Path(path).read_text(encoding="utf-8"))
+          print("Technology lab structure and starter metadata are valid.")
+          PY
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
