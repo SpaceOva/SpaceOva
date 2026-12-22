@@ -129,6 +129,9 @@ async function handleImageChange(input, type) {
     const { data, error } = await supabase.auth.updateUser({ data: { [key]: url } });
     if (error) throw error;
     currentUser = data.user;
+    const profilePatch = type === "avatar" ? { avatar_url: url } : { cover_url: url };
+    const { error: profileError } = await supabase.from("member_profiles").update({ ...profilePatch, updated_at: new Date().toISOString() }).eq("user_id", currentUser.id);
+    if (profileError) throw profileError;
     if (type === "avatar") {
       pendingAvatarUrl = url;
       const name = nameInput.value.trim() || heading.textContent;
@@ -177,6 +180,8 @@ form.addEventListener("submit", async event => {
   saveButton.disabled = false;
   if (error) { showMessage(error.message || "Your changes could not be saved.", true); return; }
   displayUser(data.user);
+  const { error: publicProfileError } = await supabase.from("member_profiles").update({ display_name: displayName, bio: bioInput.value.trim(), avatar_url: pendingAvatarUrl || null, cover_url: pendingCoverUrl || null, social_links: socials, updated_at: new Date().toISOString() }).eq("user_id", data.user.id);
+  if (publicProfileError) { showMessage("Your account profile was saved, but public profile sync failed: " + publicProfileError.message, true); return; }
   form.hidden = true;
   showMessage("Your profile has been updated.");
 });
