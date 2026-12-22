@@ -11,3 +11,17 @@ body:not(.light){--platform-panel:rgba(18,27,45,.82);--platform-line:rgba(148,16
 @media(prefers-reduced-motion:reduce){.platform-button{transition:none}.platform-button:hover{transform:none}}
 
 .member-hero{display:flex;align-items:center;gap:24px;padding:32px;margin:25px 0}.member-hero .community-avatar{width:92px;height:92px;font-size:30px}.member-hero h1{font:700 clamp(36px,5vw,58px)/1.1 'Space Grotesk';margin:10px 0}.member-hero h1 span{color:var(--platform-accent)}.member-bio{color:var(--platform-muted);line-height:1.7;max-width:650px}.member-section{margin:32px 0}.member-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.member-project{border:1px solid var(--platform-line);background:var(--platform-panel);border-radius:16px;padding:18px}.member-project h3{font-size:16px;margin:10px 0}.member-project p{font-size:13px;color:var(--platform-muted);line-height:1.6}.member-card a{color:inherit;text-decoration:none}.member-card:hover{border-color:var(--platform-accent)}@media(max-width:680px){.member-hero{align-items:flex-start;flex-direction:column;padding:22px}.member-project-grid{grid-template-columns:1fr}}
+
+/* Community inline post editing */
+.community-post-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.community-post-edit,.community-post-delete{border:0;background:transparent;color:var(--platform-accent);cursor:pointer;font:600 12px 'DM Sans',sans-serif;padding:7px 9px;border-radius:8px}
+.community-post-edit:hover{background:color-mix(in srgb,var(--platform-accent) 10%,transparent)}
+.community-post-delete{color:#dc6675}
+.community-edit-form{display:grid;gap:10px;margin:14px 0 4px;padding:14px;border:1px solid var(--platform-line);border-radius:13px;background:rgba(127,145,175,.06)}
+.community-edit-form[hidden]{display:none}
+.community-edit-form label{font-size:12px}
+.community-edit-form textarea{width:100%;min-width:0;resize:vertical;border:1px solid var(--platform-line);border-radius:10px;background:var(--platform-panel);color:var(--platform-text);padding:12px;font:inherit;line-height:1.6;outline:none}
+.community-edit-form textarea:focus{border-color:var(--platform-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--platform-accent) 18%,transparent)}
+.community-edit-actions{display:flex;flex-wrap:wrap;gap:8px}
+.community-edit-actions .platform-button{font-size:12px}
+@media(max-width:480px){.community-post-head{align-items:flex-start}.community-post-actions{gap:3px}.community-post-edit,.community-post-delete{padding:6px}}
