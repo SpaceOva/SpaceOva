@@ -139,3 +139,16 @@ body:not(.light){--platform-panel:rgba(18,27,45,.82);--platform-line:rgba(148,16
 .messages-compose textarea{min-height:48px}
 @media(max-width:760px){.messages-head-counts{justify-content:flex-start}.messages-chat-body{scroll-behavior:smooth}.messages-compose{position:sticky;bottom:0;background:var(--platform-panel);padding-bottom:env(safe-area-inset-bottom)}}
 @media(prefers-reduced-motion:reduce){.messages-chat-body{scroll-behavior:auto}}
+
+/* 2027 SpaceOva platform visual language */
+body:not(.nova-home){background:radial-gradient(ellipse at 85% 0%,rgba(124,245,223,.09),transparent 30%),radial-gradient(ellipse at 0% 80%,rgba(213,255,112,.045),transparent 32%),#080d13!important;color:#eef5f3!important}
+body:not(.nova-home) .platform-wrap,body:not(.nova-home) .so-dashboard{color:#eef5f3!important}
+body:not(.nova-home) .platform-hero p,body:not(.nova-home) .platform-muted{color:#9baab3!important}
+body:not(.nova-home) .platform-panel-head h2,body:not(.nova-home) .messages-chat-head h2{color:#eef5f3}
+body:not(.nova-home) .panel,body:not(.nova-home) .so-dash-panel,body:not(.nova-home) .so-dash-stat{background:rgba(14,23,30,.88)!important;border:1px solid rgba(181,220,219,.14)!important;border-radius:17px!important;color:#eef5f3!important}
+body:not(.nova-home) .platform-wrap .platform-button{background:#7cf5df!important;color:#081411!important;border-radius:5px!important}
+body:not(.nova-home) .platform-wrap input,body:not(.nova-home) .platform-wrap textarea,body:not(.nova-home) .platform-wrap select,body:not(.nova-home) .so-dash-task-form input,body:not(.nova-home) .so-dash-note-form textarea{background:#0a1319!important;color:#eef5f3!important;border-color:#29413f!important}
+body:not(.nova-home) .messages-conversation,body:not(.nova-home) .messages-directory-item{background:#111c23!important;border-color:rgba(181,220,219,.12)!important;color:#eaf4f1!important}
+body:not(.nova-home) .messages-conversation.active{border-color:#7cf5df!important;background:#15302e!important}
+body:not(.nova-home) .messages-bubble{background:#142923!important;color:#eaf8f2!important;border-color:#31534b!important}
+body:not(.nova-home) .messages-bubble.own{background:#b9f8e6!important;color:#071511!important}
