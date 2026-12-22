@@ -19,7 +19,7 @@ if (header) {
   header.className = "site-header nova-header";
   header.innerHTML = `
     <button class="nova-menu-btn" id="novaMenu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <a class="brand nova-brand" href="./index.html" aria-label="SpaceOva home"><span class="brand-mark">S</span><span>SPACEOVA</span></a>
+    <a class="brand nova-brand" href="./index.html" aria-label="SpaceOva home"><img class="so-brand-icon" src="./assets/spaceova-mark.svg" alt=""><span>SPACEOVA</span></a>
     <div class="header-actions nova-actions">
       <a class="nova-account" href="./auth.html" aria-label="Sign in or create an account"><span class="nova-avatar" id="novaAvatar">S</span><span id="novaAccountLabel">Sign in</span></a>
     </div>`;
@@ -60,7 +60,7 @@ if (header) {
   drawer.className = "nova-drawer-backdrop";
   drawer.id = "novaBackdrop";
   drawer.innerHTML = `<aside class="nova-sidebar" id="novaSidebar" aria-label="Main navigation">
-    <div class="nova-side-top"><a class="brand" href="./index.html"><span class="brand-mark">S</span><span>SPACEOVA</span></a><button id="novaClose" class="icon-button" type="button" aria-label="Close navigation">×</button></div>
+    <div class="nova-side-top"><a class="brand" href="./index.html"><img class="so-brand-icon" src="./assets/spaceova-mark.svg" alt=""><span>SPACEOVA</span></a><button id="novaClose" class="icon-button" type="button" aria-label="Close navigation">×</button></div>
     <div class="nova-side-search"><label for="novaSearch">Search SpaceOva</label>
     <div class="so-search-shell">
       <div class="so-search-grid" aria-hidden="true"></div>
@@ -87,7 +87,7 @@ if (header) {
 <span class="so-theme-star so-theme-star-1"></span><span class="so-theme-star so-theme-star-2"></span><span class="so-theme-star so-theme-star-3"></span>
 <svg viewBox="0 0 16 16" class="so-theme-cloud" aria-hidden="true"><path transform="matrix(.77976 0 0 .78395-299.99-418.63)" fill="#fff" d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925"></path></svg>
 </span></label></div><div class="nova-language-note">Language <strong>English</strong></div></div>
-    <div class="nova-side-bottom"><a href="./profile.html">♙ <span>${label("My profile")}</span></a><a href="./admin/">⚙ <span>${label("Admin access")}</span></a><small>EXPLORE BEYOND LIMITS</small></div>
+    <div class="nova-side-bottom"><button class="nova-scroll-btn" id="novaScrollTop" type="button" aria-label="Scroll to top">↑ <span>Scroll to top</span></button><a href="./profile.html">♙ <span>${label("My profile")}</span></a><a href="./admin/">⚙ <span>${label("Admin access")}</span></a><small>EXPLORE BEYOND LIMITS</small></div>
   </aside></div>`;
   document.body.prepend(drawer);
   const menu=document.querySelector("#novaMenu"), close=document.querySelector("#novaClose"), backdrop=document.querySelector("#novaBackdrop");
@@ -99,11 +99,13 @@ if (header) {
   search.addEventListener("keydown",e=>{if(e.key==="Enter"){const first=results.querySelector("a");if(first)location.href=first.href;else if(search.value.trim())location.href="./about.html"}});
   document.addEventListener("click",e=>{if(!e.target.closest(".nova-search"))results.classList.remove("visible")});
   const themeToggle=document.querySelector("#themeToggle");
-  const savedTheme=localStorage.getItem("spaceova-theme")==="light";
+  const savedTheme=localStorage.getItem("spaceova-theme") ? localStorage.getItem("spaceova-theme")==="light" : true;
   document.body.classList.toggle("light",savedTheme);
   themeToggle.checked=savedTheme;
   themeToggle.addEventListener("change",()=>{const light=themeToggle.checked;document.body.classList.toggle("light",light);localStorage.setItem("spaceova-theme",light?"light":"dark");themeToggle.setAttribute("aria-label",light?"Light mode enabled":"Dark mode enabled");});
   document.documentElement.lang="en";document.documentElement.dir="ltr";document.body.dir="ltr";
+  const sideScroll=document.getElementById("novaScrollTop");
+  sideScroll?.addEventListener("click",()=>{document.getElementById("novaBackdrop")?.classList.remove("open");document.body.classList.remove("nova-drawer-open");window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
 }
 
 
@@ -246,3 +248,12 @@ if (soCreatorLike) {
   updateSoCreatorLike();
   soCreatorLike.addEventListener("change", updateSoCreatorLike);
 }
+
+
+/* Consistent 2027 footer across public pages. */
+(()=>{
+ const main=document.querySelector("main");
+ let footer=document.querySelector("footer.site-footer");
+ if(!footer){footer=document.createElement("footer");footer.className="site-footer so-global-footer";if(main)main.insertAdjacentElement("afterend",footer);else document.body.append(footer);}
+ footer.innerHTML='<a class="brand" href="./index.html"><img class="so-brand-icon" src="./assets/spaceova-mark.svg" alt=""><span>SPACEOVA</span></a><span>© 2027 SpaceOva. All rights reserved.</span><a href="#top">Back to top ↑</a>';
+})();
