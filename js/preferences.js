@@ -90,7 +90,7 @@ const titleTranslations = {
   "Dashboard — SpaceOva":"لوحة التحكم — SpaceOva","About — SpaceOva":"من نحن — SpaceOva",
   "Skills & Technologies — SpaceOva":"المهارات والتقنيات — SpaceOva","Tools — SpaceOva":"الأدوات — SpaceOva",
   "Contact — SpaceOva":"تواصل — SpaceOva","Projects — SpaceOva":"المشاريع — SpaceOva",
-  "Journal — SpaceOva":"المجلة — SpaceOva","Join SpaceOva":"انضم إلى SpaceOva"
+  "Journal — SpaceOva":"المجلة — SpaceOva","Join SpaceOva":"انضم إلى SpaceOva","Tools — SpaceOva":"الأدوات — SpaceOva","Contact — SpaceOva":"تواصل — SpaceOva","Skills & Technologies — SpaceOva":"المهارات والتقنيات — SpaceOva","Projects — SpaceOva":"المشاريع — SpaceOva","Journal Entry — SpaceOva":"مقالة — SpaceOva"
 };
 
 let currentLanguage = "en";
