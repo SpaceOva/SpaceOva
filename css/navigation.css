@@ -68,3 +68,40 @@ body.light::before{
   100%{background-position:100% 40%;transform:translate3d(0,-1%,0) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
+
+/* Floating AI Assistant, Note Bot and back-to-top controls */
+#spaceovaUtilities{position:relative;z-index:90}
+.so-float-stack{position:fixed;right:18px;bottom:20px;display:flex;flex-direction:column;gap:10px;align-items:center;z-index:91}
+.so-float-btn,.so-top-btn{width:49px;height:49px;border:1px solid rgba(174,199,238,.28);border-radius:17px;color:#f4f7ff;background:linear-gradient(145deg,rgba(68,94,145,.92),rgba(34,48,73,.94));box-shadow:0 10px 35px rgba(2,8,20,.28);backdrop-filter:blur(18px);font-size:22px;cursor:pointer;transition:transform .2s,opacity .2s,background .2s}
+.so-float-btn:hover,.so-top-btn:hover{transform:translateY(-3px);background:linear-gradient(145deg,#668bc9,#354c73)}
+.so-ai-launch{border-radius:50%;background:linear-gradient(145deg,#7c75d4,#477db8);font-size:25px}
+.so-note-launch{background:linear-gradient(145deg,#477f91,#34536f)}
+.so-top-btn{width:39px;height:39px;border-radius:13px;font-size:21px;opacity:0;visibility:hidden;transform:translateY(8px)}
+.so-top-btn.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.so-panel{position:fixed;right:18px;bottom:194px;width:min(360px,calc(100vw - 28px));z-index:92;border:1px solid rgba(174,199,238,.24);border-radius:20px;background:rgba(25,34,52,.94);color:#f2f6ff;box-shadow:0 24px 80px rgba(0,0,0,.38);backdrop-filter:blur(26px);overflow:hidden}
+.so-panel[hidden]{display:none}
+.so-panel-head{display:flex;justify-content:space-between;align-items:center;padding:15px 16px;border-bottom:1px solid rgba(174,199,238,.16)}
+.so-panel-head>div{display:grid;gap:3px}.so-panel-head strong{font:600 15px 'Space Grotesk',sans-serif}.so-panel-head small,.so-ai-footnote{font-size:11px;color:#aab8ce}
+.so-panel-head button{width:31px;height:31px;border:1px solid rgba(174,199,238,.2);border-radius:10px;background:rgba(255,255,255,.06);color:inherit;font-size:20px;cursor:pointer}
+.so-note-panel textarea{display:block;width:100%;height:190px;resize:vertical;padding:15px;border:0;outline:0;background:transparent;color:inherit;font:13px/1.7 'DM Sans',sans-serif}
+.so-note-panel textarea::placeholder,.so-chat-form input::placeholder{color:#8999b2}
+.so-note-meta{display:flex;justify-content:space-between;padding:0 15px 10px;color:#aab8ce;font-size:10px}
+.so-panel-actions{display:flex;gap:9px;padding:12px 14px;border-top:1px solid rgba(174,199,238,.14)}
+.so-panel-actions button{flex:1;padding:10px;border:1px solid rgba(144,178,230,.3);border-radius:11px;background:rgba(112,151,214,.2);color:#f2f6ff;font-size:12px;cursor:pointer}
+.so-panel-actions .so-muted-btn{background:transparent;color:#b8c5d9}
+.so-ai-panel{bottom:194px}
+.so-chat-log{height:265px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px}
+.so-chat-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.so-bot-msg{align-self:flex-start;background:rgba(125,157,211,.16);border:1px solid rgba(174,199,238,.12)}
+.so-user-msg{align-self:flex-end;background:rgba(107,130,202,.32);border:1px solid rgba(174,199,238,.18)}
+.so-chat-form{display:flex;gap:8px;padding:11px;border-top:1px solid rgba(174,199,238,.15)}
+.so-chat-form input{flex:1;min-width:0;padding:11px 12px;border:1px solid rgba(174,199,238,.2);border-radius:12px;outline:0;background:rgba(255,255,255,.06);color:inherit;font:12px 'DM Sans',sans-serif}
+.so-chat-form button{width:42px;border:0;border-radius:12px;background:#668bc9;color:white;font-size:17px;cursor:pointer}
+.so-ai-footnote{margin:0;padding:0 13px 12px;text-align:center;line-height:1.4}
+body.light .so-panel{background:rgba(244,248,255,.96);color:#1d2638;border-color:rgba(68,94,139,.2)}
+body.light .so-panel-head small,body.light .so-ai-footnote,body.light .so-note-meta{color:#64748b}
+body.light .so-chat-form input{color:#1d2638;background:rgba(42,69,111,.06)}
+body.light .so-bot-msg{background:rgba(82,125,199,.12);color:#25344d}
+body.light .so-user-msg{background:rgba(82,125,199,.22);color:#1d2638}
+@media(max-width:600px){.so-float-stack{right:12px;bottom:14px;gap:8px}.so-float-btn{width:46px;height:46px}.so-panel{right:10px;bottom:174px;width:calc(100vw - 20px)}.so-chat-log{height:235px}.so-note-panel textarea{height:165px}}
+@media(prefers-reduced-motion:reduce){.so-float-btn,.so-top-btn{transition:none}}
