@@ -13,7 +13,7 @@ async function ensureProfile(){
 }
 function renderProjects(){
  $("projectCount").textContent=projects.length;
- $("workspaceProjects").innerHTML=projects.length?projects.map(p=>'<article class="platform-item"><div><h3>'+esc(p.title)+'</h3><p>'+esc(p.description||"No description")+'</p><small>'+esc(p.status)+' · '+(p.is_public?"Public":"Private")+'</small></div><div class="platform-item-actions"><button data-project-status="'+p.id+'">Change status</button><button class="danger" data-project-delete="'+p.id+'">Delete</button></div></article>').join(""):'<div class="platform-empty">Your project space is empty. Start with one idea.</div>';
+ $("workspaceProjects").innerHTML=projects.length?projects.map(p=>'<article class="platform-item"><div><h3>'+esc(p.title)+'</h3><p>'+esc(p.description||"No description")+'</p><small>'+esc(p.status)+' · '+(p.is_public?"Public":"Private")+'</small></div><div class="platform-item-actions"><button data-project-status="'+esc(p.id)+'">Change status</button><button data-project-visibility="'+esc(p.id)+'">'+(p.is_public?"Make private":"Publish")+'</button><button class="danger" data-project-delete="'+esc(p.id)+'">Delete</button></div></article>').join(""):'<div class="platform-empty">Your project space is empty. Start with one idea.</div>';
 }
 function renderTaskProjectOptions(){
  const select=$("taskProject");if(!select)return;
@@ -38,11 +38,12 @@ async function refresh(){
  for(const q of [p,t,n])if(q.error)throw q.error;
  projects=p.data||[];tasks=t.data||[];notes=n.data||[];renderProjects();renderTaskProjectOptions();renderTasks();renderNotes();
 }
+function syncPublicProfileLink(profile){const wrap=$("publicProfileLink"),link=$("publicProfileUrl");if(!wrap||!link)return;if(profile?.is_public&&profile?.username){link.href="./member.html?u="+encodeURIComponent(profile.username);link.textContent=location.origin+"/SpaceOva/member.html?u="+encodeURIComponent(profile.username);wrap.hidden=false;}else{wrap.hidden=true;link.removeAttribute("href");link.textContent="";}}
 const profileForm=$("memberProfileForm");
 profileForm.addEventListener("submit",async e=>{
  e.preventDefault();const b=profileForm.querySelector("button");b.disabled=true;
  try{const payload={user_id:user.id,display_name:$("memberDisplayName").value.trim(),username:$("memberUsername").value.trim().toLowerCase(),bio:$("memberBio").value.trim(),avatar_url:user.user_metadata?.profile_avatar_url||user.user_metadata?.avatar_url||user.user_metadata?.picture||null,is_public:$("memberPublic").checked,updated_at:new Date().toISOString()};
- const {error}=await supabase.from("member_profiles").update(payload).eq("user_id",user.id);if(error)throw error;status("Your public profile has been saved.");}
+ const {error}=await supabase.from("member_profiles").update(payload).eq("user_id",user.id);if(error)throw error;syncPublicProfileLink(payload);status("Your public profile has been saved.");}
  catch(err){status(err.message||"Could not save profile.",true)}finally{b.disabled=false}
 });
 $("workspaceProjectForm").addEventListener("submit",async e=>{
@@ -68,6 +69,7 @@ document.addEventListener("click",async e=>{
  try{
   if(b.dataset.projectDelete){if(!confirm("Delete this project and its linked tasks?"))return;const r=await supabase.from("workspace_projects").delete().eq("id",b.dataset.projectDelete);if(r.error)throw r.error;await refresh();status("Project deleted.");}
   if(b.dataset.projectStatus){const p=projects.find(x=>x.id===b.dataset.projectStatus);if(!p)return;const order=["active","paused","completed"],next=order[(order.indexOf(p.status)+1)%order.length];const r=await supabase.from("workspace_projects").update({status:next,updated_at:new Date().toISOString()}).eq("id",p.id);if(r.error)throw r.error;await refresh();status("Project status updated.");}
+  if(b.dataset.projectVisibility){const p=projects.find(x=>x.id===b.dataset.projectVisibility);if(!p)return;const r=await supabase.from("workspace_projects").update({is_public:!p.is_public,updated_at:new Date().toISOString()}).eq("id",p.id);if(r.error)throw r.error;await refresh();status(p.is_public?"Project is private now.":"Project is now public on your creator profile.");}
   if(b.dataset.taskDone){const t=tasks.find(x=>x.id===b.dataset.taskDone);const r=await supabase.from("workspace_tasks").update({is_done:!t.is_done,updated_at:new Date().toISOString()}).eq("id",t.id);if(r.error)throw r.error;await refresh();}
   if(b.dataset.taskDelete){const r=await supabase.from("workspace_tasks").delete().eq("id",b.dataset.taskDelete);if(r.error)throw r.error;await refresh();status("Task deleted.");}
   if(b.dataset.noteEdit){const n=notes.find(x=>x.id===b.dataset.noteEdit);$("noteId").value=n.id;$("noteTitle").value=n.title;$("noteContent").value=n.content;$("noteTitle").focus();}
@@ -77,7 +79,7 @@ document.addEventListener("click",async e=>{
 async function init(){
  const {data,error}=await supabase.auth.getUser();if(error||!data.user){location.replace("./auth.html");return}
  user=data.user;const profile=await ensureProfile();
- $("memberDisplayName").value=profile.display_name||"";$("memberUsername").value=profile.username||"";$("memberBio").value=profile.bio||"";$("memberPublic").checked=profile.is_public;
+ $("memberDisplayName").value=profile.display_name||"";$("memberUsername").value=profile.username||"";$("memberBio").value=profile.bio||"";$("memberPublic").checked=profile.is_public;syncPublicProfileLink(profile);
  await refresh();status("Workspace connected. Your private data is synced to your account.");
  $("year").textContent=new Date().getFullYear();
 }
