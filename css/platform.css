@@ -152,3 +152,25 @@ body:not(.nova-home) .messages-conversation,body:not(.nova-home) .messages-direc
 body:not(.nova-home) .messages-conversation.active{border-color:#7cf5df!important;background:#15302e!important}
 body:not(.nova-home) .messages-bubble{background:#142923!important;color:#eaf8f2!important;border-color:#31534b!important}
 body:not(.nova-home) .messages-bubble.own{background:#b9f8e6!important;color:#071511!important}
+
+
+
+/* SPACEOVA COSMIC SIGNAL — shared platform components */
+:root{--bg:#050812;--surface:rgba(11,18,34,.88);--surface2:rgba(22,35,65,.78);--text:#f5f7ff;--muted:#9ba8c5;--line:rgba(125,157,230,.22);--accent:#2778ff;--purple:#8b5cf6;--lav:#b8a4ff;--shadow:0 20px 65px rgba(0,0,0,.34)}
+body,body.light{color:#f5f7ff!important;background-color:#050812!important}
+body.light{color-scheme:dark!important}
+h1,h2,h3,h4,strong{color:#f5f7ff}
+p,.muted,small{color:#aab7d0}
+button,.btn,.button,.action-button{border-radius:10px}
+button.primary,.btn-primary,.primary-button{background:linear-gradient(110deg,#2778ff,#7657e9)!important;color:#fff!important;border:0}
+input,textarea,select{background:rgba(7,13,28,.9)!important;color:#f5f7ff!important;border-color:rgba(125,157,230,.25)!important}
+input:focus,textarea:focus,select:focus{outline:0;border-color:#6da6ff!important;box-shadow:0 0 0 3px rgba(39,120,255,.15)!important}
+.panel,.card,.stat-card,.task-card,.note-card,.post-card,.conversation-card,.message-panel,.workspace-panel,.tool-panel,.profile-card{
+ background:linear-gradient(145deg,rgba(14,23,44,.94),rgba(7,12,26,.96))!important;
+ border:1px solid rgba(125,157,230,.2)!important;border-radius:16px!important;
+ box-shadow:0 16px 46px rgba(0,0,0,.2)!important;
+}
+a{color:#91b8ff}
+a:hover{color:#c0d2ff}
+.badge,.chip,.tag{border-radius:999px}
+hr{border-color:rgba(125,157,230,.18)}
