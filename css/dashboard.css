@@ -39,3 +39,12 @@
 .so-dash-notification-copy small{display:block;margin-top:3px;color:var(--muted);font-size:10px}
 .so-dash-notification>a{color:var(--muted);text-decoration:none;padding:7px}
 .so-dash-notifications button:disabled{opacity:.5;cursor:not-allowed}
+
+
+/* V7 — unified notification center */
+.so-dash-notification-filters{display:flex;flex-wrap:wrap;gap:7px;margin:-5px 0 14px}
+.so-dash-notification-filters button{border:1px solid var(--line);border-radius:30px;padding:7px 12px;background:var(--surface2);color:var(--muted);font:600 10px "DM Sans",sans-serif;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.so-dash-notification-filters button:hover,.so-dash-notification-filters button.active{color:var(--text);border-color:rgba(126,145,225,.55);background:linear-gradient(110deg,rgba(102,139,208,.16),rgba(142,120,232,.13))}
+.so-dash-notification>a:hover{color:var(--lav)}
+.so-dash-notification-copy{overflow-wrap:anywhere}
+@media(max-width:520px){.so-dash-notification-filters{gap:6px}.so-dash-notification-filters button{padding:7px 10px}}
