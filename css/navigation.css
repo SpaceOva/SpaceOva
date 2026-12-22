@@ -1016,3 +1016,13 @@ input,textarea,select{accent-color:var(--so-teal)}
 :focus-visible{outline:2px solid var(--so-teal)!important;outline-offset:3px}
 @media(max-width:700px){.nova-sidebar{box-shadow:10px 0 28px rgba(20,44,52,.12)!important}.so-float-stack{bottom:16px}.hero-art .orbit-a,.hero-art .orbit-b{animation-duration:90s}}
 @media(prefers-reduced-motion:reduce){body::before,.hero-art .planet,.hero-art .orbit-a,.hero-art .orbit-b{animation:none!important}.project-card,.so-tech-card,.nova-side-links a,.button-primary,.header-cta,.so-float-btn{transition:none!important}.project-card:hover,.so-tech-card:hover,.nova-side-links a:hover,.button-primary:hover,.header-cta:hover,.so-float-btn:hover{transform:none}}
+
+
+/* Public launch cleanup: private utilities and unfinished areas stay hidden, not deleted. */
+.so-mobile-dock,
+.so-note-launch,
+.so-ai-launch,
+.so-note-panel,
+.so-ai-panel{display:none!important}
+.so-float-stack{gap:0}
+.so-top-btn{display:grid}
