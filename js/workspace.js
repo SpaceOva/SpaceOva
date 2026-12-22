@@ -38,7 +38,7 @@ async function refresh(){
  for(const q of [p,t,n])if(q.error)throw q.error;
  projects=p.data||[];tasks=t.data||[];notes=n.data||[];renderProjects();renderTaskProjectOptions();renderTasks();renderNotes();
 }
-function syncPublicProfileLink(profile){const wrap=$("publicProfileLink"),link=$("publicProfileUrl");if(!wrap||!link)return;if(profile?.is_public&&profile?.username){link.href="./member.html?u="+encodeURIComponent(profile.username);link.textContent=location.origin+"/SpaceOva/member.html?u="+encodeURIComponent(profile.username);wrap.hidden=false;}else{wrap.hidden=true;link.removeAttribute("href");link.textContent="";}}
+function syncPublicProfileLink(profile){const wrap=$("publicProfileLink"),link=$("publicProfileUrl");if(!wrap||!link)return;if(profile?.is_public&&profile?.username){link.href="./member.html?u="+encodeURIComponent(profile.username);link.textContent=new URL("./member.html?u="+encodeURIComponent(profile.username),location.href).href;wrap.hidden=false;}else{wrap.hidden=true;link.removeAttribute("href");link.textContent="";}}
 const profileForm=$("memberProfileForm");
 profileForm.addEventListener("submit",async e=>{
  e.preventDefault();const b=profileForm.querySelector("button");b.disabled=true;
