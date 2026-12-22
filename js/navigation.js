@@ -23,7 +23,7 @@ if (header) {
       <span class="nova-language" aria-label="Site language">EN</span>
       <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">☼</button>
       <button class="icon-button nova-notify" id="novaNotify" type="button" aria-label="Notifications" title="${label("Notifications")}">♧<i></i></button>
-      <a class="nova-account" href="./admin/" aria-label="Administrator sign in"><span class="nova-avatar">S</span><span>${label("Admin")}</span></a>
+      <a class="nova-account" href="./auth.html" aria-label="Sign in or create an account"><span class="nova-avatar">S</span><span>${label("Sign in")}</span></a>
     </div>`;
   const drawer = document.createElement("div");
   drawer.className = "nova-drawer-backdrop";
@@ -32,7 +32,7 @@ if (header) {
     <div class="nova-side-top"><a class="brand" href="./index.html"><span class="brand-mark">S</span><span>SPACEOVA</span></a><button id="novaClose" class="icon-button" type="button" aria-label="Close navigation">×</button></div>
     <p class="nova-side-label">${label("EXPLORE")}</p>
     <nav class="nova-side-links">${items.map(([url,en,ico])=>`<a href="./${url}" class="${current===url?"active":""}"><span class="nova-nav-icon">${ico}</span><span>${label(en)}</span><b>›</b></a>`).join("")}</nav>
-    <div class="nova-side-bottom"><a href="./admin/">♙ <span>${label("Admin access")}</span></a><small>EXPLORE BEYOND LIMITS</small></div>
+    <div class="nova-side-bottom"><a href="./auth.html">♙ <span>${label("Community sign in")}</span></a><a href="./admin/">⚙ <span>${label("Admin access")}</span></a><small>EXPLORE BEYOND LIMITS</small></div>
   </aside></div>`;
   document.body.prepend(drawer);
   const menu=document.querySelector("#novaMenu"), close=document.querySelector("#novaClose"), backdrop=document.querySelector("#novaBackdrop");
