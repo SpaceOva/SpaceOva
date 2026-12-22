@@ -47,5 +47,5 @@ The All-in-One foundation is being implemented incrementally. The workspace and 
 - Never expose Supabase service-role or secret keys in public frontend code.
 - Use only the Supabase publishable key in the browser.
 - Keep authorization decisions in RLS policies and trusted app metadata, not user-editable profile metadata.
-- Keep private member data private by default.
+- Keep private member data private by default; public member profiles require an explicit opt-in.
 - Respect reduced-motion preferences and keep the experience performant.
