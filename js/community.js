@@ -7,7 +7,7 @@ async function ensureProfile(){
  if(!user)return null;
  const {data,error}=await supabase.from("member_profiles").select("*").eq("user_id",user.id).maybeSingle();if(error)throw error;if(data)return data;
  const meta=user.user_metadata||{},name=meta.display_name||meta.full_name||user.email?.split("@")[0]||"Explorer";
- const {data:created,error:e}=await supabase.from("member_profiles").insert({user_id:user.id,username:"member_"+user.id.replace(/-/g,"").slice(0,10),display_name:name.slice(0,80),is_public:true}).select().single();if(e)throw e;return created;
+ const {data:created,error:e}=await supabase.from("member_profiles").insert({user_id:user.id,username:"member_"+user.id.replace(/-/g,"").slice(0,10),display_name:name.slice(0,80),bio:String(meta.profile_bio||"").slice(0,280),avatar_url:meta.profile_avatar_url||meta.avatar_url||meta.picture||null,is_public:true}).select().single();if(e)throw e;return created;
 }
 function avatar(url,name){return url?'<img src="'+esc(url)+'" alt="">':esc((name||"E").trim().slice(0,1).toUpperCase());}
 async function load(){
