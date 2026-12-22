@@ -38,7 +38,7 @@ const translations = {
   "YOUR RECENT MOVES":"أحدث نشاطك","Activity center":"مركز النشاط","Clear":"مسح","SPACEOVA AI":"ذكاء SpaceOva",
   "Your ideas deserve a bigger universe.":"أفكارك تستحق عالماً أوسع.","Open AI preview ↗":"فتح معاينة المساعد ↗",
   "The AI assistant preview is available from the floating help button. A live generative AI connection is not configured yet.":"تتوفر نسخة تجريبية من المساعد عبر الزر العائم. لم يتم ربط نموذج ذكاء اصطناعي فعلي بعد.",
-  "THE TOOLKIT BEHIND THE IDEAS":"الأدوات خلف الأفكار","Skills &":"المهارات و","Technologies.":"التقنيات.","THE SPACEOVA COLLECTION":"مجموعة SpaceOva",
+  "THE TOOLKIT BEHIND THE IDEAS":"الأدوات خلف الأفكار","Skills &":"المهارات و","Technologies.":"التقنيات.","THE SPACEOVA COLLECTION":"مجموعة SpaceOva","DEVELOPMENT":"التطوير","Development.":"التطوير.","Creative practice.":"الممارسة الإبداعية.","Languages.":"اللغات.","Useful Tools.":"أدوات مفيدة.","Text analyzer":"محلل النصوص","Your personal universe":"عالمك الشخصي",
   "Projects":"المشاريع","The Journal":"المجلة","Journal":"المجلة","Loading the collection…":"جارٍ تحميل المجموعة…","Loading the journal…":"جارٍ تحميل المجلة…",
   "Built with curiosity.":"صُنع بدافع الفضول.","Made with curiosity.":"صُنع بدافع الفضول.","Explore Beyond Limits":"استكشف بلا حدود"
 
@@ -69,7 +69,7 @@ const translations = {
   "The project collection is being prepared. Check back soon.":"نعمل على تجهيز مجموعة المشاريع. عُد قريباً.",
   "The project collection is being prepared.":"نعمل على تجهيز مجموعة المشاريع.",
   "Projects are temporarily unavailable. Please try again later.":"المشاريع غير متاحة مؤقتاً. حاول مرة أخرى لاحقاً.",
-  "Contact":"تواصل","Email":"البريد الإلكتروني","Telegram":"تيليجرام",
+  "Contact":"تواصل","Email":"البريد الإلكتروني","Telegram":"تيليجرام","German":"الألمانية","Japanese":"اليابانية","Arabic":"العربية","English":"الإنجليزية","ADVANCED":"متقدم","CREATIVE PRACTICE":"ممارسة إبداعية","CREATIVE TOOL":"أداة إبداعية",
   "Profile photo updated.":"تم تحديث الصورة الشخصية.","Cover image updated.":"تم تحديث صورة الغلاف.",
   "Your profile has been updated.":"تم تحديث ملفك الشخصي.","Saving your profile…":"جارٍ حفظ ملفك الشخصي…",
   "Please enter a name with at least 2 characters.":"يرجى إدخال اسم لا يقل عن حرفين.",
