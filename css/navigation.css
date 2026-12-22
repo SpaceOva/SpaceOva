@@ -397,3 +397,57 @@ body.light .auth-panel{background:rgba(255,255,255,.88);color:#1d2638}
 body:not(.light) .auth-panel{background:rgba(20,29,45,.88);color:#f2f6ff}
 body.light .so-dash-task-form input{background:rgba(255,255,255,.9);color:#1d2638}
 body:not(.light) .so-dash-task-form input{background:rgba(7,13,24,.42);color:#f2f6ff}
+
+
+/* Desktop layout correction: reserve space only on the sidebar side. */
+@media (min-width:1100px) {
+  html[dir="ltr"] main,
+  html[dir="ltr"] .site-footer,
+  html[dir="ltr"] .so-global-footer {
+    margin-inline-start:250px !important;
+    margin-inline-end:0 !important;
+  }
+  html[dir="rtl"] main,
+  html[dir="rtl"] .site-footer,
+  html[dir="rtl"] .so-global-footer {
+    margin-inline-start:250px !important;
+    margin-inline-end:0 !important;
+  }
+  html[dir="rtl"] .nova-drawer-backdrop {
+    left:auto !important;
+    right:0 !important;
+  }
+  html[dir="rtl"] .nova-sidebar {
+    left:auto !important;
+    right:0 !important;
+    inset-inline-start:auto !important;
+    inset-inline-end:0 !important;
+    transform:none !important;
+  }
+  html[dir="rtl"] .nova-header {
+    padding-inline-start:280px !important;
+    padding-inline-end:clamp(14px,4vw,54px) !important;
+  }
+  html[dir="ltr"] .nova-header {
+    padding-inline-start:280px !important;
+    padding-inline-end:clamp(14px,4vw,54px) !important;
+  }
+  html[dir="rtl"] .so-float-stack {
+    right:auto !important;
+    left:18px !important;
+  }
+  html[dir="rtl"] .so-panel {
+    right:auto !important;
+    left:18px !important;
+  }
+  html[dir="rtl"] .so-global-footer {
+    flex-direction:row-reverse;
+  }
+  main {
+    min-width:0;
+  }
+}
+@media (min-width:701px) and (max-width:1099px) {
+  .nova-header { padding-inline:clamp(18px,3vw,36px) !important; }
+  main,.site-footer,.so-global-footer { margin-inline:0 !important; }
+}
