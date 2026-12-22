@@ -129,3 +129,13 @@ body:not(.light){--platform-panel:rgba(18,27,45,.82);--platform-line:rgba(148,16
 .messages-directory-item .messages-person-copy{flex:1}
 .messages-directory-item button{border:1px solid var(--platform-line);border-radius:999px;background:transparent;color:var(--platform-accent);font-size:10px;padding:6px 9px;cursor:pointer}
 @media(max-width:760px){.messages-shell{grid-template-columns:1fr;min-height:0}.messages-list{max-height:250px}.messages-chat-body{min-height:260px;max-height:55vh}.messages-chat{min-height:470px}.messages-sidebar{order:0}.messages-chat{order:1}}
+
+
+/* V8 — live inbox and messaging comfort */
+.messages-head-counts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.messages-total-unread{font-size:10px;color:var(--platform-muted);padding:5px 9px;border:1px solid var(--platform-line);border-radius:999px;white-space:nowrap}
+.messages-total-unread.has-unread{color:var(--platform-accent);border-color:color-mix(in srgb,var(--platform-accent) 42%,var(--platform-line));background:color-mix(in srgb,var(--platform-accent) 9%,transparent)}
+.messages-conversation:focus-visible,.messages-directory-item button:focus-visible,.messages-compose button:focus-visible{outline:2px solid var(--platform-accent);outline-offset:2px}
+.messages-compose textarea{min-height:48px}
+@media(max-width:760px){.messages-head-counts{justify-content:flex-start}.messages-chat-body{scroll-behavior:smooth}.messages-compose{position:sticky;bottom:0;background:var(--platform-panel);padding-bottom:env(safe-area-inset-bottom)}}
+@media(prefers-reduced-motion:reduce){.messages-chat-body{scroll-behavior:auto}}
