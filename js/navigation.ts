@@ -5,19 +5,34 @@ type NavigationItem = readonly [href: string, label: string, icon: string];
 
 const current = location.pathname.split("/").pop() || "index.html";
 const items: NavigationItem[] = [
-  ["index.html","Home","⌂"],
-  ["projects.html","Projects","◇"],
-  ["blog.html","Journal","▤"],
-  ["skills.html","Skills","✧"],
-  ["tools.html","Tools","⌘"],
-  ["uiux-lab.html","UI/UX Lab","✧"],
-  ["technology.html","Technology Lab","⌘"],
-  ["dashboard.html","Dashboard","▦"],
-  ["workspace.html","Workspace","▣"],
-  ["community.html","Community","◎"],
-  ["about.html","About","◉"],
-  ["contact.html","Contact","✉"]
+  ["index.html","Home","home"],
+  ["projects.html","Projects","projects"],
+  ["blog.html","Journal","journal"],
+  ["skills.html","Skills","skills"],
+  ["tools.html","Tools","tools"],
+  ["uiux-lab.html","UI/UX Lab","design"],
+  ["technology.html","Technology Lab","tech"],
+  ["dashboard.html","Dashboard","dashboard"],
+  ["workspace.html","Workspace","workspace"],
+  ["community.html","Community","community"],
+  ["about.html","About","about"],
+  ["contact.html","Contact","contact"]
 ];
+const iconSvg: Record<string,string> = {
+  home: '<svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>',
+  projects: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg>',
+  journal: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>',
+  skills: '<svg viewBox="0 0 24 24"><path d="m12 3 2.4 5.1 5.6.8-4 3.9.9 5.6-4.9-2.6-4.9 2.6.9-5.6-4-3.9 5.6-.8z"/></svg>',
+  tools: '<svg viewBox="0 0 24 24"><path d="m14 7 3-3 3 3-3 3M4 20l9.5-9.5M8 5l3-2 2 2-2 3-3 1zM15 13l2-2 4 4-2 2z"/></svg>',
+  design: '<svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>',
+  tech: '<svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>',
+  dashboard: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>',
+  workspace: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M3 9h5"/></svg>',
+  community: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.2 2.6-5.5 6-5.5s6 2.3 6 5.5M15 15c3.4-.4 6 1.5 6 4.5"/></svg>',
+  about: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>',
+  contact: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>'
+};
+
 const header = document.querySelector<HTMLElement>(".site-header");
 if (header) {
   const label = (en: string): string => en;
@@ -94,7 +109,7 @@ if (header) {
     </div>
   </div></div>
     <p class="nova-side-label">${label("EXPLORE")}</p>
-    <nav class="nova-side-links">${items.map(([url,en,ico])=>`<a href="./${url}" class="${current===url?"active":""}"${current===url?` aria-current="page"`:""}><span class="nova-nav-icon" aria-hidden="true">${ico}</span><span>${label(en)}</span><b aria-hidden="true">›</b></a>`).join("")}</nav>
+    <nav class="nova-side-links">${items.map(([url,en,ico])=>`<a href="./${url}" class="${current===url?"active":""}"${current===url?` aria-current="page"`:""}><span class="nova-nav-icon" aria-hidden="true">${iconSvg[ico] || iconSvg.home}</span><span>${label(en)}</span><b aria-hidden="true">›</b></a>`).join("")}</nav>
     <div class="nova-side-settings"><p class="nova-side-label">PREFERENCES</p><div class="nova-theme-row"><span class="nova-theme-label">Appearance</span><label class="so-theme-switch" title="Toggle light and dark mode" aria-label="Toggle light and dark mode">
 <input id="themeToggle" type="checkbox" role="switch" aria-label="Light mode">
 <span class="so-theme-slider">
