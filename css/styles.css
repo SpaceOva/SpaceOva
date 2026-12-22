@@ -426,3 +426,8 @@ body[dir=rtl] .project-info{text-align:right}
 .so-heart-status{font:500 10px "DM Sans",sans-serif;letter-spacing:.15px;color:#d0ddf5;min-width:126px;opacity:.82;transition:color .25s,opacity .25s}
 .so-heart-container.is-liked+.so-heart-status{color:#ff91b3;opacity:1}
 @media(max-width:560px){.so-heart-status{min-width:0;font-size:9px}}
+
+/* Light mode is the default visual foundation; dark mode is opt-in. */
+:root{color-scheme:light}
+body{background:#edf3fc;color:#1d2638}
+body.light{background:#edf3fc}
