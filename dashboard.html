@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171b27"><meta name="description" content="Your personal SpaceOva dashboard.">
+<title>Dashboard — SpaceOva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/styles.css"><link rel="stylesheet" href="./css/navigation.css"><link rel="stylesheet" href="./css/dashboard.css">
+<script type="module" src="./js/dashboard.js"></script>
+</head>
+<body id="top"><header class="site-header"></header>
+<main class="so-dashboard section-wrap">
+<section class="so-dash-welcome"><div><span class="eyebrow">YOUR PERSONAL UNIVERSE</span><h1>Welcome back, <span id="dashName">Explorer</span><b>.</b></h1><p>Your space to plan, focus, and keep moving forward.</p></div><a class="so-dash-profile" href="./profile.html">View profile ↗</a></section>
+<section class="so-dash-stats" aria-label="Your activity">
+<article class="so-dash-stat"><span>FOCUS SESSIONS</span><strong id="dashSessions">0</strong><small>Completed on this device</small></article>
+<article class="so-dash-stat"><span>TASKS COMPLETED</span><strong id="dashCompleted">0</strong><small>Small steps add up</small></article>
+<article class="so-dash-stat"><span>QUICK NOTES</span><strong id="dashNotes">0</strong><small>Saved in this browser</small></article>
+</section>
+<div class="so-dash-layout">
+<section class="so-dash-panel so-dash-tasks"><div class="so-dash-panel-head"><div><span class="eyebrow">MAKE IT HAPPEN</span><h2>Today's focus</h2></div><span class="so-dash-date" id="dashDate"></span></div>
+<form id="dashTaskForm" class="so-dash-task-form"><input id="dashTaskInput" maxlength="100" placeholder="Add a task for today…" aria-label="New task" required><button type="submit">Add task +</button></form><ul id="dashTaskList" class="so-dash-task-list"></ul><p class="so-dash-hint">Tasks are saved privately in this browser.</p></section>
+<section class="so-dash-panel so-dash-timer"><div class="so-dash-panel-head"><div><span class="eyebrow">DEEP WORK</span><h2>Focus timer</h2></div><span class="so-dash-pill">25 MIN</span></div><div class="so-dash-clock" id="dashClock">25:00</div><div class="so-dash-progress"><span id="dashProgress"></span></div><div class="so-dash-timer-actions"><button id="dashStart" type="button">Start focus</button><button id="dashReset" type="button">Reset</button></div><p id="dashTimerStatus" role="status">One thing at a time. You've got this.</p></section>
+</div>
+<div class="so-dash-layout so-dash-lower">
+<section class="so-dash-panel"><div class="so-dash-panel-head"><div><span class="eyebrow">QUICK ACCESS</span><h2>Your workspace</h2></div></div><div class="so-dash-shortcuts">
+<a href="./tools.html"><i>⌘</i><span><b>Smart Tools</b><small>Useful browser utilities</small></span><em>↗</em></a>
+<a href="./profile.html"><i>◎</i><span><b>Personalization</b><small>Photo, bio and social links</small></span><em>↗</em></a>
+<a href="./about.html"><i>✦</i><span><b>Meet the creator</b><small>The story behind SpaceOva</small></span><em>↗</em></a>
+<button id="dashTheme" type="button"><i>◐</i><span><b>Appearance</b><small id="dashThemeLabel">Switch theme</small></span><em>↗</em></button>
+</div></section>
+<section class="so-dash-panel so-dash-activity"><div class="so-dash-panel-head"><div><span class="eyebrow">YOUR RECENT MOVES</span><h2>Activity center</h2></div><button id="dashClearActivity" class="so-dash-text-btn" type="button">Clear</button></div><ul id="dashActivityList" class="so-dash-activity-list"></ul></section>
+</div>
+<section class="so-dash-ai"><div><span class="eyebrow">SPACEOVA AI</span><h2>Your ideas deserve a bigger universe.</h2><p>The AI assistant preview is available from the floating help button. A live generative AI connection is not configured yet.</p></div><button id="dashOpenAI" type="button">Open AI preview ↗</button></section>
+<footer class="so-dash-footer">Your dashboard data stays in this browser. Sign in to manage your SpaceOva profile across your account.</footer>
+</main><footer class="site-footer section-wrap"><a class="brand" href="./index.html"><span class="brand-mark">S</span><span>SPACEOVA</span></a><span>© <span id="year"></span> SpaceOva. Built with curiosity.</span><a href="./index.html">Home ↗</a></footer>
+<script type="module" src="./js/navigation.js"></script></body></html>
