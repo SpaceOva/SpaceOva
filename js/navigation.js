@@ -3,8 +3,6 @@ import { supabase } from "./supabase-client.js";
 const current = location.pathname.split("/").pop() || "index.html";
 const items = [
   ["index.html","Home","⌂"],
-  ["projects.html","Projects","▦"],
-  ["blog.html","Journal","▤"],
   ["tools.html","Tools","⌘"],
   ["about.html","About","◎"],
   ["contact.html","Contact","✉"]
@@ -74,7 +72,7 @@ if (header) {
   document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false)});
   const search=document.querySelector("#novaSearch"), results=document.querySelector("#novaSearchResults");
   search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();const matches=items.filter(([,en])=>en.toLowerCase().includes(q));results.innerHTML=q?matches.map(([u,en])=>`<a href="./${u}">${label(en)}</a>`).join("")||`<span>${label("No results")}</span>`:"";results.classList.toggle("visible",!!q)});
-  search.addEventListener("keydown",e=>{if(e.key==="Enter"){const first=results.querySelector("a");if(first)location.href=first.href;else if(search.value.trim())location.href="./projects.html"}});
+  search.addEventListener("keydown",e=>{if(e.key==="Enter"){const first=results.querySelector("a");if(first)location.href=first.href;else if(search.value.trim())location.href="./about.html"}});
   document.addEventListener("click",e=>{if(!e.target.closest(".nova-search"))results.classList.remove("visible")});
   document.querySelector("#themeToggle").addEventListener("click",()=>{const light=!document.body.classList.contains("light");document.body.classList.toggle("light",light);localStorage.setItem("spaceova-theme",light?"light":"dark")});
   document.body.classList.toggle("light",localStorage.getItem("spaceova-theme")==="light");
