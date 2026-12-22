@@ -125,3 +125,56 @@ body.light .so-user-msg{background:rgba(82,125,199,.22);color:#1d2638}
 .so-theme-switch input:checked~.so-theme-slider .so-theme-cloud{opacity:1}
 .so-theme-switch input:focus-visible+.so-theme-slider{outline:2px solid #78bfff;outline-offset:3px}
 .so-theme-switch input:disabled+.so-theme-slider{cursor:not-allowed;opacity:.55}
+
+
+/* From Uiverse.io by andrew-manzyk - https://uiverse.io/andrew-manzyk/unlucky-mouse-21
+   MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk)
+   Adapted for SpaceOva with scoped class names.
+*/
+/* Full-screen loader used on first entry and internal page navigation */
+.so-page-loader{
+  --so-loader-main-size:4em;
+  --so-loader-text-color:#ffffff;
+  --so-loader-shine-color:#ffffff40;
+  --so-loader-shadow-color:#aaaaaa;
+  position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:rgba(15,22,36,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease;
+}
+body.light .so-page-loader{background:rgba(232,239,250,.96)}
+.so-page-loader.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+.so-scrolling-loader{
+  --main-size:var(--so-loader-main-size);
+  --text-color:var(--so-loader-text-color);
+  --shine-color:var(--so-loader-shine-color);
+  --shadow-color:var(--so-loader-shadow-color);
+  display:flex;justify-content:center;align-items:center;overflow:hidden;user-select:none;position:relative;
+  font-size:clamp(9px,2.8vw,16px);font-weight:900;text-transform:uppercase;color:var(--text-color);
+  width:7.3em;height:1em;filter:drop-shadow(0 0 .05em var(--shine-color));
+}
+.so-loader-text{display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;position:absolute}
+.so-loader-text:nth-child(1){clip-path:polygon(0% 0%,11.11% 0%,11.11% 100%,0% 100%);font-size:calc(var(--main-size)/20);margin-left:-2.1em;opacity:.6}
+.so-loader-text:nth-child(2){clip-path:polygon(11.11% 0%,22.22% 0%,22.22% 100%,11.11% 100%);font-size:calc(var(--main-size)/16);margin-left:-.98em;opacity:.7}
+.so-loader-text:nth-child(3){clip-path:polygon(22.22% 0%,33.33% 0%,33.33% 100%,22.22% 100%);font-size:calc(var(--main-size)/13);margin-left:-.33em;opacity:.8}
+.so-loader-text:nth-child(4){clip-path:polygon(33.33% 0%,44.44% 0%,44.44% 100%,33.33% 100%);font-size:calc(var(--main-size)/11);margin-left:-.05em;opacity:.9}
+.so-loader-text:nth-child(5){clip-path:polygon(44.44% 0%,55.55% 0%,55.55% 100%,44.44% 100%);font-size:calc(var(--main-size)/10);margin-left:0;opacity:1}
+.so-loader-text:nth-child(6){clip-path:polygon(55.55% 0%,66.66% 0%,66.66% 100%,55.55% 100%);font-size:calc(var(--main-size)/11);margin-left:.05em;opacity:.9}
+.so-loader-text:nth-child(7){clip-path:polygon(66.66% 0%,77.77% 0%,77.77% 100%,66.66% 100%);font-size:calc(var(--main-size)/13);margin-left:.33em;opacity:.8}
+.so-loader-text:nth-child(8){clip-path:polygon(77.77% 0%,88.88% 0%,88.88% 100%,77.77% 100%);font-size:calc(var(--main-size)/16);margin-left:.98em;opacity:.7}
+.so-loader-text:nth-child(9){clip-path:polygon(88.88% 0%,100% 0%,100% 100%,88.88% 100%);font-size:calc(var(--main-size)/20);margin-left:2.1em;opacity:.6}
+.so-loader-text span{animation:so-loader-scrolling 2s cubic-bezier(.1,.6,.9,.4) infinite,so-loader-shadow 2s cubic-bezier(.1,.6,.9,.4) infinite}
+.so-loader-text:nth-child(1) span{background:linear-gradient(to right,var(--text-color) 4%,var(--shadow-color) 7%);background-size:200% auto;background-clip:text;color:transparent}
+.so-loader-text:nth-child(2) span{background:linear-gradient(to right,var(--text-color) 9%,var(--shadow-color) 13%);background-size:200% auto;background-clip:text;color:transparent}
+.so-loader-text:nth-child(3) span{background:linear-gradient(to right,var(--text-color) 15%,var(--shadow-color) 18%);background-size:200% auto;background-clip:text;color:transparent}
+.so-loader-text:nth-child(4) span{background:linear-gradient(to right,var(--text-color) 20%,var(--shadow-color) 23%);background-size:200% auto;background-clip:text;color:transparent}
+.so-loader-text:nth-child(6) span{background:linear-gradient(to right,var(--shadow-color) 29%,var(--text-color) 32%);background-size:200% auto;background-clip:text;color:transparent}
+.so-loader-text:nth-child(7) span{background:linear-gradient(to right,var(--shadow-color) 34%,var(--text-color) 37%);background-size:200% auto;background-clip:text;color:transparent}
+.so-loader-text:nth-child(8) span{background:linear-gradient(to right,var(--shadow-color) 39%,var(--text-color) 42%);background-size:200% auto;background-clip:text;color:transparent}
+.so-loader-text:nth-child(9) span{background:linear-gradient(to right,var(--shadow-color) 45%,var(--text-color) 48%);background-size:200% auto;background-clip:text;color:transparent}
+.so-loader-line{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;height:.05em;width:calc(var(--main-size)/2);margin-top:.9em;border-radius:.05em}
+.so-loader-line::before{content:"";position:absolute;height:100%;width:100%;background-color:var(--text-color);opacity:.3}
+.so-loader-line::after{content:"";position:absolute;height:100%;width:100%;background-color:var(--text-color);border-radius:.05em;transform:translateX(-90%);animation:so-loader-wobble 2s cubic-bezier(.5,.8,.5,.2) infinite}
+@keyframes so-loader-wobble{0%{transform:translateX(-90%)}50%{transform:translateX(90%)}100%{transform:translateX(-90%)}}
+@keyframes so-loader-scrolling{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes so-loader-shadow{0%{background-position:-98% 0}100%{background-position:102% 0}}
+@media(prefers-reduced-motion:reduce){.so-page-loader{transition:none}.so-loader-text span,.so-loader-line::after{animation:none!important}}
