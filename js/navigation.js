@@ -39,7 +39,7 @@ if (header) {
       return;
     }
     const name = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split("@")[0] || "Member";
-    const initials = name.trim().split(/\\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "U";
+    const initials = name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "U";
     accountAvatar.textContent = initials;
     accountLabel.textContent = name;
     accountLink.setAttribute("aria-label", "Signed in as " + name);
