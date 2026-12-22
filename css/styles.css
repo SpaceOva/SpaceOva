@@ -421,3 +421,8 @@ body[dir=rtl] .project-info{text-align:right}
 @keyframes so-keyframes-heart-celebrate{0%{transform:scale(0)}50%{opacity:1;filter:brightness(1.5)}100%{transform:scale(1.4);opacity:0}}
 @media(max-width:560px){.so-creator-section{padding-bottom:48px}.so-creator-card,.so-creator-glass{min-height:300px}.so-creator-glass{padding:25px 20px}.so-creator-orbit-one{right:-155px}.so-creator-orbit-two{right:-55px}.so-creator-actions{gap:12px}.so-heart-container{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.so-creator-card,.so-creator-orbit,.so-creator-view,.so-creator-socials a{transition:none}.so-heart-filled,.so-heart-celebrate{animation:none}}
+
+/* SpaceOva creator appreciation feedback */
+.so-heart-status{font:500 10px "DM Sans",sans-serif;letter-spacing:.15px;color:#d0ddf5;min-width:126px;opacity:.82;transition:color .25s,opacity .25s}
+.so-heart-container:has(.so-heart-checkbox:checked)+.so-heart-status{color:#ff91b3;opacity:1}
+@media(max-width:560px){.so-heart-status{min-width:0;font-size:9px}}
