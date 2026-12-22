@@ -24,3 +24,18 @@
 .so-dash-ai{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:clamp(20px,4vw,32px);background:linear-gradient(115deg,rgba(76,105,164,.18),rgba(128,102,190,.13)),var(--surface)}.so-dash-ai p{max-width:620px;color:var(--muted);font-size:12px;line-height:1.8}.so-dash-ai button{flex-shrink:0}.so-dash-footer{text-align:center;padding-top:24px;font-size:11px}
 @media(max-width:760px){.so-dash-welcome{align-items:flex-start;flex-direction:column}.so-dash-stats{gap:8px}.so-dash-stat{padding:14px}.so-dash-stat strong{font-size:27px}.so-dash-stat span{font-size:8px}.so-dash-stat small{font-size:9px}.so-dash-layout{grid-template-columns:1fr}.so-dash-ai{align-items:flex-start;flex-direction:column}}
 @media(max-width:380px){.so-dash-stats{grid-template-columns:1fr}.so-dash-task-form{flex-direction:column}.so-dash-task-form button{padding:12px}}
+
+
+/* Notifications V1 */
+.so-dash-notifications{margin-bottom:16px}
+.so-dash-notification-count{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;margin-left:7px;padding:4px 9px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font:600 10px "DM Sans";letter-spacing:0}
+.so-dash-notification-count.has-unread{color:#fff;background:linear-gradient(110deg,#668bd0,#8e78e8);border-color:transparent}
+.so-dash-notification-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.so-dash-notification{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);font-size:12px}
+.so-dash-notification.unread{border-color:rgba(126,145,225,.42);background:linear-gradient(110deg,rgba(102,139,208,.10),rgba(142,120,232,.08)),var(--surface2)}
+.so-dash-notification-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:var(--surface);color:var(--lav);font-size:20px}
+.so-dash-notification-copy{flex:1;min-width:0;line-height:1.55}
+.so-dash-notification-copy b{font-weight:700}
+.so-dash-notification-copy small{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.so-dash-notification>a{color:var(--muted);text-decoration:none;padding:7px}
+.so-dash-notifications button:disabled{opacity:.5;cursor:not-allowed}
