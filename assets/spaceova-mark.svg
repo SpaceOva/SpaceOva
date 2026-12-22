@@ -1,8 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5d9cff"/><stop offset=".55" stop-color="#8065ef"/><stop offset="1" stop-color="#40c6d8"/></linearGradient></defs>
-<rect width="64" height="64" rx="19" fill="#101a31"/>
-<circle cx="32" cy="32" r="20" fill="none" stroke="url(#g)" stroke-width="3.5"/>
-<ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(-32 32 32)" fill="none" stroke="#a9c8ff" stroke-width="2.4" opacity=".9"/>
-<circle cx="49" cy="18" r="4.2" fill="#71d7ec"/>
-<path d="M23 41V23h5.2l7.7 10.2V23H41v18h-5.1l-7.8-10.3V41z" fill="#f4f7ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SpaceOva">
+  <defs>
+    <linearGradient id="spaceova-mark" x1="8" y1="6" x2="57" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8fc5b8"/>
+      <stop offset=".55" stop-color="#6e9fb0"/>
+      <stop offset="1" stop-color="#879bc3"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="19" fill="#172b35"/>
+  <path d="M46.5 17.5a22 22 0 1 0 2.2 27.2" fill="none" stroke="url(#spaceova-mark)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M43.5 20.5c-3.4-3-8-4.5-13-4.5-8.5 0-14 4.4-14 10.5 0 5.8 4.6 8.3 13.2 10.1 7.6 1.6 10.6 2.6 10.6 6.1 0 3.3-3.5 5.5-8.9 5.5-5.1 0-9.5-1.8-13-5.1" fill="none" stroke="#f4faf8" stroke-width="4.1" stroke-linecap="round"/>
+  <circle cx="48.8" cy="15.3" r="4.2" fill="#b9d8d0"/>
+  <circle cx="13.2" cy="48.5" r="2.5" fill="#86aeb9"/>
 </svg>
