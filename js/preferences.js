@@ -223,7 +223,7 @@ export function initPreferences({ supabase, themeToggle, languageSelect }) {
   }).catch(error => console.warn("SpaceOva account preferences:", error?.message || error));
   supabase.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_IN" || event === "INITIAL_SESSION" || event === "USER_UPDATED") {
-      loadAccountPreferences(session?.user);
+      setTimeout(() => loadAccountPreferences(session?.user), 0);
     }
   });
 
