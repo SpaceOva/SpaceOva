@@ -30,8 +30,11 @@ if (header) {
   const accountLink = header.querySelector(".nova-account");
   const accountAvatar = header.querySelector("#novaAvatar");
   const accountLabel = header.querySelector("#novaAccountLabel");
+  let signedInUser = null;
   const updateAccount = (user) => {
+    signedInUser = user || null;
     if (!user) {
+      accountLink.href = "./auth.html";
       accountAvatar.textContent = "S";
       accountLabel.textContent = "Sign in";
       accountLink.setAttribute("aria-label", "Sign in or create an account");
@@ -40,11 +43,25 @@ if (header) {
     }
     const name = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split("@")[0] || "Member";
     const initials = name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "U";
+    accountLink.href = "#account";
     accountAvatar.textContent = initials;
     accountLabel.textContent = name;
     accountLink.setAttribute("aria-label", "Signed in as " + name);
-    accountLink.title = user.email || name;
+    accountLink.title = (user.email || name) + " — signed in";
   };
+  accountLink.addEventListener("click", (event) => {
+    if (!signedInUser) return;
+    event.preventDefault();
+    let toast = document.querySelector(".nova-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.className = "nova-toast";
+      document.body.append(toast);
+    }
+    toast.textContent = "You are already signed in to SpaceOva.";
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2600);
+  });
   supabase.auth.getSession().then(({ data, error }) => {
     if (!error) updateAccount(data.session?.user || null);
   });
