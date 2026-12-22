@@ -63,7 +63,12 @@ if (header) {
     <div class="nova-side-search"><label for="novaSearch">Search SpaceOva</label><div class="nova-search"><span aria-hidden="true">⌕</span><input id="novaSearch" type="search" placeholder="Search pages…" aria-label="Search SpaceOva"><div class="nova-search-results" id="novaSearchResults"></div></div></div>
     <p class="nova-side-label">${label("EXPLORE")}</p>
     <nav class="nova-side-links">${items.map(([url,en,ico])=>`<a href="./${url}" class="${current===url?"active":""}"><span class="nova-nav-icon">${ico}</span><span>${label(en)}</span><b>›</b></a>`).join("")}</nav>
-    <div class="nova-side-settings"><p class="nova-side-label">PREFERENCES</p><button id="themeToggle" class="nova-setting-btn" type="button"><span>◐</span><span>Toggle appearance</span></button><div class="nova-language-note">Language <strong>English</strong></div></div>
+    <div class="nova-side-settings"><p class="nova-side-label">PREFERENCES</p><div class="nova-theme-row"><span class="nova-theme-label">Appearance</span><label class="so-theme-switch" title="Toggle light and dark mode" aria-label="Toggle light and dark mode">
+<input id="themeToggle" type="checkbox" role="switch" aria-label="Light mode">
+<span class="so-theme-slider">
+<span class="so-theme-star so-theme-star-1"></span><span class="so-theme-star so-theme-star-2"></span><span class="so-theme-star so-theme-star-3"></span>
+<svg viewBox="0 0 16 16" class="so-theme-cloud" aria-hidden="true"><path transform="matrix(.77976 0 0 .78395-299.99-418.63)" fill="#fff" d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925"></path></svg>
+</span></label></div><div class="nova-language-note">Language <strong>English</strong></div></div>
     <div class="nova-side-bottom"><a href="./profile.html">♙ <span>${label("My profile")}</span></a><a href="./admin/">⚙ <span>${label("Admin access")}</span></a><small>EXPLORE BEYOND LIMITS</small></div>
   </aside></div>`;
   document.body.prepend(drawer);
@@ -75,8 +80,11 @@ if (header) {
   search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();const matches=items.filter(([,en])=>en.toLowerCase().includes(q));results.innerHTML=q?matches.map(([u,en])=>`<a href="./${u}">${label(en)}</a>`).join("")||`<span>${label("No results")}</span>`:"";results.classList.toggle("visible",!!q)});
   search.addEventListener("keydown",e=>{if(e.key==="Enter"){const first=results.querySelector("a");if(first)location.href=first.href;else if(search.value.trim())location.href="./about.html"}});
   document.addEventListener("click",e=>{if(!e.target.closest(".nova-search"))results.classList.remove("visible")});
-  document.querySelector("#themeToggle").addEventListener("click",()=>{const light=!document.body.classList.contains("light");document.body.classList.toggle("light",light);localStorage.setItem("spaceova-theme",light?"light":"dark")});
-  document.body.classList.toggle("light",localStorage.getItem("spaceova-theme")==="light");
+  const themeToggle=document.querySelector("#themeToggle");
+  const savedTheme=localStorage.getItem("spaceova-theme")==="light";
+  document.body.classList.toggle("light",savedTheme);
+  themeToggle.checked=savedTheme;
+  themeToggle.addEventListener("change",()=>{const light=themeToggle.checked;document.body.classList.toggle("light",light);localStorage.setItem("spaceova-theme",light?"light":"dark");themeToggle.setAttribute("aria-label",light?"Light mode enabled":"Dark mode enabled");});
   document.documentElement.lang="en";document.documentElement.dir="ltr";document.body.dir="ltr";
 }
 
