@@ -1,10 +1,4 @@
 import {supabase} from "./supabase-client.js";
-const read=(k,d)=>{try{return localStorage.getItem(k)||d}catch{return d}};
-function apply(){const ar=read("spaceova-language","en")==="ar";document.documentElement.lang=ar?"ar":"en";document.documentElement.dir=ar?"rtl":"ltr";document.body.dir=document.documentElement.dir;document.body.classList.toggle("light",read("spaceova-theme","dark")==="light");document.getElementById("languageToggle").textContent=ar?"EN":"عربي"}
-apply();
-document.getElementById("languageToggle").addEventListener("click",()=>{try{localStorage.setItem("spaceova-language",read("spaceova-language","en")==="en"?"ar":"en")}catch{}apply()});
-document.getElementById("themeToggle").addEventListener("click",()=>{try{localStorage.setItem("spaceova-theme",read("spaceova-theme","dark")==="dark"?"light":"dark")}catch{}apply()});
-document.getElementById("menuToggle").addEventListener("click",()=>document.querySelector(".main-nav").classList.toggle("open"));
 document.getElementById("year").textContent=new Date().getFullYear();
 const slug=new URLSearchParams(location.search).get("slug");
 async function load(){const status=document.getElementById("postStatus");if(!slug){status.textContent="This journal entry could not be found.";return}
