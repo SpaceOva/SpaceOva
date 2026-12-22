@@ -6,7 +6,7 @@ This folder is the organized home for the technologies used to learn, prototype,
 
 | Area | Technology | Purpose | Status |
 |---|---|---|---|
-| Frontend | TypeScript | Safer browser-side features and gradual migration from JavaScript | Starter |
+| Frontend | TypeScript | Safer browser-side features and gradual migration from JavaScript | Integrated: shared navigation |
 | Backend | Node.js + TypeScript | Future API services and trusted server-side logic | Scaffold only |
 | Data | SQL | PostgreSQL queries, schema planning, and migrations | Reference only |
 | Automation / AI | Python | Scripts, data tasks, and future AI integrations | Starter |
@@ -26,7 +26,7 @@ This folder is the organized home for the technologies used to learn, prototype,
 
 The public website is hosted on GitHub Pages, which serves static files. It does not run a persistent Node.js, Python, Ruby, PHP, Java, C++, or C# server. The backend examples in this folder are not deployed by GitHub Pages. A future service needs a suitable server/runtime host and environment-managed secrets.
 
-The current production app continues to use its existing HTML, CSS, JavaScript modules, and Supabase integration. Nothing in this lab replaces those files or changes the live database.
+The current production app continues to use its existing HTML, CSS, JavaScript modules, and Supabase integration. The shared navigation now has a TypeScript source at `js/navigation.ts`; GitHub Actions compiles it into the production `js/navigation.js` asset before publishing. The Technology Lab is available at `technology.html`. Other language folders remain isolated starters and do not change the live database.
 
 ## Safety rules
 
