@@ -164,3 +164,25 @@ button,a,input,textarea,select{touch-action:manipulation}
  html{scroll-behavior:auto}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* V1.9.1 — Arabic mobile composition and featured-project empty state */
+@media(max-width:560px){
+  .hero{padding-top:42px;padding-bottom:58px;gap:8px}
+  .hero-copy{width:100%;max-width:none}
+  body[dir=rtl] .hero-copy{text-align:right}
+  body[dir=rtl] .hero .eyebrow{justify-content:flex-start}
+  body[dir=rtl] .hero h1{max-width:100%;font-size:clamp(37px,9.5vw,46px);line-height:1.2;overflow-wrap:normal}
+  body[dir=rtl] .hero-lead{max-width:100%;margin-inline:0}
+  body[dir=rtl] .hero-actions{justify-content:flex-start}
+  .hero-meta{margin-top:28px}
+  .hero-art{height:255px;margin-top:0}
+  .projects-section{padding-top:34px;padding-bottom:56px}
+  .section-heading{gap:10px;margin-bottom:20px}
+  .section-heading .eyebrow{margin-bottom:6px}
+  .empty-note{margin:16px 0 0;padding:17px 16px;text-align:center;line-height:1.8;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:13px}
+}
+@media(min-width:561px) and (max-width:900px){
+  .projects-section{padding-top:52px}
+  .hero{padding-bottom:68px}
+}
