@@ -856,3 +856,87 @@ body.light .so-float-btn,body.light .so-top-btn{background:linear-gradient(145de
   .nova-sidebar{box-sizing:border-box;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
   .nova-side-links{min-height:0}
 }
+
+
+/* SpaceOva V2.2 — responsive sidebar and navigation stability */
+body.nova-drawer-open{overflow:hidden!important;overscroll-behavior:none}
+.nova-drawer-backdrop{box-sizing:border-box}
+.nova-sidebar{box-sizing:border-box;min-width:0;min-height:0}
+.nova-sidebar .nova-side-search,.nova-sidebar .nova-side-settings,.nova-sidebar .nova-side-bottom{min-width:0;width:100%}
+.nova-side-links a{min-width:0}
+.nova-side-links a>span:nth-child(2){min-width:0}
+.nova-side-settings{display:grid;gap:8px}
+.nova-theme-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.nova-language-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.nova-language-row label,.nova-theme-label{min-width:0;font-size:12px;color:var(--text)}
+.nova-language-row select{width:min(145px,58%);min-width:0;min-height:38px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--text)}
+.nova-side-bottom a,.nova-side-bottom button{min-width:0;text-align:start}
+.nova-sidebar :focus-visible{outline-offset:2px}
+@media(min-width:1100px){
+  .nova-drawer-backdrop{
+    position:fixed!important;top:76px!important;bottom:0!important;left:0!important;right:auto!important;
+    width:280px!important;height:auto!important;overflow:hidden!important;z-index:40!important;
+    opacity:1!important;visibility:visible!important;background:transparent!important;backdrop-filter:none!important;
+  }
+  .nova-sidebar{
+    position:absolute!important;inset:0!important;width:280px!important;max-width:280px!important;height:100%!important;
+    max-height:none!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;
+    padding:16px 14px 14px!important;transform:none!important;border-radius:0!important;
+    overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  }
+  .nova-sidebar::-webkit-scrollbar{width:6px}
+  .nova-sidebar::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+  html[dir="rtl"] .nova-drawer-backdrop{left:auto!important;right:0!important}
+  html[dir="rtl"] .nova-sidebar{left:auto!important;right:0!important}
+  .nova-header{padding-inline-start:310px!important;padding-inline-end:clamp(14px,4vw,54px)!important}
+  html[dir="rtl"] .nova-header{padding-inline-start:clamp(14px,4vw,54px)!important;padding-inline-end:310px!important}
+  main,.site-footer,.so-global-footer{margin-inline-start:280px!important;margin-inline-end:0!important}
+  .nova-side-top{padding:2px 4px 12px!important;min-height:44px!important}
+  .nova-side-search{padding:0 2px 10px!important}
+  .nova-side-links{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;gap:4px!important;min-height:0!important;overflow:visible!important;padding:0 2px 10px!important}
+  .nova-side-links a{min-height:40px!important;padding:8px 10px!important;gap:10px!important;line-height:1.3!important}
+  .nova-side-settings{padding:9px 2px 7px!important}
+  .nova-side-bottom{margin-top:4px!important;padding:9px 2px 2px!important;gap:6px!important}
+}
+@media(max-width:1099px){
+  .nova-drawer-backdrop{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;overflow:hidden!important;z-index:1000!important}
+  .nova-sidebar{
+    position:absolute!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;
+    width:min(350px,calc(100vw - 44px))!important;max-width:88vw!important;height:100%!important;max-height:100dvh!important;
+    padding:18px 14px max(18px,env(safe-area-inset-bottom))!important;overflow-x:hidden!important;overflow-y:auto!important;
+    display:flex!important;flex-direction:column!important;gap:0!important;transform:translateX(-105%)!important;
+    overscroll-behavior:contain;box-shadow:0 18px 70px rgba(2,8,20,.3);
+  }
+  html[dir="rtl"] .nova-sidebar{left:auto!important;right:0!important;transform:translateX(105%)!important}
+  .nova-drawer-backdrop.open .nova-sidebar{transform:translateX(0)!important}
+  .nova-side-top{flex:0 0 auto!important;padding:3px 4px 16px!important}
+  .nova-side-search{flex:0 0 auto!important;padding:0 2px 14px!important}
+  .nova-side-links{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;gap:4px!important;min-height:0!important;overflow:visible!important;padding:0 2px 12px!important}
+  .nova-side-links a{min-height:43px!important;padding:10px 11px!important}
+  .nova-side-settings{flex:0 0 auto!important}
+  .nova-side-bottom{flex:0 0 auto!important;margin-top:8px!important}
+  .nova-header{padding-inline:clamp(10px,3vw,24px)!important}
+  main,.site-footer,.so-global-footer{margin-inline:0!important}
+}
+@media(max-width:700px){
+  .nova-header{height:64px!important;min-height:64px!important;gap:8px!important}
+  .nova-menu-btn{width:40px!important;height:40px!important;flex:0 0 40px}
+  .nova-brand{min-width:0!important}
+  .nova-actions{min-width:0!important}
+  .nova-account{max-width:38px!important}
+}
+@media(max-height:760px) and (min-width:701px) and (max-width:1099px){
+  .nova-sidebar{padding-top:12px!important}
+  .nova-side-top{padding-bottom:10px!important}
+  .nova-side-links a{min-height:39px!important;padding-block:8px!important}
+}
+@media(max-height:760px) and (min-width:1100px){
+  .nova-sidebar{padding-top:10px!important;padding-bottom:10px!important}
+  .nova-side-top{padding-bottom:8px!important;min-height:38px!important}
+  .nova-side-search{padding-bottom:7px!important}
+  .nova-side-links a{min-height:36px!important;padding-block:6px!important}
+  .nova-side-settings{padding-block:6px!important}
+  .nova-side-bottom{gap:4px!important;padding-top:6px!important}
+}
+@media(prefers-reduced-motion:reduce){.nova-sidebar,.nova-drawer-backdrop{transition:none!important}}
