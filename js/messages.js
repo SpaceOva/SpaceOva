@@ -86,6 +86,11 @@ async function init(){
  if(error||!data.user){location.replace("./auth.html");return;}
  user=data.user;
  await Promise.all([loadConversations(),loadDirectory()]);
+ const requestedConversation=new URLSearchParams(location.search).get("c");
+ if(requestedConversation){
+  const exists=conversationRows.some(conversation=>conversation.id===requestedConversation);
+  if(exists) await openConversation(requestedConversation);
+ }
  say("Your private inbox is ready.");
 }
 init().catch(err=>say(err.message||"Messages could not load.",true));
