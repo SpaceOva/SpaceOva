@@ -215,3 +215,31 @@ body.light .so-page-loader{background:rgba(232,239,250,.96)}
   .so-help-tooltip>svg,.so-help-tooltip-text{transition:none}
   .so-help-tooltip:hover>svg,.so-help-tooltip:focus-visible>svg{animation:none}
 }
+
+
+/* From Uiverse.io by 3bdel3ziz-T - https://uiverse.io/3bdel3ziz-T/lucky-bullfrog-15
+   MIT License, Copyright (c) 3bdel3ziz-T (3bdel3zizT)
+   Adapted as SpaceOva's compact mobile quick-navigation dock.
+*/
+.so-mobile-dock{display:none}
+@media(max-width:700px){
+ .so-mobile-dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:89;width:min(270px,calc(100vw - 110px));min-width:220px;height:54px;padding:0 5px;display:flex;align-items:center;justify-content:space-evenly;border:1px solid rgba(157,184,225,.18);border-radius:22px;background:rgba(16,24,39,.88);box-shadow:0 12px 35px rgba(2,8,20,.28);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+ .so-dock-item{position:relative;display:grid;place-items:center;flex:1;height:100%;cursor:pointer}
+ .so-dock-item input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+ .so-dock-icon{width:19px;height:19px;fill:#8492a8;transition:fill .25s ease,transform .3s ease}
+ .so-dock-item:hover .so-dock-icon{fill:#91aee0}
+ .so-dock-item:has(input:checked) .so-dock-icon{fill:#83a8e8;transform:translateY(-3px) scale(1.14)}
+ .so-dock-item::after{content:"";position:absolute;bottom:7px;left:50%;width:0;height:2px;border-radius:4px;background:#83a8e8;transform:translateX(-50%);transition:width .25s ease}
+ .so-dock-item:has(input:checked)::after{width:48%}
+ .so-dock-item input:focus-visible+.so-dock-icon{outline:2px solid #83a8e8;outline-offset:5px;border-radius:4px}
+ .so-dock-tooltip{position:absolute;bottom:calc(100% + 11px);left:50%;transform:translate(-50%,5px);padding:6px 9px;border:1px solid rgba(157,184,225,.18);border-radius:8px;background:#283852;color:#f4f7ff;font:600 10px 'Space Grotesk',sans-serif;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+ .so-dock-item:hover .so-dock-tooltip,.so-dock-item:focus-within .so-dock-tooltip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+ body.light .so-mobile-dock{background:rgba(247,250,255,.91);border-color:rgba(68,94,139,.18);box-shadow:0 12px 35px rgba(42,62,95,.16)}
+ body.light .so-dock-icon{fill:#71809a}
+ body.light .so-dock-item:has(input:checked) .so-dock-icon{fill:#477bc5}
+ body.light .so-dock-item::after{background:#477bc5}
+ body.light .so-dock-tooltip{background:#e9eff9;color:#26364f;border-color:rgba(68,94,139,.18)}
+ .so-float-stack{bottom:82px!important}
+ .so-panel{bottom:246px!important}
+}
+@media(prefers-reduced-motion:reduce){.so-dock-icon,.so-dock-item::after,.so-dock-tooltip{transition:none}}
