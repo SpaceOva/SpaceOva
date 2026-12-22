@@ -24,7 +24,7 @@ jobs:
       - name: Validate required pages and assets
         run: |
           set -eu
-          for file in index.html about.html contact.html skills.html tools.html dashboard.html profile.html auth.html projects.html blog.html post.html admin/index.html js/supabase-client.js assets/spaceova-mark.svg; do
+          for file in index.html about.html contact.html skills.html tools.html uiux-lab.html dashboard.html profile.html auth.html projects.html blog.html post.html admin/index.html js/supabase-client.js assets/spaceova-mark.svg; do
             test -f "$file"
           done
       - name: Check local HTML links and assets
