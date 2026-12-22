@@ -3,7 +3,37 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const status=m=>{$("memberStatus").textContent=m;};
 const imageUrl=v=>/^https?:\/\//i.test(String(v||""))?String(v):"";
+
+async function setupFollow(profile,user){
+ const root=$("memberSocialActions"),button=$("memberFollowButton"),stats=$("memberFollowStats");
+ if(user?.id===profile.user_id)return;
+ root.hidden=false;
+ if(!user){button.textContent="Sign in to follow";button.addEventListener("click",()=>location.href="./auth.html");}
+ const refresh=async()=>{
+  const [followers,following,relation]=await Promise.all([
+   supabase.from("member_follows").select("follower_id",{count:"exact",head:true}).eq("following_id",profile.user_id),
+   supabase.from("member_follows").select("following_id",{count:"exact",head:true}).eq("follower_id",profile.user_id),
+   user?supabase.from("member_follows").select("following_id").eq("follower_id",user.id).eq("following_id",profile.user_id).maybeSingle():Promise.resolve({data:null,error:null})
+  ]);
+  if(followers.error)throw followers.error;if(following.error)throw following.error;if(relation.error)throw relation.error;
+  stats.textContent=(followers.count||0)+" followers · "+(following.count||0)+" following";
+  if(user){button.textContent=relation.data?"Following · Unfollow":"Follow";button.classList.toggle("secondary",!!relation.data);button.dataset.following=String(!!relation.data);}
+ };
+ await refresh();
+ if(user)button.addEventListener("click",async()=>{
+  if(button.disabled)return;button.disabled=true;
+  try{
+   const result=button.dataset.following==="true"
+    ?await supabase.from("member_follows").delete().eq("follower_id",user.id).eq("following_id",profile.user_id)
+    :await supabase.from("member_follows").insert({follower_id:user.id,following_id:profile.user_id});
+   if(result.error)throw result.error;await refresh();status(button.dataset.following==="true"?"You're following this explorer.":"You unfollowed this explorer.");
+  }catch(error){status(error.message||"Could not update this follow.",true);}
+  finally{button.disabled=false;}
+ });
+}
+
 async function init(){
+ const {data:authData}=await supabase.auth.getUser();const currentUser=authData?.user||null;
  const username=new URLSearchParams(location.search).get("u")?.toLowerCase();
  if(!username){status("No creator username was provided.");return;}
  const {data:profile,error}=await supabase.from("member_profiles").select("user_id,username,display_name,bio,avatar_url,cover_url,social_links,created_at").eq("username",username).eq("is_public",true).maybeSingle();
@@ -11,7 +41,7 @@ async function init(){
  const name=profile.display_name||"SpaceOva explorer",avatar=imageUrl(profile.avatar_url),cover=imageUrl(profile.cover_url);
  $("memberName").textContent=name;$("memberUsername").textContent="@"+profile.username;$("memberBio").textContent=profile.bio||"Exploring ideas and building new things.";
  $("memberAvatar").innerHTML=avatar?'<img src="'+esc(avatar)+'" alt="">':esc(name.slice(0,1).toUpperCase());
- document.title=name+" — SpaceOva";$("memberContent").hidden=false;status("");
+ document.title=name+" — SpaceOva";$("memberContent").hidden=false;status("");await setupFollow(profile,currentUser);
  if(cover){$("memberCover").style.backgroundImage="linear-gradient(90deg,rgba(8,13,23,.12),transparent 65%),url("+JSON.stringify(cover)+")";$("memberCover").hidden=false;}
  const socialLabels={website:"Website",github:"GitHub",instagram:"Instagram",x:"X / Twitter",telegram:"Telegram"};
  const socials=profile.social_links&&typeof profile.social_links==="object"?profile.social_links:{};
