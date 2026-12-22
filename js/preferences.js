@@ -14,7 +14,7 @@ const translations = {
   "Community":"المجتمع","THE EXPLORERS NETWORK":"شبكة المستكشفين","A place to share what you're making, discover creators and exchange ideas.":"مكان لمشاركة أعمالك واكتشاف المبدعين وتبادل الأفكار.",
   "What's orbiting in your mind?":"ما الفكرة التي تدور في ذهنك؟","Your post":"منشورك","Share a project update, question or idea…":"شارك تحديثاً عن مشروع أو سؤالاً أو فكرة…","Publish to community ↗":"انشر في المجتمع ↗",
   "LIVE FROM THE COMMUNITY":"مباشرة من المجتمع","Recent posts":"أحدث المنشورات","Refresh":"تحديث","MEET THE PEOPLE":"تعرّف على الأعضاء","Explorers":"المستكشفون","JOIN THE ORBIT":"انضم إلى المدار","Have something to share?":"هل لديك شيء لتشاركه؟","Sign in or create an account to publish updates and join the community.":"سجّل الدخول أو أنشئ حساباً لنشر التحديثات والانضمام إلى المجتمع.","Join SpaceOva ↗":"انضم إلى SpaceOva ↗",
-  "Home ↗":"الرئيسية ↗","Community ↗":"المجتمع ↗","Workspace ↗":"مساحة العمل ↗"
+  "Home ↗":"الرئيسية ↗","Community ↗":"المجتمع ↗","Workspace ↗":"مساحة العمل ↗",
   "Meet the creator":"تعرّف على المبدع","More about me ↓":"المزيد عني ↓","Curiosity first":"الفضول أولاً","Room to create":"مساحة للإبداع","Always exploring":"استكشاف مستمر",
   "INDEPENDENT CREATOR • DIGITAL EXPLORER":"مبدع مستقل • مستكشف رقمي","Ideas become":"الأفكار تصبح","infinite worlds.":"عوالم لا نهائية.",
   "A personal universe where technology, creativity and curiosity meet. Welcome to SpaceOva.":"مساحة شخصية يلتقي فيها عالم التقنية والإبداع والفضول. أهلاً بك في SpaceOva.",
