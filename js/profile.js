@@ -1,73 +1,177 @@
 import { supabase } from "./supabase-client.js";
 
-const form = document.getElementById("profileForm");
-const nameInput = document.getElementById("profileName");
-const emailInput = document.getElementById("profileEmailInput");
-const heading = document.getElementById("profileHeading");
-const emailText = document.getElementById("profileEmail");
-const avatar = document.getElementById("profileAvatar");
-const message = document.getElementById("profileMessage");
-const saveButton = document.getElementById("saveProfile");
-const signOutButton = document.getElementById("signOutButton");
-const editButton = document.getElementById("editProfileButton");
-const cancelButton = document.getElementById("cancelProfile");
+const $ = id => document.getElementById(id);
+const form = $("profileForm");
+const nameInput = $("profileName");
+const emailInput = $("profileEmailInput");
+const bioInput = $("profileBioInput");
+const heading = $("profileHeading");
+const emailText = $("profileEmail");
+const avatar = $("profileAvatar");
+const bioText = $("profileBio");
+const cover = $("profileCover");
+const coverImage = $("profileCoverImage");
+const message = $("profileMessage");
+const saveButton = $("saveProfile");
+const signOutButton = $("signOutButton");
+const editButton = $("editProfileButton");
+const cancelButton = $("cancelProfile");
+const avatarFile = $("avatarFile");
+const coverFile = $("coverFile");
+const socialIds = { website: "socialWebsite", github: "socialGithub", instagram: "socialInstagram", x: "socialX", telegram: "socialTelegram" };
+let currentUser = null;
+let pendingAvatarUrl = "";
+let pendingCoverUrl = "";
 
 function showMessage(text, isError = false) {
   message.textContent = text;
-  message.style.color = isError ? "#ff9caa" : "#9fc1ff";
+  message.classList.toggle("is-error", isError);
 }
-
+function initials(name) {
+  return name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "U";
+}
+function safeUrl(value) {
+  if (!value) return "";
+  let candidate = value.trim();
+  if (!candidate) return "";
+  if (!/^https?:\/\//i.test(candidate)) candidate = "https://" + candidate;
+  try {
+    const url = new URL(candidate);
+    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+  } catch { return ""; }
+}
+function renderAvatar(target, url, name) {
+  target.replaceChildren();
+  if (url) {
+    const img = document.createElement("img");
+    img.src = url; img.alt = "Profile photo"; img.referrerPolicy = "no-referrer";
+    target.append(img);
+  } else target.textContent = initials(name);
+}
+function renderSocials(socials = {}) {
+  const root = $("profileSocials");
+  root.replaceChildren();
+  const labels = { website: "Website", github: "GitHub", instagram: "Instagram", x: "X / Twitter", telegram: "Telegram" };
+  let count = 0;
+  for (const [key, label] of Object.entries(labels)) {
+    const url = safeUrl(socials[key] || "");
+    if (!url) continue;
+    const link = document.createElement("a");
+    link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
+    link.textContent = label;
+    root.append(link); count++;
+  }
+  $("socialCount").textContent = count + (count === 1 ? " link" : " links");
+  if (!count) {
+    const empty = document.createElement("span");
+    empty.className = "social-empty"; empty.textContent = "No social links added yet.";
+    root.append(empty);
+  }
+}
 function displayUser(user) {
-  const name = user.user_metadata?.display_name || user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split("@")[0] || "Member";
+  currentUser = user;
+  const meta = user.user_metadata || {};
+  const name = meta.display_name || meta.full_name || meta.name || user.email?.split("@")[0] || "Member";
+  const photo = meta.profile_avatar_url || meta.avatar_url || meta.picture || meta.photo_url || "";
+  const coverUrl = meta.profile_cover_url || "";
+  const bio = meta.profile_bio || "A SpaceOva explorer.";
   heading.textContent = name;
   emailText.textContent = user.email || "";
-  nameInput.value = user.user_metadata?.display_name || user.user_metadata?.full_name || user.user_metadata?.name || name;
+  bioText.textContent = bio;
+  nameInput.value = meta.display_name || meta.full_name || meta.name || name;
   emailInput.value = user.email || "";
-  const picture = user.user_metadata?.avatar_url || user.user_metadata?.picture || user.user_metadata?.photo_url;
-  avatar.innerHTML = picture ? `<img src="${picture}" alt="Google profile photo" referrerpolicy="no-referrer">` : (name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "U");
+  bioInput.value = meta.profile_bio || "";
+  $("bioCounter").textContent = bioInput.value.length + " / 180";
+  renderAvatar(avatar, photo, name);
+  renderAvatar($("avatarPreview"), photo, name);
+  if (coverUrl) {
+    coverImage.src = coverUrl;
+    coverImage.hidden = false;
+    $("coverPreview").style.backgroundImage = 'url("' + coverUrl.replace(/["\\\\]/g, "") + '")';
+    $("coverPreview").textContent = "";
+  } else {
+    coverImage.removeAttribute("src"); coverImage.hidden = true;
+    $("coverPreview").style.backgroundImage = "";
+    $("coverPreview").textContent = "COVER";
+  }
+  renderSocials(meta.profile_socials || {});
+  for (const [key, id] of Object.entries(socialIds)) $(id).value = meta.profile_socials?.[key] || "";
+  pendingAvatarUrl = photo;
+  pendingCoverUrl = coverUrl;
 }
-
 async function loadProfile() {
   const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) {
-    location.replace("./auth.html");
-    return;
-  }
+  if (error || !data.user) { location.replace("./auth.html"); return; }
   displayUser(data.user);
 }
-
+async function uploadImage(file, type) {
+  if (!file) return "";
+  const allowed = ["image/jpeg", "image/png", "image/webp"];
+  if (!allowed.includes(file.type)) throw new Error("Please choose a JPG, PNG or WEBP image.");
+  if (file.size > 5 * 1024 * 1024) throw new Error("Image must be 5 MB or smaller.");
+  const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+  const path = currentUser.id + "/" + type + "-" + Date.now() + "." + extension;
+  const { error } = await supabase.storage.from("profile-media").upload(path, file, {
+    cacheControl: "3600", contentType: file.type, upsert: false
+  });
+  if (error) throw error;
+  const { data } = supabase.storage.from("profile-media").getPublicUrl(path);
+  return data.publicUrl;
+}
+async function handleImageChange(input, type) {
+  const file = input.files?.[0];
+  if (!file) return;
+  showMessage("Uploading " + (type === "avatar" ? "profile photo" : "cover image") + "…");
+  input.disabled = true;
+  try {
+    const url = await uploadImage(file, type);
+    const key = type === "avatar" ? "profile_avatar_url" : "profile_cover_url";
+    const { data, error } = await supabase.auth.updateUser({ data: { [key]: url } });
+    if (error) throw error;
+    displayUser(data.user);
+    showMessage(type === "avatar" ? "Profile photo updated." : "Cover image updated.");
+  } catch (error) {
+    showMessage(error.message || "Image upload failed. Please try again.", true);
+  } finally {
+    input.disabled = false;
+    input.value = "";
+  }
+}
 editButton.addEventListener("click", () => { form.hidden = false; nameInput.focus(); });
-cancelButton.addEventListener("click", () => { form.hidden = true; message.textContent = ""; loadProfile(); });
+cancelButton.addEventListener("click", () => { form.hidden = true; showMessage(""); loadProfile(); });
+bioInput.addEventListener("input", () => { $("bioCounter").textContent = bioInput.value.length + " / 180"; });
+avatarFile.addEventListener("change", () => handleImageChange(avatarFile, "avatar"));
+coverFile.addEventListener("change", () => handleImageChange(coverFile, "cover"));
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
   const displayName = nameInput.value.trim();
-  if (displayName.length < 2) {
-    showMessage("Please enter a name with at least 2 characters.", true);
-    return;
+  if (displayName.length < 2) { showMessage("Please enter a name with at least 2 characters.", true); return; }
+  const socials = {};
+  for (const [key, id] of Object.entries(socialIds)) {
+    const raw = $(id).value.trim();
+    if (raw && !safeUrl(raw)) { showMessage("Please enter a valid website link for " + key + ".", true); $(id).focus(); return; }
+    socials[key] = safeUrl(raw);
   }
   saveButton.disabled = true;
-  showMessage("Saving your changes…");
-  const { data, error } = await supabase.auth.updateUser({ data: { display_name: displayName } });
+  showMessage("Saving your profile…");
+  const { data, error } = await supabase.auth.updateUser({ data: {
+    display_name: displayName,
+    profile_bio: bioInput.value.trim(),
+    profile_avatar_url: pendingAvatarUrl,
+    profile_cover_url: pendingCoverUrl,
+    profile_socials: socials
+  }});
   saveButton.disabled = false;
-  if (error) {
-    showMessage(error.message || "Your changes could not be saved.", true);
-    return;
-  }
+  if (error) { showMessage(error.message || "Your changes could not be saved.", true); return; }
   displayUser(data.user);
   form.hidden = true;
   showMessage("Your profile has been updated.");
 });
-
 signOutButton.addEventListener("click", async () => {
   signOutButton.disabled = true;
   const { error } = await supabase.auth.signOut();
-  if (error) {
-    signOutButton.disabled = false;
-    showMessage(error.message || "Sign out failed.", true);
-    return;
-  }
+  if (error) { signOutButton.disabled = false; showMessage(error.message || "Sign out failed.", true); return; }
   location.replace("./index.html");
 });
-
 loadProfile();
