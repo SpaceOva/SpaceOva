@@ -1,1 +1,23 @@
 .auth-page{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:44px 16px 70px}.auth-panel{width:min(100%,460px);padding:clamp(24px,5vw,42px);border:1px solid var(--line,rgba(174,199,238,.2));border-radius:26px;background:rgba(29,39,57,.72);backdrop-filter:blur(26px);box-shadow:0 28px 90px rgba(0,0,0,.28);color:var(--text,#f2f6ff)}body.light .auth-panel{background:rgba(255,255,255,.82)}.auth-symbol{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#91b8fa,#4f70aa);color:#101a2c;font-size:25px;font-weight:800}.auth-kicker{margin:22px 0 8px;color:#9bbcf3;font:700 10px 'Space Grotesk',sans-serif;letter-spacing:2.4px}.auth-panel h1{margin:0;font-size:clamp(25px,5vw,34px);line-height:1.2}.auth-panel h1 span{color:#91b8fa}.auth-subtitle{margin:10px 0 24px;color:var(--muted,#aab8ce);font-size:14px}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;margin-bottom:18px;border:1px solid var(--line);border-radius:13px;background:rgba(7,13,24,.22)}.auth-tabs button{padding:11px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:600 13px inherit;cursor:pointer}.auth-tabs button.active{background:rgba(129,169,235,.17);color:var(--text)}.google-button,.auth-submit{width:100%;min-height:48px;border-radius:13px;font:600 14px inherit;cursor:pointer}.google-button{display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--line);background:rgba(255,255,255,.94);color:#202938}.google-button svg{width:19px;height:19px}.google-button:disabled,.auth-submit:disabled{opacity:.6;cursor:wait}.auth-divider{display:flex;align-items:center;gap:12px;margin:21px 0;color:var(--muted);font-size:11px}.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:var(--line)}#authForm{display:grid;gap:14px}#authForm label{display:grid;gap:7px;color:var(--muted);font-size:12px;font-weight:600}#authForm input{width:100%;min-height:46px;padding:0 13px;border:1px solid var(--line);border-radius:11px;outline:0;background:rgba(7,13,24,.28);color:var(--text);font:inherit;font-size:14px}body.light #authForm input{background:rgba(238,244,253,.8)}#authForm input:focus{border-color:#86aef5;box-shadow:0 0 0 3px rgba(134,174,245,.13)}.auth-submit{margin-top:4px;border:0;background:linear-gradient(110deg,#8fb5f3,#668bd0);color:#101a2c}.forgot-button{display:block;margin:14px auto 0;border:0;background:none;color:#a9c6f5;font:inherit;font-size:12px;cursor:pointer}.auth-status{min-height:20px;margin:12px 0 0;color:#a9c6f5;text-align:center;font-size:12px;line-height:1.6}.auth-legal{margin:18px 0 0;color:var(--muted);text-align:center;font-size:10px;line-height:1.6}@media(max-width:480px){.auth-page{padding:24px 13px 45px}.auth-panel{border-radius:20px}}
+
+/* From Uiverse.io by liyaxu123 - https://uiverse.io/liyaxu123/warm-eel-62
+   MIT License, Copyright (c) liyaxu123 (????)
+   Adapted for SpaceOva authentication fields with scoped class names.
+*/
+
+#authForm{gap:18px}
+.so-auth-field{position:relative;margin:8px 0 12px;width:100%;min-width:0}
+.so-auth-field[hidden]{display:none}
+.so-auth-field input{
+ background-color:transparent;border:0;border-bottom:2px var(--text,#fff) solid;border-radius:0;
+ display:block;width:100%;min-height:52px;padding:15px 0 9px;font-size:16px;color:var(--text,#fff);
+ outline:0;box-shadow:none;transition:border-color .25s ease;
+}
+.so-auth-field input:focus,.so-auth-field input:valid{outline:0;border-bottom-color:lightblue;box-shadow:none}
+.so-auth-field label{position:absolute;top:15px;left:0;display:block;pointer-events:none;color:var(--text,#fff);font-size:16px;font-weight:400}
+.so-auth-field label span{display:inline-block;min-width:5px;color:var(--text,#fff);font-size:16px;transition:.3s cubic-bezier(.68,-.55,.265,1.55)}
+.so-auth-field input:focus+label span,.so-auth-field input:valid+label span{color:lightblue;transform:translateY(-30px)}
+body.light .so-auth-field input{color:var(--text);border-bottom-color:var(--muted)}
+body.light .so-auth-field label span{color:var(--text)}
+body.light .so-auth-field input:focus+label span,body.light .so-auth-field input:valid+label span{color:#4b8ca8}
+@media(prefers-reduced-motion:reduce){.so-auth-field label span,.so-auth-field input{transition:none}}
