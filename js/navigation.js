@@ -215,7 +215,7 @@ const showSoPageLoader = () => {
 };
 const soInitialLoaderStarted = performance.now();
 const finishSoInitialLoad = () => {
-  const remaining = Math.max(0, 620 - (performance.now() - soInitialLoaderStarted));
+  const remaining = Math.max(0, 180 - (performance.now() - soInitialLoaderStarted));
   window.setTimeout(hideSoPageLoader, remaining);
 };
 if (document.readyState === "complete") finishSoInitialLoad();
@@ -223,17 +223,7 @@ else window.addEventListener("load", finishSoInitialLoad, { once: true });
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) hideSoPageLoader();
 });
-document.addEventListener("click", (event) => {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const link = event.target.closest("a[href]");
-  if (!link || link.target === "_blank" || link.hasAttribute("download") || link.getAttribute("href").startsWith("#")) return;
-  const destination = new URL(link.href, location.href);
-  if (destination.origin !== location.origin) return;
-  if (destination.pathname === location.pathname && destination.search === location.search) return;
-  event.preventDefault();
-  showSoPageLoader();
-  window.setTimeout(() => { location.href = destination.href; }, 180);
-});
+/* Native same-origin navigation is intentionally left untouched for faster page changes. */
 
 /* SpaceOva creator appreciation — remembers the visitor's choice on this device. */
 const soCreatorLike = document.getElementById("soCreatorLike");
