@@ -34,6 +34,10 @@ New member workspace tables:
 
 All new public-schema tables have Row Level Security enabled. Ownership policies use `auth.uid()`; public reads are limited to public profiles, public projects, and community posts. Private notes and tasks are only readable by their owner.
 
+## Technology lab
+
+The organized starter files for the requested technology stack live in [`tech-stack/`](./tech-stack/README.md). Each language has a clearly separated purpose and starter example. These are isolated learning/prototype files; they do not replace or alter the current production frontend or Supabase database.
+
 ## Development status
 
 The All-in-One foundation is being implemented incrementally. The workspace and community interfaces are connected to Supabase. Remaining work includes deeper browser/device testing, auth edge-case testing, content moderation and anti-spam controls, and production readiness checks.
