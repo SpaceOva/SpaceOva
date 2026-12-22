@@ -40,7 +40,7 @@ const translations = {
   "The AI assistant preview is available from the floating help button. A live generative AI connection is not configured yet.":"تتوفر نسخة تجريبية من المساعد عبر الزر العائم. لم يتم ربط نموذج ذكاء اصطناعي فعلي بعد.",
   "THE TOOLKIT BEHIND THE IDEAS":"الأدوات خلف الأفكار","Skills &":"المهارات و","Technologies.":"التقنيات.","THE SPACEOVA COLLECTION":"مجموعة SpaceOva","DEVELOPMENT":"التطوير","Development.":"التطوير.","Creative practice.":"الممارسة الإبداعية.","Languages.":"اللغات.","Useful Tools.":"أدوات مفيدة.","Text analyzer":"محلل النصوص","Your personal universe":"عالمك الشخصي",
   "Projects":"المشاريع","The Journal":"المجلة","Journal":"المجلة","Loading the collection…":"جارٍ تحميل المجموعة…","Loading the journal…":"جارٍ تحميل المجلة…",
-  "Built with curiosity.":"صُنع بدافع الفضول.","Made with curiosity.":"صُنع بدافع الفضول.","Explore Beyond Limits":"استكشف بلا حدود"
+  "Built with curiosity.":"صُنع بدافع الفضول.","Made with curiosity.":"صُنع بدافع الفضول.","Explore Beyond Limits":"استكشف بلا حدود",
 
   "A growing toolkit shaped by curiosity, practice and the things I love to build. Always learning, always improving.":"مجموعة مهارات تتطور بالفضول والتدريب وما أحب بناءه. أتعلم وأتحسن باستمرار.",
   "01 / DEVELOPMENT":"01 / التطوير","02 / DESIGN":"02 / التصميم","03 / LANGUAGES":"03 / اللغات","BUILDING FOR THE WEB":"بناء الويب",
