@@ -1,4 +1,5 @@
 import { supabase } from "./supabase-client.js";
+import { initPreferences } from "./preferences.js";
 
 const current = location.pathname.split("/").pop() || "index.html";
 const items = [
@@ -11,10 +12,6 @@ const items = [
 ];
 const header = document.querySelector(".site-header");
 if (header) {
-  document.documentElement.lang = "en";
-  document.documentElement.dir = "ltr";
-  document.body.dir = "ltr";
-  try { localStorage.setItem("spaceova-language", "en"); } catch {}
   const label = (en) => en;
   header.className = "site-header nova-header";
   header.innerHTML = `
@@ -86,7 +83,7 @@ if (header) {
 <span class="so-theme-slider">
 <span class="so-theme-star so-theme-star-1"></span><span class="so-theme-star so-theme-star-2"></span><span class="so-theme-star so-theme-star-3"></span>
 <svg viewBox="0 0 16 16" class="so-theme-cloud" aria-hidden="true"><path transform="matrix(.77976 0 0 .78395-299.99-418.63)" fill="#fff" d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925"></path></svg>
-</span></label></div><div class="nova-language-note">Language <strong>English</strong></div></div>
+</span></label></div><div class="nova-language-row"><label for="spaceovaLanguage">Language</label><select id="spaceovaLanguage" aria-label="Choose language"><option value="en">English</option><option value="ar">العربية</option></select></div></div>
     <div class="nova-side-bottom"><button class="nova-scroll-btn" id="novaScrollTop" type="button" aria-label="Scroll to top">↑ <span>Scroll to top</span></button><a href="./profile.html">♙ <span>${label("My profile")}</span></a><a href="./admin/">⚙ <span>${label("Admin access")}</span></a><small>EXPLORE BEYOND LIMITS</small></div>
   </aside></div>`;
   document.body.prepend(drawer);
@@ -98,12 +95,7 @@ if (header) {
   search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();const matches=items.filter(([,en])=>en.toLowerCase().includes(q));results.innerHTML=q?matches.map(([u,en])=>`<a href="./${u}">${label(en)}</a>`).join("")||`<span>${label("No results")}</span>`:"";results.classList.toggle("visible",!!q)});
   search.addEventListener("keydown",e=>{if(e.key==="Enter"){const first=results.querySelector("a");if(first)location.href=first.href;else if(search.value.trim())location.href="./about.html"}});
   document.addEventListener("click",e=>{if(!e.target.closest(".nova-side-search"))results.classList.remove("visible")});
-  const themeToggle=document.querySelector("#themeToggle");
-  let savedTheme=true;try{const storedTheme=localStorage.getItem("spaceova-theme");if(storedTheme)savedTheme=storedTheme==="light";}catch{}
-  document.body.classList.toggle("light",savedTheme);
-  themeToggle.checked=savedTheme;
-  themeToggle.addEventListener("change",()=>{const light=themeToggle.checked;document.body.classList.toggle("light",light);try{localStorage.setItem("spaceova-theme",light?"light":"dark");}catch{}themeToggle.setAttribute("aria-label",light?"Light mode enabled":"Dark mode enabled");});
-  document.documentElement.lang="en";document.documentElement.dir="ltr";document.body.dir="ltr";
+  initPreferences({ supabase, themeToggle: document.querySelector("#themeToggle"), languageSelect: document.querySelector("#spaceovaLanguage") });
   const sideScroll=document.getElementById("novaScrollTop");
   sideScroll?.addEventListener("click",()=>{document.getElementById("novaBackdrop")?.classList.remove("open");document.body.classList.remove("nova-drawer-open");window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
 }
