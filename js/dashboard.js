@@ -14,6 +14,7 @@ let activity = storage.read(activityKey, []);
 let sessions = 0;
 let noteCount = 0;
 let notifications = [];
+let notificationChannel = null;
 let timerRemaining = 25 * 60;
 let timerHandle = null;
 let busy = false;
@@ -67,9 +68,9 @@ function renderNotifications() {
   $("dashNotificationList").innerHTML = notifications.length
     ? notifications.map((item) => {
       const actor = item.actor_name || "A SpaceOva member";
-      const action = item.notification_type === "like" ? "liked your post" : "commented on your post";
+      const action = item.notification_type === "like" ? "liked your post" : item.notification_type === "reply" ? "replied to your comment" : "commented on your post";
       return '<li class="so-dash-notification ' + (item.is_read ? "" : "unread") + '">' +
-        '<span class="so-dash-notification-icon" aria-hidden="true">' + (item.notification_type === "like" ? "♡" : "✎") + '</span>' +
+        '<span class="so-dash-notification-icon" aria-hidden="true">' + (item.notification_type === "like" ? "♡" : item.notification_type === "reply" ? "↳" : "✎") + '</span>' +
         '<span class="so-dash-notification-copy"><b>' + escapeHTML(actor) + '</b> ' + action +
         '<small>' + new Date(item.created_at).toLocaleString() + '</small></span>' +
         '<a href="./community.html" aria-label="Open community">↗</a></li>';
@@ -148,6 +149,20 @@ async function loadDashboardData() {
   renderStats();
 }
 
+function connectNotificationRealtime() {
+  if (!user) return;
+  if (notificationChannel) supabase.removeChannel(notificationChannel);
+  notificationChannel = supabase.channel("spaceova-notifications-" + user.id)
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "user_notifications", filter: "recipient_id=eq." + user.id }, () => {
+      loadNotifications().then(() => announce("You have a new notification."))
+        .catch((error) => announce(error.message || "Could not refresh notifications.", true));
+    })
+    .on("postgres_changes", { event: "UPDATE", schema: "public", table: "user_notifications", filter: "recipient_id=eq." + user.id }, () => {
+      loadNotifications().catch((error) => announce(error.message || "Could not refresh notifications.", true));
+    })
+    .subscribe();
+}
+
 async function initialize() {
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) {
@@ -166,6 +181,7 @@ async function initialize() {
   await migrateLegacyTasks();
   await loadDashboardData();
   await loadNotifications();
+  connectNotificationRealtime();
   announce("Your dashboard is connected. Tasks, notes and notifications sync with your account.");
 }
 
