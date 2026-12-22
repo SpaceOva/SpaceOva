@@ -37,3 +37,34 @@ body.light .nova-sidebar{background:rgba(238,244,253,.94)}
 .nova-avatar{overflow:hidden}.nova-avatar img,.profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .nova-account{max-width:min(220px,35vw)}.nova-account #novaAccountLabel{overflow:hidden;text-overflow:ellipsis}
 @media(max-width:700px){.nova-account{max-width:42px}.nova-account>span:last-child{display:none}}
+
+
+/* SpaceOva — slow, calming animated aurora background */
+html{background:#1d2638}
+body{background:transparent!important;isolation:isolate;position:relative}
+body::before{
+ content:"";position:fixed;inset:-28%;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 18% 28%,rgba(93,139,220,.30),transparent 34%),
+  radial-gradient(ellipse at 78% 22%,rgba(123,112,208,.24),transparent 36%),
+  radial-gradient(ellipse at 62% 78%,rgba(65,133,165,.20),transparent 38%),
+  radial-gradient(ellipse at 24% 82%,rgba(100,111,180,.18),transparent 35%),
+  linear-gradient(135deg,#172235 0%,#202b42 45%,#1a2438 100%);
+ background-size:145% 145%;
+ animation:spaceova-aurora 32s ease-in-out infinite alternate;
+ transform:translate3d(0,0,0);
+}
+body.light::before{
+ background:
+  radial-gradient(ellipse at 18% 28%,rgba(114,159,232,.28),transparent 34%),
+  radial-gradient(ellipse at 78% 22%,rgba(166,151,225,.22),transparent 36%),
+  radial-gradient(ellipse at 62% 78%,rgba(111,181,194,.18),transparent 38%),
+  radial-gradient(ellipse at 24% 82%,rgba(139,156,212,.18),transparent 35%),
+  linear-gradient(135deg,#e7eefb 0%,#f5f7fc 48%,#dce7f8 100%);
+}
+@keyframes spaceova-aurora{
+  0%{background-position:0% 45%;transform:translate3d(-1.5%,0,0) scale(1)}
+  50%{background-position:65% 55%;transform:translate3d(1%,1%,0) scale(1.025)}
+  100%{background-position:100% 40%;transform:translate3d(0,-1%,0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
