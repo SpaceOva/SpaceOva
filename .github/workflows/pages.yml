@@ -9,7 +9,7 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     environment:
@@ -52,7 +52,7 @@ jobs:
                   if not target.exists():
                       errors.append(f"{page}: {ref}")
           if errors:
-              raise SystemExit("Broken local references:\n"+"\n".join(errors))
+              raise SystemExit("Broken local references:\\n"+"\\n".join(errors))
           print("All local HTML references resolve.")
           PY
       - name: Build TypeScript production modules
@@ -90,7 +90,7 @@ jobs:
           ]
           missing = [path for path in required if not Path(path).is_file()]
           if missing:
-              raise SystemExit("Missing technology lab files:\n" + "\n".join(missing))
+              raise SystemExit("Missing technology lab files:\\n" + "\\n".join(missing))
 
           ast.parse(Path("tech-stack/automation/python/main.py").read_text(encoding="utf-8"))
           for path in (
