@@ -1,3 +1,5 @@
+import { supabase } from "./supabase-client.js";
+
 const current = location.pathname.split("/").pop() || "index.html";
 const items = [
   ["index.html","Home","⌂"],
@@ -23,8 +25,30 @@ if (header) {
       <span class="nova-language" aria-label="Site language">EN</span>
       <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">☼</button>
       <button class="icon-button nova-notify" id="novaNotify" type="button" aria-label="Notifications" title="${label("Notifications")}">♧<i></i></button>
-      <a class="nova-account" href="./auth.html" aria-label="Sign in or create an account"><span class="nova-avatar">S</span><span>${label("Sign in")}</span></a>
+      <a class="nova-account" href="./auth.html" aria-label="Sign in or create an account"><span class="nova-avatar" id="novaAvatar">S</span><span id="novaAccountLabel">${label("Sign in")}</span></a>
     </div>`;
+  const accountLink = header.querySelector(".nova-account");
+  const accountAvatar = header.querySelector("#novaAvatar");
+  const accountLabel = header.querySelector("#novaAccountLabel");
+  const updateAccount = (user) => {
+    if (!user) {
+      accountAvatar.textContent = "S";
+      accountLabel.textContent = "Sign in";
+      accountLink.setAttribute("aria-label", "Sign in or create an account");
+      accountLink.title = "Sign in or create an account";
+      return;
+    }
+    const name = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split("@")[0] || "Member";
+    const initials = name.trim().split(/\\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "U";
+    accountAvatar.textContent = initials;
+    accountLabel.textContent = name;
+    accountLink.setAttribute("aria-label", "Signed in as " + name);
+    accountLink.title = user.email || name;
+  };
+  supabase.auth.getSession().then(({ data, error }) => {
+    if (!error) updateAccount(data.session?.user || null);
+  });
+  supabase.auth.onAuthStateChange((_event, session) => updateAccount(session?.user || null));
   const drawer = document.createElement("div");
   drawer.className = "nova-drawer-backdrop";
   drawer.id = "novaBackdrop";
