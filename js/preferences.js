@@ -7,7 +7,7 @@ const translations = {
   "Sign in":"تسجيل الدخول","Create account":"إنشاء حساب","No results":"لا توجد نتائج","Back to top ↑":"العودة للأعلى ↑",
   "Your private universe":"مساحتك الخاصة","My Workspace":"مساحة عملي","Projects, tasks and notes — synced to your SpaceOva account.":"المشاريع والمهام والملاحظات — متزامنة مع حسابك في SpaceOva.",
   "Dashboard ↗":"لوحة التحكم ↗","PUBLIC IDENTITY":"هويتك العامة","Your community profile":"ملفك في المجتمع","Choose how other explorers see you in the community.":"اختر كيف يراك المستكشفون الآخرون في المجتمع.",
-  "Display name":"الاسم المعروض","Username":"اسم المستخدم","Show my profile publicly":"اجعل ملفي عاماً","Save profile":"حفظ الملف الشخصي",
+  "Display name":"الاسم المعروض","Username":"اسم المستخدم","Short bio":"نبذة قصيرة","A few words about you…":"بضع كلمات عنك…","Show my profile publicly":"اجعل ملفي عاماً","Save profile":"حفظ الملف الشخصي",
   "01 / BUILD":"01 / البناء","My projects":"مشاريعي","Project name":"اسم المشروع","A new idea…":"فكرة جديدة…","Description":"الوصف","What are you building?":"ماذا تبني؟","Status":"الحالة","Active":"نشط","Paused":"متوقف مؤقتاً","Completed":"مكتمل","Public project":"مشروع عام","Create project +":"إنشاء مشروع +",
   "02 / EXECUTE":"02 / التنفيذ","My tasks":"مهامي","Task":"المهمة","What needs to get done?":"ما الذي يجب إنجازه؟","Due date":"تاريخ الاستحقاق","Add task +":"إضافة مهمة +",
   "03 / CAPTURE":"03 / التدوين","Private notes":"ملاحظات خاصة","Only you can read these notes.":"أنت وحدك تستطيع قراءة هذه الملاحظات.","Note title":"عنوان الملاحظة","Untitled note":"ملاحظة بلا عنوان","Content":"المحتوى","Capture an idea, plan or reminder…":"سجّل فكرة أو خطة أو تذكيراً…","Save note":"حفظ الملاحظة","New note":"ملاحظة جديدة",
