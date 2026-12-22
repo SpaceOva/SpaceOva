@@ -40,7 +40,7 @@ if (header) {
   menu.addEventListener("click",()=>setOpen(true));close.addEventListener("click",()=>setOpen(false));backdrop.addEventListener("click",e=>{if(e.target===backdrop)setOpen(false)});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false)});
   const search=document.querySelector("#novaSearch"), results=document.querySelector("#novaSearchResults");
-  search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();const matches=items.filter(([u,en,ar])=>en.toLowerCase().includes(q));results.innerHTML=q?matches.map(([u,en])=>`<a href="./${u}">${label(en,ar)}</a>`).join("")||`<span>${label("No results")}</span>`:"";results.classList.toggle("visible",!!q)});
+  search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();const matches=items.filter(([,en])=>en.toLowerCase().includes(q));results.innerHTML=q?matches.map(([u,en])=>`<a href="./${u}">${label(en)}</a>`).join("")||`<span>${label("No results")}</span>`:"";results.classList.toggle("visible",!!q)});
   search.addEventListener("keydown",e=>{if(e.key==="Enter"){const first=results.querySelector("a");if(first)location.href=first.href;else if(search.value.trim())location.href="./projects.html"}});
   document.addEventListener("click",e=>{if(!e.target.closest(".nova-search"))results.classList.remove("visible")});
   document.querySelector("#novaNotify").addEventListener("click",()=>{let toast=document.querySelector(".nova-toast");if(!toast){toast=document.createElement("div");toast.className="nova-toast";document.body.append(toast)}toast.textContent=label("Notifications will arrive with the Community release.");toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2600)});
