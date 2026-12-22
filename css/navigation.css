@@ -744,3 +744,115 @@ body.light .so-float-btn,body.light .so-top-btn{background:linear-gradient(145de
   .nova-sidebar::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
   .nova-side-links{align-content:start}
 }
+
+
+/* SpaceOva V2.1 — desktop sidebar layout hardening */
+@media (min-width:1100px){
+  .nova-drawer-backdrop{
+    width:280px!important;
+    inset-block:76px 0!important;
+    overflow:visible!important;
+  }
+  .nova-sidebar{
+    box-sizing:border-box!important;
+    width:280px!important;
+    max-width:280px!important;
+    height:100%!important;
+    min-height:0!important;
+    padding:18px 14px 14px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:0!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+  }
+  .nova-side-top{
+    flex:0 0 auto!important;
+    min-height:54px!important;
+    padding:2px 4px 15px!important;
+    gap:10px!important;
+  }
+  .nova-side-top .brand{min-width:0!important}
+  .nova-side-search{
+    flex:0 0 auto!important;
+    min-width:0!important;
+    padding:0 2px 12px!important;
+  }
+  .nova-side-search>label{margin-bottom:7px!important}
+  .nova-side-search .so-search-shell{width:100%!important;min-width:0!important}
+  .nova-side-search .so-search-main{min-width:0!important}
+  .nova-side-search .so-search-input{min-width:0!important;width:100%!important;box-sizing:border-box!important}
+  .nova-side-label{
+    flex:0 0 auto!important;
+    margin:5px 8px 8px!important;
+    line-height:1.4!important;
+  }
+  .nova-side-links{
+    flex:0 0 auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:5px!important;
+    padding:0 2px 12px!important;
+    overflow:visible!important;
+  }
+  .nova-side-links a{
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:42px!important;
+    box-sizing:border-box!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:10px!important;
+    padding:9px 10px!important;
+    line-height:1.35!important;
+    border-radius:11px!important;
+  }
+  .nova-side-links a>span:nth-child(2){
+    flex:1 1 auto!important;
+    min-width:0!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+  .nova-side-settings{
+    flex:0 0 auto!important;
+    min-width:0!important;
+    margin-top:0!important;
+    padding:10px 2px 8px!important;
+  }
+  .nova-side-settings .nova-side-label{margin:0 7px 7px!important}
+  .nova-theme-row,.nova-language-row{box-sizing:border-box!important;min-width:0!important}
+  .nova-language-row select{max-width:100%!important;min-width:0!important}
+  .nova-side-bottom{
+    flex:0 0 auto!important;
+    min-width:0!important;
+    margin-top:6px!important;
+    gap:7px!important;
+    padding:10px 2px 2px!important;
+  }
+  .nova-side-bottom a,.nova-side-bottom .nova-scroll-btn{
+    min-width:0!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+    min-height:38px!important;
+    padding:8px 10px!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:9px!important;
+  }
+  main,.site-footer,.so-global-footer{
+    margin-inline-start:280px!important;
+    margin-inline-end:0!important;
+  }
+  .nova-header{padding-inline-start:310px!important}
+  html[dir="rtl"] .nova-drawer-backdrop{left:auto!important;right:0!important}
+}
+@media (max-width:1099px){
+  .nova-sidebar{box-sizing:border-box;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+  .nova-side-links{min-height:0}
+}
