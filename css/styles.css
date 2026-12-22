@@ -208,7 +208,7 @@ button,a,input,textarea,select{touch-action:manipulation}
  --glass:rgba(155,168,200,.12);
  --glass-strong:rgba(155,168,200,.2);
  --page-gutter:clamp(10px,4vw,88px);
- --content-width:min(100% - (var(--page-gutter)*2), min(92vw, 1680px));
+ --content-width:clamp(0px, calc(100% - (var(--page-gutter)*2)), min(92vw, 1680px));
 }
 body,body.light{
  background:
