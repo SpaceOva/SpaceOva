@@ -8,7 +8,7 @@ async function ensureProfile(){
  if(error)throw error;if(data)return data;
  const meta=user.user_metadata||{},base=(meta.display_name||meta.full_name||user.email?.split("@")[0]||"Explorer").trim();
  const username="member_"+user.id.replace(/-/g,"").slice(0,10);
- const {data:created,error:createError}=await supabase.from("member_profiles").insert({user_id:user.id,username,display_name:base.slice(0,80),bio:String(meta.profile_bio||"").slice(0,280),avatar_url:meta.profile_avatar_url||meta.avatar_url||meta.picture||null,is_public:false}).select().single();
+ const {data:created,error:createError}=await supabase.from("member_profiles").insert({user_id:user.id,username,display_name:base.slice(0,80),bio:String(meta.profile_bio||"").slice(0,280),avatar_url:meta.profile_avatar_url||meta.avatar_url||meta.picture||null,cover_url:meta.profile_cover_url||null,social_links:meta.profile_socials||{},is_public:false}).select().single();
  if(createError)throw createError;return created;
 }
 function renderProjects(){
