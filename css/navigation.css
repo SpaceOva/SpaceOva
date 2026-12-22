@@ -1026,3 +1026,58 @@ input,textarea,select{accent-color:var(--so-teal)}
 .so-ai-panel{display:none!important}
 .so-float-stack{gap:0}
 .so-top-btn{display:grid}
+
+
+/* SpaceOva V2.1 — neon orbit navigation skin */
+:root{
+  --so-teal:#6f79e8;
+  --surface:rgba(248,249,255,.68);
+  --line:rgba(112,125,210,.24);
+  --text:#20233d;
+  --muted:#697397;
+  --shadow:0 18px 55px rgba(66,73,145,.15);
+}
+body.light .nova-sidebar{
+  background:rgba(246,248,255,.72)!important;
+  border-color:rgba(130,143,230,.25)!important;
+  backdrop-filter:blur(26px) saturate(155%)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(155%)!important;
+  box-shadow:10px 0 42px rgba(73,82,160,.12),inset 0 1px rgba(255,255,255,.65)!important;
+}
+body:not(.light) .nova-sidebar{
+  background:rgba(12,18,42,.78)!important;
+  border-color:rgba(145,158,255,.2)!important;
+  backdrop-filter:blur(28px) saturate(150%)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(150%)!important;
+  box-shadow:10px 0 45px rgba(0,0,0,.3),inset 0 1px rgba(190,205,255,.06)!important;
+}
+.nova-side-links a:hover{
+  background:linear-gradient(100deg,rgba(98,232,255,.13),rgba(154,130,255,.12))!important;
+  border-color:rgba(98,205,233,.32)!important;
+}
+.nova-side-links a.active{
+  background:linear-gradient(100deg,rgba(98,232,255,.16),rgba(154,130,255,.16))!important;
+  border-color:rgba(124,139,255,.3)!important;
+  box-shadow:inset 3px 0 #62dff4,0 0 20px rgba(154,130,255,.08)!important;
+}
+.nova-nav-icon{color:#7770df!important}
+body:not(.light) .nova-nav-icon{color:#72e5ff!important}
+.nova-search,.nova-setting-btn,.nova-theme-row,.nova-language-row{
+  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+.nova-search-results,.nova-toast,.so-panel{
+  backdrop-filter:blur(22px) saturate(145%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+}
+.button-primary,.header-cta{
+  background:linear-gradient(110deg,#72e6f5 0%,#9a8bff 58%,#ee91d5 100%)!important;
+  box-shadow:0 8px 26px rgba(126,113,255,.22),0 0 20px rgba(98,232,255,.12)!important;
+}
+.project-card,.so-tech-card,.tool-panel,.contact-form,.contact-aside,.contact-panel,.so-tech-flow,.so-tech-promo-card,.uiux-card,.workspace-card,.dashboard-card{
+  border-radius:22px!important;
+  border-color:rgba(130,145,220,.23)!important;
+  backdrop-filter:blur(22px) saturate(145%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+}
+input,textarea,select{accent-color:#7770df}
+:focus-visible{outline-color:#62cfe8!important}
