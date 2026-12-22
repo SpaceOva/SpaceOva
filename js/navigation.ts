@@ -17,7 +17,7 @@ const items: NavigationItem[] = [
   ["about.html","About","◉"],
   ["contact.html","Contact","✉"]
 ];
-const header = document.querySelector(".site-header");
+const header = document.querySelector<HTMLElement>(".site-header");
 if (header) {
   const label = (en: string): string => en;
   header.className = "site-header nova-header";
@@ -27,9 +27,9 @@ if (header) {
     <div class="header-actions nova-actions">
       <a class="nova-account" href="./auth.html" aria-label="Sign in or create an account"><span class="nova-avatar" id="novaAvatar">S</span><span id="novaAccountLabel">Sign in</span></a>
     </div>`;
-  const accountLink = header.querySelector(".nova-account");
-  const accountAvatar = header.querySelector("#novaAvatar");
-  const accountLabel = header.querySelector("#novaAccountLabel");
+  const accountLink = header.querySelector<HTMLAnchorElement>(".nova-account");
+  const accountAvatar = header.querySelector<HTMLElement>("#novaAvatar");
+  const accountLabel = header.querySelector<HTMLElement>("#novaAccountLabel");
   let signedInUser = null;
   const updateAccount = (user) => {
     signedInUser = user || null;
