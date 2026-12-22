@@ -23,7 +23,8 @@ function displayUser(user) {
   emailText.textContent = user.email || "";
   nameInput.value = user.user_metadata?.display_name || user.user_metadata?.full_name || user.user_metadata?.name || name;
   emailInput.value = user.email || "";
-  avatar.textContent = name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "U";
+  const picture = user.user_metadata?.avatar_url || user.user_metadata?.picture || user.user_metadata?.photo_url;
+  avatar.innerHTML = picture ? `<img src="${picture}" alt="Google profile photo" referrerpolicy="no-referrer">` : (name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "U");
 }
 
 async function loadProfile() {
