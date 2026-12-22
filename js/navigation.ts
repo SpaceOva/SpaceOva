@@ -4,7 +4,7 @@ import { initPreferences } from "./preferences.js";
 type NavigationItem = readonly [href: string, label: string, icon: string];
 
 const current = location.pathname.split("/").pop() || "index.html";
-const items = [
+const items: NavigationItem[] = [
   ["index.html","Home","⌂"],
   ["projects.html","Projects","◇"],
   ["blog.html","Journal","▤"],
