@@ -3,6 +3,7 @@ import { supabase } from "./supabase-client.js";
 const current = location.pathname.split("/").pop() || "index.html";
 const items = [
   ["index.html","Home","⌂"],
+  ["skills.html","Skills","✧"],
   ["tools.html","Tools","⌘"],
   ["about.html","About","◎"],
   ["contact.html","Contact","✉"]
