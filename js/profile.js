@@ -9,6 +9,8 @@ const avatar = document.getElementById("profileAvatar");
 const message = document.getElementById("profileMessage");
 const saveButton = document.getElementById("saveProfile");
 const signOutButton = document.getElementById("signOutButton");
+const editButton = document.getElementById("editProfileButton");
+const cancelButton = document.getElementById("cancelProfile");
 
 function showMessage(text, isError = false) {
   message.textContent = text;
@@ -33,6 +35,9 @@ async function loadProfile() {
   displayUser(data.user);
 }
 
+editButton.addEventListener("click", () => { form.hidden = false; nameInput.focus(); });
+cancelButton.addEventListener("click", () => { form.hidden = true; message.textContent = ""; loadProfile(); });
+
 form.addEventListener("submit", async event => {
   event.preventDefault();
   const displayName = nameInput.value.trim();
@@ -49,6 +54,7 @@ form.addEventListener("submit", async event => {
     return;
   }
   displayUser(data.user);
+  form.hidden = true;
   showMessage("Your profile has been updated.");
 });
 
