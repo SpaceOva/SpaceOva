@@ -347,7 +347,7 @@ body.light .nova-header{background:rgba(241,247,255,.72)!important}
 .so-brand-icon{width:34px;height:34px;display:block;flex:0 0 auto;object-fit:contain;filter:drop-shadow(0 3px 10px rgba(76,126,219,.22))}
 .nova-side-links{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(105,139,194,.35) transparent;padding-inline-end:4px}
 .nova-side-bottom{flex-shrink:0}
-.nova-scroll-btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:rgba(102,145,210,.10);color:var(--text);font:600 12px inherit;text-align:left;cursor:pointer;transition:background .18s,transform .18s}
+.nova-scroll-btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:rgba(102,145,210,.10);color:var(--text);font-family:inherit;font-size:12px;font-weight:600;text-align:left;cursor:pointer;transition:background .18s,transform .18s}
 .nova-scroll-btn:hover{background:rgba(102,145,210,.18);transform:translateY(-1px)}
 .nova-scroll-btn:first-letter{font-size:18px}
 .so-global-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:25px;padding-bottom:25px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
