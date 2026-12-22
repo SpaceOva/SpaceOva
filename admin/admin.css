@@ -88,3 +88,11 @@ body{background:radial-gradient(ellipse at 80% 0%,#7394db30,transparent 40%),lin
 @media(max-width:340px){.stats,.stats-grid{grid-template-columns:1fr}.dash-header{padding-inline:8px}.auth-card h1{font-size:clamp(27px,9vw,36px)}}
 @media(min-width:1500px){.wrap,.dash-wrap{max-width:1500px}.stats,.stats-grid,.admin-grid{gap:24px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ADMIN V2 — moderation controls */
+.list-panel{margin:16px 0}
+.record-actions button[data-member-visibility],.record-actions button[data-report-status]{color:#c5d4f1}
+.record-actions button[data-admin-delete-post],.record-actions button[data-admin-delete-comment]{color:var(--danger)}
+.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.stats-grid{grid-template-columns:1fr}}
