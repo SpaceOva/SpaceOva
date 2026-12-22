@@ -8,6 +8,7 @@ const items = [
   ["blog.html","Journal","▤"],
   ["skills.html","Skills","✧"],
   ["tools.html","Tools","⌘"],
+  ["uiux-lab.html","UI/UX Lab","✧"],
   ["dashboard.html","Dashboard","▦"],
   ["workspace.html","Workspace","▣"],
   ["community.html","Community","◎"],
