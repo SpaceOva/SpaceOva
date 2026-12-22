@@ -431,3 +431,135 @@ body[dir=rtl] .project-info{text-align:right}
 :root{color-scheme:light}
 body{background:#edf3fc;color:#1d2638}
 body.light{background:#edf3fc}
+
+
+/* =========================================================
+   SPACEOVA V2.1 — NEON ORBIT / ANIME SPACE ATMOSPHERE
+   Soft circular edge glows, glass surfaces and restrained neon.
+   ========================================================= */
+:root{
+  --space-cyan:#62e8ff;
+  --space-violet:#9a82ff;
+  --space-pink:#ff78d2;
+  --space-blue:#638dff;
+  --space-glow:rgba(98,232,255,.22);
+  --surface:rgba(255,255,255,.58);
+  --surface2:rgba(135,151,255,.13);
+  --line:rgba(106,126,190,.22);
+  --accent:#7668e8;
+  --purple:#8b7cff;
+  --ice:#58cde9;
+  --glass:rgba(255,255,255,.52);
+  --glass-strong:rgba(255,255,255,.76);
+  --shadow:0 20px 65px rgba(45,54,112,.14);
+}
+html{background:#edf0ff}
+body{
+  position:relative;isolation:isolate;
+  background:
+    radial-gradient(ellipse at 8% 7%,rgba(98,232,255,.17),transparent 30%),
+    radial-gradient(ellipse at 94% 13%,rgba(154,130,255,.2),transparent 33%),
+    radial-gradient(ellipse at 88% 88%,rgba(255,120,210,.12),transparent 32%),
+    linear-gradient(145deg,#f4f6ff 0%,#e9edff 48%,#f7f1ff 100%);
+  color:#20233d;
+}
+body::after{
+  content:"";position:fixed;inset:-8vh -5vw;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(circle at 2% 18%,transparent 0 7.5rem,rgba(98,232,255,.2) 7.6rem,transparent 7.9rem),
+    radial-gradient(circle at 97% 74%,transparent 0 10rem,rgba(154,130,255,.2) 10.1rem,transparent 10.45rem),
+    radial-gradient(circle at 90% 8%,rgba(255,120,210,.17),transparent 19rem),
+    radial-gradient(circle at 8% 92%,rgba(98,232,255,.15),transparent 20rem);
+  filter:blur(28px);opacity:.8;
+}
+body.light{
+  background:
+    radial-gradient(ellipse at 8% 7%,rgba(98,232,255,.17),transparent 30%),
+    radial-gradient(ellipse at 94% 13%,rgba(154,130,255,.2),transparent 33%),
+    radial-gradient(ellipse at 88% 88%,rgba(255,120,210,.12),transparent 32%),
+    linear-gradient(145deg,#f4f6ff 0%,#e9edff 48%,#f7f1ff 100%);
+  color:#20233d;
+}
+body:not(.light){
+  color-scheme:dark;
+  --surface:rgba(20,25,48,.66);
+  --surface2:rgba(126,113,255,.16);
+  --line:rgba(160,179,255,.2);
+  --text:#f3f5ff;
+  --muted:#b7c1e4;
+  --glass:rgba(18,24,48,.62);
+  --glass-strong:rgba(24,31,60,.82);
+  --shadow:0 22px 75px rgba(0,0,0,.32);
+  background:
+    radial-gradient(ellipse at 8% 7%,rgba(98,232,255,.14),transparent 30%),
+    radial-gradient(ellipse at 94% 13%,rgba(154,130,255,.2),transparent 33%),
+    radial-gradient(ellipse at 88% 88%,rgba(255,120,210,.1),transparent 32%),
+    linear-gradient(145deg,#080d20 0%,#111630 50%,#17102d 100%);
+  color:#f3f5ff;
+}
+body:not(.light) .site-header{background:rgba(9,14,34,.68);border-color:rgba(160,179,255,.18)}
+body:not(.light) .main-nav{background:rgba(15,21,46,.92)}
+body:not(.light) .tool-textarea,
+body:not(.light) .contact-form input,
+body:not(.light) .contact-form textarea{background:rgba(7,12,29,.7);color:#f3f5ff}
+.site-header{
+  border-bottom-color:rgba(128,143,216,.22);
+  background:rgba(248,249,255,.64);
+  backdrop-filter:blur(26px) saturate(155%);
+  -webkit-backdrop-filter:blur(26px) saturate(155%);
+}
+.brand-mark{
+  border-color:rgba(98,205,233,.7);
+  box-shadow:0 0 18px rgba(98,232,255,.22),0 0 32px rgba(154,130,255,.14);
+}
+.eyebrow,.hero-meta strong{color:#7164db}
+.status-dot{background:var(--space-cyan);box-shadow:0 0 13px var(--space-cyan),0 0 25px rgba(98,232,255,.5)}
+.hero h1{
+  background:linear-gradient(105deg,#282b50 5%,#6d63d9 46%,#329dbd 78%,#d36ebd 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body:not(.light) .hero h1{
+  background:linear-gradient(105deg,#f4f6ff 5%,#a99aff 46%,#62e8ff 78%,#ff9cde 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.button-primary,.header-cta{
+  color:#10152f;
+  background:linear-gradient(110deg,#72e6f5 0%,#9a8bff 58%,#ee91d5 100%);
+  box-shadow:0 8px 28px rgba(126,113,255,.24),0 0 22px rgba(98,232,255,.15);
+}
+.button-primary:hover,.header-cta:hover{filter:saturate(1.16);box-shadow:0 12px 34px rgba(126,113,255,.32),0 0 28px rgba(98,232,255,.22)}
+.icon-button,.menu-toggle{
+  border-color:var(--line);background:var(--glass);border-radius:14px;
+  box-shadow:0 5px 22px rgba(70,80,150,.07);
+}
+.project-card,.tool-panel,.contact-form,.contact-aside,.contact-panel{
+  border:1px solid rgba(130,145,220,.24);
+  border-radius:22px;
+  background:var(--glass);
+  box-shadow:0 14px 42px rgba(54,63,130,.1),inset 0 1px 0 rgba(255,255,255,.32);
+  backdrop-filter:blur(24px) saturate(145%);
+  -webkit-backdrop-filter:blur(24px) saturate(145%);
+}
+.project-card:hover{border-color:rgba(98,205,233,.7);box-shadow:0 18px 48px rgba(102,116,210,.16),0 0 24px rgba(98,232,255,.1)}
+.project-cover{
+  background:
+    radial-gradient(circle at 35% 30%,rgba(98,232,255,.46),transparent 28%),
+    radial-gradient(circle at 75% 70%,rgba(255,120,210,.3),transparent 34%),
+    linear-gradient(135deg,#252d62,#51448c 55%,#183f60);
+}
+.cover-symbol,.project-info>span,.skill-list span,.tool-stats strong{color:#7770dc}
+.about-section{background:rgba(255,255,255,.22);border-block:1px solid rgba(130,145,220,.12)}
+.contact-panel{background:radial-gradient(circle at 84% 8%,rgba(154,130,255,.2),transparent 42%),var(--glass)}
+.tool-textarea,.contact-form input,.contact-form textarea{
+  border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.58);
+}
+.tool-textarea:focus,.contact-form input:focus,.contact-form textarea:focus{
+  border-color:var(--space-cyan);box-shadow:0 0 0 3px rgba(98,232,255,.16),0 0 22px rgba(154,130,255,.12);
+}
+.site-footer{border-color:var(--line)}
+/* Circular neon accents: intentionally subtle and clipped to avoid blocking content. */
+.hero-art{filter:drop-shadow(0 16px 38px rgba(110,104,220,.12))}
+.planet{box-shadow:inset -35px -20px 70px #101725,0 0 48px rgba(98,232,255,.2),0 0 100px rgba(154,130,255,.18)}
+.orbit{border-color:rgba(117,112,222,.38);box-shadow:0 0 15px rgba(98,232,255,.12)}
+.spark{text-shadow:0 0 12px rgba(98,232,255,.8),0 0 24px rgba(255,120,210,.45)}
+@media(prefers-reduced-motion:reduce){body::after{filter:blur(18px)}}
