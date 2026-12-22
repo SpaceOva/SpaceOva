@@ -129,8 +129,13 @@ async function handleCallbackAndSession() {
 
   const { data, error } = await supabase.auth.getSession();
   if (error) throw error;
-  if (data.session) {
-    await verifyAndContinue();
+  if (data.session?.user) {
+    const user = data.session.user;
+    const accountName = user.user_metadata?.full_name || user.user_metadata?.name || user.email || "your account";
+    message("You are already signed in as " + accountName + ". Use the SpaceOva logo above to return home.");
+    googleButton.disabled = true;
+    $("authSubmit").disabled = true;
+    processingCallback = false;
     return;
   }
   processingCallback = false;
