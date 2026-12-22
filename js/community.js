@@ -31,11 +31,34 @@ function connectCommunityRealtime(){
    clearTimeout(communityRefreshTimer);
    communityRefreshTimer=setTimeout(()=>load().catch(error=>status(error.message||"Live community refresh failed.",true)),300);
   })
+  .on("postgres_changes",{event:"*",schema:"public",table:"member_follows"},()=>{loadMembers($("communityMemberSearch")?.value||"").catch(error=>status(error.message||"Could not refresh explorers.",true));})
   .on("postgres_changes",{event:"*",schema:"public",table:"community_posts"},()=>{
    clearTimeout(communityRefreshTimer);
    communityRefreshTimer=setTimeout(()=>load().catch(error=>status(error.message||"Live community refresh failed.",true)),300);
   })
   .subscribe();
+}
+
+
+async function loadMembers(search=""){
+ const root=$("communityMembers");if(!root)return;
+ let query=supabase.from("member_profiles").select("user_id,username,display_name,avatar_url,created_at").eq("is_public",true).order("created_at",{ascending:false}).limit(50);
+ const term=String(search||"").trim().replace(/[%_(),]/g,"").slice(0,60);
+ if(term)query=query.or("display_name.ilike.%"+term+"%,username.ilike.%"+term+"%");
+ const {data:members,error}=await query;if(error)throw error;
+ const ids=(members||[]).map(m=>m.user_id);
+ const followsResult=ids.length?await supabase.from("member_follows").select("follower_id,following_id").in("following_id",ids):{data:[],error:null};
+ if(followsResult.error)throw followsResult.error;
+ const counts=new Map(),followed=new Set();
+ for(const relation of followsResult.data||[]){
+  counts.set(relation.following_id,(counts.get(relation.following_id)||0)+1);
+  if(user?.id===relation.follower_id)followed.add(relation.following_id);
+ }
+ root.innerHTML=members?.length?members.map(m=>{
+  const isSelf=user?.id===m.user_id,following=followed.has(m.user_id);
+  const followButton=isSelf?"":user?'<button class="member-follow-button '+(following?"is-following":"")+'" type="button" data-follow-member="'+m.user_id+'" data-following="'+following+'">'+(following?"Following":"Follow")+'</button>':'<a class="member-follow-button" href="./auth.html">Follow</a>';
+  return '<article class="member-card"><a class="member-card-main" href="./member.html?u='+encodeURIComponent(m.username)+'"><span class="community-avatar">'+avatar(m.avatar_url,m.display_name)+'</span><span><strong>'+esc(m.display_name||"Explorer")+'</strong><small>@'+esc(m.username)+' · '+(counts.get(m.user_id)||0)+' followers</small></span></a>'+followButton+'</article>';
+ }).join(""):'<div class="platform-empty">No public explorers match this search.</div>';
 }
 
 async function load(){
@@ -59,8 +82,7 @@ async function load(){
   const liked=likedSet.has(p.id);
   return '<article class="community-post" data-post-id="'+p.id+'"><div class="community-post-head"><span class="community-avatar">'+author.avatar+'</span><span><strong>'+author.label+'</strong><small>'+author.meta+' · '+new Date(p.created_at).toLocaleString()+'</small></span>'+(user?.id===p.owner_id?'<div class="community-post-actions"><button class="community-post-edit" type="button" data-edit-post="'+p.id+'">Edit</button><button class="community-post-delete" type="button" data-delete-post="'+p.id+'" aria-label="Delete your post">Delete</button></div>':"")+'</div><p class="community-post-body">'+esc(p.body)+'</p>'+(user?.id===p.owner_id?'<form class="community-edit-form" data-edit-form="'+p.id+'" hidden><label class="platform-muted" for="edit-post-'+p.id+'">Edit your update</label><textarea id="edit-post-'+p.id+'" name="body" rows="4" maxlength="2000" required>'+esc(p.body)+'</textarea><div class="community-edit-actions"><button class="platform-button" type="submit">Save changes</button><button class="platform-button secondary" type="button" data-cancel-edit>Cancel</button></div></form>':"")+'<div class="community-post-toolbar"><button class="community-like-button'+(liked?" is-liked":"")+'" type="button" data-like-post="'+p.id+'" aria-pressed="'+liked+'" '+(!user?'title="Sign in to like"':"")+'><span aria-hidden="true">'+(liked?"♥":"♡")+'</span> '+(liked?"Liked":"Like")+' <strong>'+Number(p.likes_count||0)+'</strong></button><span class="community-comment-count">💬 '+postComments.length+' comments</span>'+(user&&user.id!==p.owner_id?'<button class="community-report-button" type="button" data-report-post="'+p.id+'">Report</button>':"") +'</div><section class="community-comments"><div class="community-comments-list">'+(commentsHtml||'<p class="community-no-comments">No comments yet. Start the conversation.</p>')+'</div>'+(user?'<form class="community-comment-form" data-comment-form="'+p.id+'"><textarea name="body" rows="2" maxlength="2000" placeholder="Write a thoughtful comment…" required></textarea><button class="platform-button" type="submit">Comment ↗</button></form>':'<a class="community-signin-comment" href="./auth.html">Sign in to join the conversation ↗</a>')+'</section></article>';
  }).join(""):'<div class="platform-empty">No community posts yet. Be the first to share an idea.</div>';
- const {data:members,error:memberError}=await supabase.from("member_profiles").select("user_id,username,display_name,avatar_url,created_at").eq("is_public",true).order("created_at",{ascending:false}).limit(24);if(memberError)throw memberError;
- $("communityMembers").innerHTML=members?.length?members.map(m=>'<article class="member-card"><span class="community-avatar">'+avatar(m.avatar_url,m.display_name)+'</span><span><strong><a href="./member.html?u='+encodeURIComponent(m.username)+'">'+esc(m.display_name||"Explorer")+'</a></strong><small>@'+esc(m.username)+'</small></span></article>').join(""):'<div class="platform-empty">No public profiles yet.</div>';
+ await loadMembers($("communityMemberSearch")?.value||"");
 }
 const composer=$("communityComposer"),form=$("communityPostForm");
 form.addEventListener("submit",async e=>{
@@ -70,7 +92,9 @@ form.addEventListener("submit",async e=>{
  catch(err){status(err.message||"Could not publish your post.",true)}finally{b.disabled=false}
 });
 $("refreshCommunity").addEventListener("click",()=>load().then(()=>status("Community refreshed.")).catch(e=>status(e.message,true)));
+let memberSearchTimer=null;$("communityMemberSearch")?.addEventListener("input",()=>{clearTimeout(memberSearchTimer);memberSearchTimer=setTimeout(()=>loadMembers($("communityMemberSearch").value).catch(error=>status(error.message||"Could not search explorers.",true)),220);});
 document.addEventListener("click",async e=>{
+ const follow=e.target.closest("[data-follow-member]");if(follow){if(!user){location.href="./auth.html";return;}if(follow.disabled)return;follow.disabled=true;try{const target=follow.dataset.followMember;const result=follow.dataset.following==="true"?await supabase.from("member_follows").delete().eq("follower_id",user.id).eq("following_id",target):await supabase.from("member_follows").insert({follower_id:user.id,following_id:target});if(result.error)throw result.error;await loadMembers($("communityMemberSearch")?.value||"");status(follow.dataset.following==="true"?"You unfollowed this explorer.":"You are now following this explorer.");}catch(error){status(error.message||"Could not update follow.",true);follow.disabled=false;}return;}
  const edit=e.target.closest("[data-edit-post]");if(edit){const f=document.querySelector('[data-edit-form="'+edit.dataset.editPost+'"]');if(f){f.hidden=!f.hidden;if(!f.hidden)f.querySelector("textarea")?.focus();}return;}
  const cancel=e.target.closest("[data-cancel-edit]");if(cancel){const f=cancel.closest("[data-edit-form]");if(f)f.hidden=true;return;}
  const reply=e.target.closest("[data-reply-to]");if(reply){const f=reply.closest(".community-comment")?.querySelector("[data-reply-form]");if(f){f.hidden=!f.hidden;if(!f.hidden)f.querySelector("textarea")?.focus();}return;}
