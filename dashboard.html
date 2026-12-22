@@ -18,6 +18,10 @@
 <article class="so-dash-stat"><span>TASKS COMPLETED</span><strong id="dashCompleted">0</strong><small>Small steps add up</small></article>
 <article class="so-dash-stat"><span>QUICK NOTES</span><strong id="dashNotes">0</strong><small>Private notes in your account</small></article>
 </section>
+<section class="so-dash-panel so-dash-notifications" aria-labelledby="dashNotificationsTitle">
+<div class="so-dash-panel-head"><div><span class="eyebrow">YOUR ORBIT</span><h2 id="dashNotificationsTitle">Notifications <span id="dashNotificationCount" class="so-dash-notification-count">0</span></h2></div><button id="dashMarkNotificationsRead" class="so-dash-text-btn" type="button">Mark all read</button></div>
+<ul id="dashNotificationList" class="so-dash-notification-list" aria-live="polite"><li class="so-dash-hint">Loading notifications…</li></ul>
+</section>
 <div class="so-dash-layout">
 <section class="so-dash-panel so-dash-tasks"><div class="so-dash-panel-head"><div><span class="eyebrow">MAKE IT HAPPEN</span><h2>Today's focus</h2></div><span class="so-dash-date" id="dashDate"></span></div>
 <form id="dashTaskForm" class="so-dash-task-form"><input id="dashTaskInput" maxlength="100" placeholder="Add a task for today…" aria-label="New task" required><button type="submit">Add task +</button></form><ul id="dashTaskList" class="so-dash-task-list"></ul><p class="so-dash-hint">Tasks sync to your account and are also available in My Workspace.</p></section>
