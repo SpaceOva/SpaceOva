@@ -10,7 +10,7 @@ This folder is the organized home for the technologies used to learn, prototype,
 | Backend | Node.js + TypeScript | Future API services and trusted server-side logic | Scaffold only |
 | Data | SQL | PostgreSQL queries, schema planning, and migrations | Reference only |
 | Automation / AI | Python | Scripts, data tasks, and future AI integrations | Starter |
-| Service experiments | Ruby, PHP, Java, C++, C# | Standalone prototypes when a real use case appears | Examples |
+| Web services | Ruby | Server-side web and rapid application prototypes | Starter |\n| Web backend | PHP | Server-rendered web and backend learning examples | Starter |\n| Applications | Java | Typed application and service prototypes | Starter |\n| Systems | C++ | Algorithms and performance-focused experiments | Starter |\n| Applications | C# | .NET application and service prototypes | Starter |
 | Product design | UI/UX | Design principles, tokens, and interaction consistency | Foundation |
 
 ## Recommended order
