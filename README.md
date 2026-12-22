@@ -34,7 +34,7 @@ New member workspace tables:
 
 All new public-schema tables have Row Level Security enabled. Ownership policies use `auth.uid()`; public reads are limited to public profiles, public projects, and community posts. Private notes and tasks are only readable by their owner.
 
-## Technology lab
+## UI/UX Lab\n\nThe interactive component playground lives in [`uiux-lab.html`](./uiux-lab.html), with reusable design patterns, form controls, feedback states, responsive behavior, and accessibility examples.\n\n## Technology lab
 
 The organized starter files for the requested technology stack live in [`tech-stack/`](./tech-stack/README.md). Each language has a clearly separated purpose and starter example. These are isolated learning/prototype files; they do not replace or alter the current production frontend or Supabase database.
 
