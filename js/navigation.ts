@@ -10,6 +10,7 @@ const items: NavigationItem[] = [
   ["blog.html","Journal","▤"],
   ["skills.html","Skills","✧"],
   ["tools.html","Tools","⌘"],
+  ["uiux-lab.html","UI/UX Lab","✧"],
   ["technology.html","Technology Lab","⌘"],
   ["dashboard.html","Dashboard","▦"],
   ["workspace.html","Workspace","▣"],
