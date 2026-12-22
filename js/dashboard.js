@@ -68,12 +68,12 @@ function renderNotifications() {
   $("dashNotificationList").innerHTML = notifications.length
     ? notifications.map((item) => {
       const actor = item.actor_name || "A SpaceOva member";
-      const action = item.notification_type === "like" ? "liked your post" : item.notification_type === "reply" ? "replied to your comment" : "commented on your post";
+      const action = item.notification_type === "like" ? "liked your post" : item.notification_type === "reply" ? "replied to your comment" : item.notification_type === "follow" ? "started following you" : "commented on your post";
       return '<li class="so-dash-notification ' + (item.is_read ? "" : "unread") + '">' +
-        '<span class="so-dash-notification-icon" aria-hidden="true">' + (item.notification_type === "like" ? "♡" : item.notification_type === "reply" ? "↳" : "✎") + '</span>' +
+        '<span class="so-dash-notification-icon" aria-hidden="true">' + (item.notification_type === "like" ? "♡" : item.notification_type === "reply" ? "↳" : item.notification_type === "follow" ? "+" : "✎") + '</span>' +
         '<span class="so-dash-notification-copy"><b>' + escapeHTML(actor) + '</b> ' + action +
         '<small>' + new Date(item.created_at).toLocaleString() + '</small></span>' +
-        '<a href="./community.html" aria-label="Open community">↗</a></li>';
+        '<a href="' + (item.notification_type === "follow" && item.actor_username ? "./member.html?u=" + encodeURIComponent(item.actor_username) : "./community.html") + '" aria-label="Open notification">↗</a></li>';
     }).join("")
     : '<li class="so-dash-hint">No notifications yet. Likes and comments on your community posts will show up here.</li>';
 }
@@ -89,17 +89,14 @@ async function loadNotifications() {
   const actorIds = [...new Set(notifications.map((item) => item.actor_id))];
   const profileResult = actorIds.length
     ? await supabase.from("member_profiles")
-      .select("user_id,display_name,is_public")
+      .select("user_id,username,display_name,is_public")
       .in("user_id", actorIds)
     : { data: [], error: null };
   if (profileResult.error) throw profileResult.error;
-  const profiles = new Map((profileResult.data || []).map((profile) => [
-    profile.user_id,
-    profile.is_public ? (profile.display_name || "SpaceOva member") : "A SpaceOva member"
-  ]));
+  const profiles = new Map((profileResult.data || []).map((profile) => [profile.user_id, profile]));
   notifications = notifications.map((item) => ({
     ...item,
-    actor_name: profiles.get(item.actor_id) || "A SpaceOva member"
+    actor_name: profiles.get(item.actor_id)?.is_public ? (profiles.get(item.actor_id)?.display_name || "SpaceOva member") : "A SpaceOva member", actor_username: profiles.get(item.actor_id)?.is_public ? profiles.get(item.actor_id)?.username : null
   }));
   renderNotifications();
 }
