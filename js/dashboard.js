@@ -13,6 +13,7 @@ let tasks = [];
 let activity = storage.read(activityKey, []);
 let sessions = 0;
 let noteCount = 0;
+let notifications = [];
 let timerRemaining = 25 * 60;
 let timerHandle = null;
 let busy = false;
@@ -53,10 +54,55 @@ function renderTasks() {
   $("dashCompleted").textContent = tasks.filter((task) => task.is_done).length;
 }
 
+
 function renderStats() {
   $("dashSessions").textContent = sessions;
   $("dashNotes").textContent = noteCount;
 }
+
+function renderNotifications() {
+  const unread = notifications.filter((item) => !item.is_read).length;
+  $("dashNotificationCount").textContent = unread ? unread + " new" : "All caught up";
+  $("dashNotificationCount").classList.toggle("has-unread", unread > 0);
+  $("dashNotificationList").innerHTML = notifications.length
+    ? notifications.map((item) => {
+      const actor = item.actor_name || "A SpaceOva member";
+      const action = item.notification_type === "like" ? "liked your post" : "commented on your post";
+      return '<li class="so-dash-notification ' + (item.is_read ? "" : "unread") + '">' +
+        '<span class="so-dash-notification-icon" aria-hidden="true">' + (item.notification_type === "like" ? "♡" : "✎") + '</span>' +
+        '<span class="so-dash-notification-copy"><b>' + escapeHTML(actor) + '</b> ' + action +
+        '<small>' + new Date(item.created_at).toLocaleString() + '</small></span>' +
+        '<a href="./community.html" aria-label="Open community">↗</a></li>';
+    }).join("")
+    : '<li class="so-dash-hint">No notifications yet. Likes and comments on your community posts will show up here.</li>';
+}
+
+async function loadNotifications() {
+  const { data, error } = await supabase.from("user_notifications")
+    .select("id,actor_id,notification_type,post_id,is_read,created_at")
+    .eq("recipient_id", user.id)
+    .order("created_at", { ascending: false })
+    .limit(20);
+  if (error) throw error;
+  notifications = data || [];
+  const actorIds = [...new Set(notifications.map((item) => item.actor_id))];
+  const profileResult = actorIds.length
+    ? await supabase.from("member_profiles")
+      .select("user_id,display_name,is_public")
+      .in("user_id", actorIds)
+    : { data: [], error: null };
+  if (profileResult.error) throw profileResult.error;
+  const profiles = new Map((profileResult.data || []).map((profile) => [
+    profile.user_id,
+    profile.is_public ? (profile.display_name || "SpaceOva member") : "A SpaceOva member"
+  ]));
+  notifications = notifications.map((item) => ({
+    ...item,
+    actor_name: profiles.get(item.actor_id) || "A SpaceOva member"
+  }));
+  renderNotifications();
+}
+
 
 async function migrateLegacyTasks() {
   const migratedKey = "spaceova-dashboard-tasks-migrated-v1";
@@ -119,7 +165,8 @@ async function initialize() {
   }).format(new Date());
   await migrateLegacyTasks();
   await loadDashboardData();
-  announce("Your dashboard is connected. Tasks and notes sync with your account.");
+  await loadNotifications();
+  announce("Your dashboard is connected. Tasks, notes and notifications sync with your account.");
 }
 
 $("dashTaskForm").addEventListener("submit", async (event) => {
@@ -180,6 +227,25 @@ $("dashTaskList").addEventListener("click", async (event) => {
     announce("Task deleted.");
   } catch (error) {
     announce(error.message || "Could not delete this task.", true);
+    button.disabled = false;
+  }
+});
+
+$("dashMarkNotificationsRead").addEventListener("click", async () => {
+  const button = $("dashMarkNotificationsRead");
+  if (!user || !notifications.some((item) => !item.is_read)) return;
+  button.disabled = true;
+  try {
+    const { error } = await supabase.from("user_notifications")
+      .update({ is_read: true })
+      .eq("recipient_id", user.id)
+      .eq("is_read", false);
+    if (error) throw error;
+    await loadNotifications();
+    announce("All notifications marked as read.");
+  } catch (error) {
+    announce(error.message || "Could not update notifications.", true);
+  } finally {
     button.disabled = false;
   }
 });
