@@ -1269,3 +1269,21 @@ body::before,body::after{opacity:.55;filter:blur(32px)}
  .nova-footer{padding:22px 20px!important;gap:13px;align-items:flex-start!important;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.nova-tile{transition:none}}
+
+/* SPACEOVA BRAND SYSTEM — balanced mark, wordmark and color hierarchy */
+.so-brand-icon{display:block;width:38px;height:38px;flex:0 0 38px;object-fit:contain;filter:drop-shadow(0 5px 14px rgba(49,111,255,.22))}
+.nova-brand,.nova-side-top .brand{display:inline-flex;align-items:center;gap:10px;color:#f5f7ff!important;font-family:"Space Grotesk",sans-serif;font-size:14px;font-weight:700;letter-spacing:2.4px;line-height:1;white-space:nowrap}
+.nova-brand>span,.nova-side-top .brand>span{color:#f5f7ff!important}
+.nova-brand:after,.nova-side-top .brand:after{content:"";display:block;width:5px;height:5px;margin-inline-start:-4px;margin-top:-13px;border-radius:50%;background:#ff5268;box-shadow:0 0 10px rgba(255,82,104,.5)}
+.nova-header .nova-avatar{background:linear-gradient(135deg,#236eea,#7056d9)!important;border:1px solid rgba(146,178,255,.7)!important;color:#fff!important}
+.nova-header .nova-actions .icon-button,.nova-header .nova-language{border-color:rgba(121,157,235,.22)!important;background:rgba(12,20,40,.8)!important;color:#eaf0ff!important}
+.nova-side-links a.active{box-shadow:inset 3px 0 #3988ff!important;background:linear-gradient(100deg,rgba(39,120,255,.18),rgba(112,86,217,.10))!important}
+.nova-nav-icon{color:#8eb5ff!important}
+.nova-live-dot{background:#ff5268!important;box-shadow:0 0 12px rgba(255,82,104,.55)!important}
+.nova-button,.nova-button-bright{background:linear-gradient(110deg,#246de8 0%,#4e63e8 62%,#7654d8 100%)!important;box-shadow:0 10px 28px rgba(39,103,226,.2)!important}
+.nova-button:hover,.nova-button-bright:hover{filter:brightness(1.08)}
+.nova-hero h1 em{color:#8eb5ff!important}
+.nova-intro h2 span{color:#a994ff!important}
+.nova-contact h2 em{color:#a994ff!important}
+.nova-period{color:#ff5268!important}
+@media(max-width:700px){.so-brand-icon{width:32px;height:32px;flex-basis:32px}.nova-brand{font-size:12px;letter-spacing:1.7px}}
