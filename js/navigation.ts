@@ -103,14 +103,14 @@ if (header) {
     <div class="nova-side-bottom"><button class="nova-scroll-btn" id="novaScrollTop" type="button" aria-label="Scroll to top">↑ <span>Scroll to top</span></button><a href="./profile.html">♙ <span>${label("My profile")}</span></a><a href="./admin/">⚙ <span>${label("Admin access")}</span></a><small>EXPLORE BEYOND LIMITS</small></div>
   </aside></div>`;
   document.body.prepend(drawer);
-  const menu=document.querySelector("#novaMenu"), close=document.querySelector("#novaClose"), backdrop=document.querySelector("#novaBackdrop");
+  const menu=document.querySelector<HTMLButtonElement>("#novaMenu"), close=document.querySelector<HTMLButtonElement>("#novaClose"), backdrop=document.querySelector<HTMLElement>("#novaBackdrop");
   const setOpen=(open)=>{backdrop.classList.toggle("open",open);menu.setAttribute("aria-expanded",String(open));document.body.classList.toggle("nova-drawer-open",open)};
   menu.addEventListener("click",()=>setOpen(true));close.addEventListener("click",()=>setOpen(false));backdrop.addEventListener("click",e=>{if(e.target===backdrop)setOpen(false)});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false)});
-  const search=document.querySelector("#novaSearch"), results=document.querySelector("#novaSearchResults");
+  const search=document.querySelector<HTMLInputElement>("#novaSearch"), results=document.querySelector<HTMLElement>("#novaSearchResults");
   search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();const matches=items.filter(([,en])=>en.toLowerCase().includes(q));results.innerHTML=q?matches.map(([u,en])=>`<a href="./${u}">${label(en)}</a>`).join("")||`<span>${label("No results")}</span>`:"";results.classList.toggle("visible",!!q)});
-  search.addEventListener("keydown",e=>{if(e.key==="Enter"){const first=results.querySelector("a");if(first)location.href=first.href;else if(search.value.trim())location.href="./about.html"}});
-  document.addEventListener("click",e=>{if(!e.target.closest(".nova-side-search"))results.classList.remove("visible")});
+  search.addEventListener("keydown",e=>{if(e.key==="Enter"){const first=results.querySelector<HTMLAnchorElement>("a");if(first)location.href=first.href;else if(search.value.trim())location.href="./about.html"}});
+  document.addEventListener("click",(e: MouseEvent)=>{if(!(e.target as Element | null)?.closest(".nova-side-search"))results.classList.remove("visible")});
   initPreferences({ supabase, themeToggle: document.querySelector("#themeToggle"), languageSelect: document.querySelector("#spaceovaLanguage") });
   const sideScroll=document.getElementById("novaScrollTop");
   sideScroll?.addEventListener("click",()=>{document.getElementById("novaBackdrop")?.classList.remove("open");document.body.classList.remove("nova-drawer-open");window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
