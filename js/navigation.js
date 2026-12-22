@@ -93,6 +93,12 @@ if (header) {
 const utilityRoot = document.createElement("div");
 utilityRoot.id = "spaceovaUtilities";
 utilityRoot.innerHTML = `
+<nav class="so-mobile-dock" aria-label="Quick navigation">
+<label class="so-dock-item" title="Home"><input type="radio" name="soQuickNav" value="home" ${current === "index.html" ? "checked" : ""}><svg class="so-dock-icon" viewBox="0 0 21 20" aria-hidden="true"><path d="M18.9999 6.01002L12.4499 .770018C11.1699-.249982 9.16988-.259982 7.89988.760018L1.34988 6.01002C.409885 6.76002-.160115 8.26002.0398848 9.44002L1.29988 16.98C1.58988 18.67 3.15988 20 4.86988 20H15.4699C17.1599 20 18.7599 18.64 19.0499 16.97L20.3099 9.43002C20.4899 8.26002 19.9199 6.76002 18.9999 6.01002ZM10.9199 16C10.9199 16.41 10.5799 16.75 10.1699 16.75S9.41988 16.41 9.41988 16V13C9.41988 12.59 9.75988 12.25 10.1699 12.25S10.9199 12.59 10.9199 13V16Z"/></svg><span class="so-dock-tooltip">Home</span></label>
+<label class="so-dock-item" title="Tools"><input type="radio" name="soQuickNav" value="tools" ${current === "tools.html" ? "checked" : ""}><svg class="so-dock-icon" viewBox="0 0 18 20" aria-hidden="true"><path d="M16.8 6.96c-.67-.74-1.68-1.17-3.08-1.32v-.76C13.72 2.2 11.6.02 8.36.02 5.97.25 3.96 2.56 3.96 5.06v.58c-1.4.15-2.41.58-3.08 1.32-.97 1.08-.94 2.52-.83 3.52l.7 5.57c.21 1.95 1 3.95 5.3 3.95h5.58c4.3 0 5.09-2 5.3-3.94l.7-5.59c.11-.99.13-2.43-.83-3.51ZM5.35 5.58v-.52c0-1.78 1.47-3.49 3.15-3.65.97-.1 1.92.23 2.69.88.77.65 1.2 1.6 1.2 2.6v.7H5.35Z"/></svg><span class="so-dock-tooltip">Tools</span></label>
+<label class="so-dock-item" title="Note Bot"><input type="radio" name="soQuickNav" value="notes"><svg class="so-dock-icon" viewBox="0 0 20 18" aria-hidden="true"><path d="M14.44 0C12.63 0 11.01.88 10 2.23 8.98.88 7.37 0 5.56 0 2.49 0 0 2.5 0 5.59c0 1.19.19 2.29.52 3.31 1.58 5 6.45 7.99 8.86 8.81.34.12.9.12 1.24 0 2.41-.82 7.28-3.81 8.86-8.81.33-1.02.52-2.12.52-3.31C20 2.5 17.51 0 14.44 0Z"/></svg><span class="so-dock-tooltip">Note Bot</span></label>
+<label class="so-dock-item" title="SpaceOva AI"><input type="radio" name="soQuickNav" value="ai"><svg class="so-dock-icon" viewBox="0 0 16 20" aria-hidden="true"><path d="M15.03 12.49l-1-1.66c-.21-.37-.4-1.07-.4-1.48V6.82c0-2.32-1.3-4.36-3.37-5.33A3.4 3.4 0 0 0 7.68 0c-1.09 0-2.07.59-2.59 1.52C3.14 2.49 1.79 4.5 1.79 6.82v2.53c0 .41-.19 1.11-.4 1.47l-1.01 1.67c-.4.67-.49 1.41-.24 2.09.24.67.81 1.19 1.55 1.44 3.88 1.32 7.96 1.32 11.84.01.7-.23 1.24-.76 1.5-1.45.26-.69.19-1.45-.2-2.09ZM10.52 18.01a3.1 3.1 0 0 1-5.65-.01c1.87.28 3.78.28 5.65.01Z"/></svg><span class="so-dock-tooltip">SpaceOva AI</span></label>
+</nav>
 <div class="so-float-stack">
 <button class="so-float-btn so-note-launch" id="soNoteLaunch" type="button" aria-label="Open Note Bot" title="Note Bot">✎</button>
 <button class="so-float-btn so-ai-launch so-help-tooltip" id="soAiLaunch" type="button" aria-label="Open SpaceOva AI Assistant" title="Ask SpaceOva AI" aria-describedby="soAiTooltip">
@@ -121,6 +127,13 @@ const updateNoteMeta=()=>{noteCount.textContent=noteText.value.length+" / 12000"
 updateNoteMeta();
 let noteSaveTimer;
 noteText.addEventListener("input",()=>{updateNoteMeta();noteStatus.textContent="Saving…";clearTimeout(noteSaveTimer);noteSaveTimer=setTimeout(()=>{try{localStorage.setItem(NOTE_KEY,noteText.value);noteStatus.textContent="Saved on this device";}catch{noteStatus.textContent="Could not save on this device";}},250);});
+document.querySelectorAll('input[name="soQuickNav"]').forEach(input=>input.addEventListener("change",()=>{
+  if(!input.checked)return;
+  if(input.value==="home")location.href="./index.html";
+  if(input.value==="tools")location.href="./tools.html";
+  if(input.value==="notes"){notePanel.hidden=false;aiPanel.hidden=true;noteText.focus();}
+  if(input.value==="ai"){aiPanel.hidden=false;notePanel.hidden=true;document.getElementById("soChatInput").focus();}
+}));
 document.getElementById("soNoteLaunch").addEventListener("click",()=>{notePanel.hidden=!notePanel.hidden;aiPanel.hidden=true;if(!notePanel.hidden)noteText.focus();});
 document.getElementById("soAiLaunch").addEventListener("click",()=>{aiPanel.hidden=!aiPanel.hidden;notePanel.hidden=true;if(!aiPanel.hidden)document.getElementById("soChatInput").focus();});
 document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>{document.getElementById(button.dataset.close).hidden=true;}));
