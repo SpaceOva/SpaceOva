@@ -79,3 +79,56 @@ if (header) {
   document.body.classList.toggle("light",localStorage.getItem("spaceova-theme")==="light");
   document.documentElement.lang="en";document.documentElement.dir="ltr";document.body.dir="ltr";
 }
+
+
+/* Floating SpaceOva utilities */
+const utilityRoot = document.createElement("div");
+utilityRoot.id = "spaceovaUtilities";
+utilityRoot.innerHTML = `
+<div class="so-float-stack">
+<button class="so-float-btn so-note-launch" id="soNoteLaunch" type="button" aria-label="Open Note Bot" title="Note Bot">✎</button>
+<button class="so-float-btn so-ai-launch" id="soAiLaunch" type="button" aria-label="Open AI Assistant" title="AI Assistant">✦</button>
+<button class="so-top-btn" id="soBackTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+</div>
+<section class="so-panel so-note-panel" id="soNotePanel" aria-label="Note Bot" hidden>
+<header class="so-panel-head"><div><strong>Note Bot</strong><small>Your quick space for ideas</small></div><button type="button" data-close="soNotePanel" aria-label="Close">×</button></header>
+<textarea id="soNoteText" maxlength="12000" placeholder="Write a thought, task, or idea…"></textarea>
+<div class="so-note-meta"><span id="soNoteStatus">Saved on this device</span><span id="soNoteCount">0 / 12000</span></div>
+<div class="so-panel-actions"><button type="button" id="soNoteDownload">Download .txt</button><button type="button" id="soNoteClear" class="so-muted-btn">Clear</button></div>
+</section>
+<section class="so-panel so-ai-panel" id="soAiPanel" aria-label="SpaceOva AI Assistant" hidden>
+<header class="so-panel-head"><div><strong>SpaceOva AI</strong><small>Assistant · Beta</small></div><button type="button" data-close="soAiPanel" aria-label="Close">×</button></header>
+<div class="so-chat-log" id="soChatLog" aria-live="polite"><div class="so-chat-msg so-bot-msg">Hey! I'm the SpaceOva assistant. Ask me about this website, its tools, profile, or how to get around. ✨</div></div>
+<form class="so-chat-form" id="soChatForm"><input id="soChatInput" type="text" maxlength="500" placeholder="Ask SpaceOva…" autocomplete="off" required><button type="submit" aria-label="Send message">➤</button></form>
+<p class="so-ai-footnote">Site assistant preview. Full generative AI connection can be enabled through a secure backend.</p>
+</section>`;
+document.body.append(utilityRoot);
+const notePanel=document.getElementById("soNotePanel"), aiPanel=document.getElementById("soAiPanel");
+const noteText=document.getElementById("soNoteText"), noteStatus=document.getElementById("soNoteStatus"), noteCount=document.getElementById("soNoteCount");
+const NOTE_KEY="spaceova-quick-note-v1";
+try{noteText.value=localStorage.getItem(NOTE_KEY)||"";}catch{}
+const updateNoteMeta=()=>{noteCount.textContent=noteText.value.length+" / 12000";};
+updateNoteMeta();
+let noteSaveTimer;
+noteText.addEventListener("input",()=>{updateNoteMeta();noteStatus.textContent="Saving…";clearTimeout(noteSaveTimer);noteSaveTimer=setTimeout(()=>{try{localStorage.setItem(NOTE_KEY,noteText.value);noteStatus.textContent="Saved on this device";}catch{noteStatus.textContent="Could not save on this device";}},250);});
+document.getElementById("soNoteLaunch").addEventListener("click",()=>{notePanel.hidden=!notePanel.hidden;aiPanel.hidden=true;if(!notePanel.hidden)noteText.focus();});
+document.getElementById("soAiLaunch").addEventListener("click",()=>{aiPanel.hidden=!aiPanel.hidden;notePanel.hidden=true;if(!aiPanel.hidden)document.getElementById("soChatInput").focus();});
+document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>{document.getElementById(button.dataset.close).hidden=true;}));
+document.getElementById("soNoteDownload").addEventListener("click",()=>{const blob=new Blob([noteText.value],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="spaceova-notes.txt";a.click();URL.revokeObjectURL(url);});
+document.getElementById("soNoteClear").addEventListener("click",()=>{if(!noteText.value||confirm("Clear your saved note?")){noteText.value="";try{localStorage.removeItem(NOTE_KEY);}catch{}updateNoteMeta();noteStatus.textContent="Note cleared";}});
+const addChatMessage=(message,kind)=>{const node=document.createElement("div");node.className="so-chat-msg "+(kind==="user"?"so-user-msg":"so-bot-msg");node.textContent=message;document.getElementById("soChatLog").append(node);node.scrollIntoView({block:"end",behavior:"smooth"});};
+const getAssistantReply=(message)=>{const q=message.toLowerCase();
+if(/hello|hi\b|hey|مرحبا|اهلا/.test(q))return "Hello! Welcome to SpaceOva. I can guide you around the site and explain its features.";
+if(/spaceova|website|site|موقع/.test(q))return "SpaceOva is a personal digital space built around its creator, projects, tools, and ideas. Use the menu button to explore the available sections.";
+if(/note|notes|ملاحظ/.test(q))return "Open Note Bot using the pencil button. Your note is saved automatically on this device, and you can download it as a .txt file.";
+if(/tool|أدوات/.test(q))return "Visit the Tools section from the sidebar to use the available text utility. More tools can be added there later.";
+if(/profile|account|حساب/.test(q))return "Use the account button in the header to sign in or open your profile. You can edit your profile details after signing in.";
+if(/project|مشروع/.test(q))return "The Projects area is being prepared. Its existing page and data are preserved while the collection is not yet ready.";
+if(/contact|تواصل/.test(q))return "You can reach the creator through the Contact section or the Telegram link on the home page.";
+if(/help|مساعدة/.test(q))return "I can explain navigation, Note Bot, Tools, Projects, and the profile. Try asking: How do I save a note?";
+return "I can currently help with SpaceOva website guidance, Note Bot, Tools, Projects, and profile navigation. The full generative AI engine is not connected yet, so I don't want to pretend this preview can answer anything.";};
+document.getElementById("soChatForm").addEventListener("submit",event=>{event.preventDefault();const input=document.getElementById("soChatInput"),message=input.value.trim();if(!message)return;addChatMessage(message,"user");input.value="";setTimeout(()=>addChatMessage(getAssistantReply(message),"bot"),180);});
+const topButton=document.getElementById("soBackTop");
+const updateTopButton=()=>topButton.classList.toggle("visible",window.scrollY>320);
+window.addEventListener("scroll",updateTopButton,{passive:true});updateTopButton();
+topButton.addEventListener("click",()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
