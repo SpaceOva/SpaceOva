@@ -4,10 +4,14 @@ import { initPreferences } from "./preferences.js";
 const current = location.pathname.split("/").pop() || "index.html";
 const items = [
   ["index.html","Home","⌂"],
+  ["projects.html","Projects","◇"],
+  ["blog.html","Journal","▤"],
   ["skills.html","Skills","✧"],
   ["tools.html","Tools","⌘"],
   ["dashboard.html","Dashboard","▦"],
-  ["about.html","About","◎"],
+  ["workspace.html","Workspace","▣"],
+  ["community.html","Community","◎"],
+  ["about.html","About","◉"],
   ["contact.html","Contact","✉"]
 ];
 const header = document.querySelector(".site-header");
