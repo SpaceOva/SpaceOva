@@ -22,7 +22,7 @@ if (header) {
       <button class="icon-button" id="languageToggle" type="button" aria-label="Switch language">${label("عربي","EN")}</button>
       <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">☼</button>
       <button class="icon-button nova-notify" id="novaNotify" type="button" aria-label="Notifications" title="${label("Notifications","الإشعارات")}">♧<i></i></button>
-      <a class="nova-account" href="./admin/" aria-label="Administrator sign in"><span class="nova-avatar">S</span><span>${label("Sign in","دخول")}</span></a>
+      <a class="nova-account" href="./admin/" aria-label="Administrator sign in"><span class="nova-avatar">S</span><span>${label("Admin","الإدارة")}</span></a>
     </div>`;
   const drawer = document.createElement("div");
   drawer.className = "nova-drawer-backdrop";
