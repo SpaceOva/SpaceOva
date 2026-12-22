@@ -21,3 +21,27 @@ body.light .so-auth-field input{color:var(--text);border-bottom-color:var(--mute
 body.light .so-auth-field label span{color:var(--text)}
 body.light .so-auth-field input:focus+label span,body.light .so-auth-field input:valid+label span{color:#4b8ca8}
 @media(prefers-reduced-motion:reduce){.so-auth-field label span,.so-auth-field input{transition:none}}
+
+
+/* From Uiverse.io by JohnnyCSilva - https://uiverse.io/JohnnyCSilva/bad-cheetah-74
+   MIT License, Copyright (c) JohnnyCSilva (João Silva)
+   Adapted for SpaceOva with scoped class names; existing Supabase auth actions are preserved.
+*/
+.auth-panel{width:min(100%,460px);gap:10px}
+#authForm{gap:14px}
+.so-uiverse-input{margin:0;position:relative;width:100%;min-width:0}
+.so-uiverse-inputForm{height:52px;display:flex;align-items:center;gap:10px;padding:0 12px;border:1.5px solid var(--line,rgba(174,199,238,.2));border-radius:12px;background:rgba(7,13,24,.2);transition:border-color .2s ease,box-shadow .2s ease}
+.so-uiverse-inputForm:focus-within{border-color:#2d79f3;box-shadow:0 0 0 3px rgba(45,121,243,.12)}
+.so-uiverse-inputForm>svg{flex:0 0 20px;fill:var(--muted,#aab8ce)}
+.so-uiverse-inputForm input{flex:1;min-width:0;width:100%;height:100%;min-height:0;margin:0;padding:15px 0 8px;border:0;border-radius:0;background:transparent;box-shadow:none!important}
+.so-uiverse-inputForm input:focus{outline:0;border:0}
+.so-uiverse-input label{left:42px;top:16px;font-size:14px}
+.so-uiverse-input label span{font-size:14px}
+.so-uiverse-input input:focus+label span,.so-uiverse-input input:valid+label span{transform:translateY(-25px)}
+body.light .so-uiverse-inputForm{background:rgba(238,244,253,.65);border-color:rgba(80,105,145,.24)}
+body.light .so-uiverse-inputForm>svg{fill:#64748b}
+.auth-submit{transition:transform .2s ease,filter .2s ease,opacity .2s ease}
+.auth-submit:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.google-button{min-height:50px;border-radius:12px;transition:border-color .2s ease,transform .2s ease}
+.google-button:hover{border-color:#2d79f3;transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){.so-uiverse-inputForm,.auth-submit,.google-button{transition:none}}
