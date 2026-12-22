@@ -147,24 +147,24 @@ utilityRoot.innerHTML = `
 <p class="so-ai-footnote">Site assistant preview. Full generative AI connection can be enabled through a secure backend.</p>
 </section>`;
 document.body.append(utilityRoot);
-const notePanel=document.getElementById("soNotePanel"), aiPanel=document.getElementById("soAiPanel");
-const noteText=document.getElementById("soNoteText"), noteStatus=document.getElementById("soNoteStatus"), noteCount=document.getElementById("soNoteCount");
+const notePanel=document.getElementById("soNotePanel") as HTMLElement, aiPanel=document.getElementById("soAiPanel") as HTMLElement;
+const noteText=document.getElementById("soNoteText") as HTMLTextAreaElement, noteStatus=document.getElementById("soNoteStatus") as HTMLElement, noteCount=document.getElementById("soNoteCount") as HTMLElement;
 const NOTE_KEY="spaceova-quick-note-v1";
 try{noteText.value=localStorage.getItem(NOTE_KEY)||"";}catch{}
 const updateNoteMeta=()=>{noteCount.textContent=noteText.value.length+" / 12000";};
 updateNoteMeta();
 let noteSaveTimer;
 noteText.addEventListener("input",()=>{updateNoteMeta();noteStatus.textContent="Saving…";clearTimeout(noteSaveTimer);noteSaveTimer=setTimeout(()=>{try{localStorage.setItem(NOTE_KEY,noteText.value);noteStatus.textContent="Saved on this device";}catch{noteStatus.textContent="Could not save on this device";}},250);});
-document.querySelectorAll('input[name="soQuickNav"]').forEach(input=>input.addEventListener("change",()=>{
+document.querySelectorAll<HTMLInputElement>('input[name="soQuickNav"]').forEach(input=>input.addEventListener("change",()=>{
   if(!input.checked)return;
   if(input.value==="home")location.href="./index.html";
   if(input.value==="tools")location.href="./tools.html";
   if(input.value==="notes"){notePanel.hidden=false;aiPanel.hidden=true;noteText.focus();}
-  if(input.value==="ai"){aiPanel.hidden=false;notePanel.hidden=true;document.getElementById("soChatInput").focus();}
+  if(input.value==="ai"){aiPanel.hidden=false;notePanel.hidden=true;(document.getElementById("soChatInput") as HTMLInputElement).focus();}
 }));
 document.getElementById("soNoteLaunch").addEventListener("click",()=>{notePanel.hidden=!notePanel.hidden;aiPanel.hidden=true;if(!notePanel.hidden)noteText.focus();});
 document.getElementById("soAiLaunch").addEventListener("click",()=>{aiPanel.hidden=!aiPanel.hidden;notePanel.hidden=true;if(!aiPanel.hidden)document.getElementById("soChatInput").focus();});
-document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>{document.getElementById(button.dataset.close).hidden=true;}));
+document.querySelectorAll<HTMLButtonElement>("[data-close]").forEach(button=>button.addEventListener("click",()=>{document.getElementById(button.dataset.close).hidden=true;}));
 document.getElementById("soNoteDownload").addEventListener("click",()=>{const blob=new Blob([noteText.value],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="spaceova-notes.txt";a.click();URL.revokeObjectURL(url);});
 document.getElementById("soNoteClear").addEventListener("click",()=>{if(!noteText.value||confirm("Clear your saved note?")){noteText.value="";try{localStorage.removeItem(NOTE_KEY);}catch{}updateNoteMeta();noteStatus.textContent="Note cleared";}});
 const addChatMessage=(message,kind)=>{const node=document.createElement("div");node.className="so-chat-msg "+(kind==="user"?"so-user-msg":"so-bot-msg");node.textContent=message;document.getElementById("soChatLog").append(node);node.scrollIntoView({block:"end",behavior:"smooth"});};
@@ -178,7 +178,7 @@ if(/project|مشروع/.test(q))return "The Projects area is being prepared. Its
 if(/contact|تواصل/.test(q))return "You can reach the creator through the Contact section or the Telegram link on the home page.";
 if(/help|مساعدة/.test(q))return "I can explain navigation, Note Bot, Tools, Projects, and the profile. Try asking: How do I save a note?";
 return "I can currently help with SpaceOva website guidance, Note Bot, Tools, Projects, and profile navigation. The full generative AI engine is not connected yet, so I don't want to pretend this preview can answer anything.";};
-document.getElementById("soChatForm").addEventListener("submit",event=>{event.preventDefault();const input=document.getElementById("soChatInput"),message=input.value.trim();if(!message)return;addChatMessage(message,"user");input.value="";setTimeout(()=>addChatMessage(getAssistantReply(message),"bot"),180);});
+document.getElementById("soChatForm").addEventListener("submit",event=>{event.preventDefault();const input=document.getElementById("soChatInput") as HTMLInputElement,message=input.value.trim();if(!message)return;addChatMessage(message,"user");input.value="";setTimeout(()=>addChatMessage(getAssistantReply(message),"bot"),180);});
 const topButton=document.getElementById("soBackTop");
 const updateTopButton=()=>topButton.classList.toggle("visible",window.scrollY>320);
 window.addEventListener("scroll",updateTopButton,{passive:true});updateTopButton();
