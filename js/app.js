@@ -4,21 +4,7 @@ const copy = {
   projectsEmpty: "The project collection is being prepared. Check back soon."
 };
 
-function applyTheme(theme) {
-  document.body.classList.toggle("light", theme === "light");
-  try { localStorage.setItem("spaceova-theme", theme); } catch {}
-}
-
-const savedTheme = (() => {
-  try { return localStorage.getItem("spaceova-theme"); } catch { return null; }
-})() || "dark";
-
-applyTheme(savedTheme);
-
-document.getElementById("themeToggle")?.addEventListener("click", () => {
-  applyTheme(document.body.classList.contains("light") ? "dark" : "light");
-});
-document.getElementById("menuToggle")?.addEventListener("click", () => {
+// Theme and language are handled by the shared preferences module.\n\ndocument.getElementById("menuToggle")?.addEventListener("click", () => {
   document.querySelector(".main-nav")?.classList.toggle("open");
 });
 const year = document.getElementById("year");
