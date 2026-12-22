@@ -248,6 +248,7 @@ if (soCreatorLike) {
   const updateSoCreatorLike = () => {
     const liked = soCreatorLike.checked;
     soLikeStatus.textContent = liked ? "Thanks for the love!" : "A little love goes a long way";
+    soLikeWrap.classList.toggle("is-liked", liked);
     soLikeWrap.title = liked ? "You liked this creator card" : "Like this creator card";
     try { localStorage.setItem(soLikeKey, String(liked)); } catch {}
   };
