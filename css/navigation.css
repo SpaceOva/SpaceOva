@@ -451,3 +451,164 @@ body:not(.light) .so-dash-task-form input{background:rgba(7,13,24,.42);color:#f2
   .nova-header { padding-inline:clamp(18px,3vw,36px) !important; }
   main,.site-footer,.so-global-footer { margin-inline:0 !important; }
 }
+
+
+/* Desktop sidebar redesign: balanced width, visible controls, no overlap */
+@media (min-width:1100px) {
+  .nova-drawer-backdrop {
+    width:280px !important;
+    inset:76px auto 0 0 !important;
+    overflow:hidden !important;
+  }
+  .nova-sidebar {
+    box-sizing:border-box !important;
+    width:280px !important;
+    max-width:280px !important;
+    height:100% !important;
+    min-height:0 !important;
+    padding:18px 14px 14px !important;
+    display:flex !important;
+    flex-direction:column !important;
+    gap:0 !important;
+    overflow:hidden !important;
+  }
+  html[dir="rtl"] .nova-drawer-backdrop {
+    inset:76px 0 0 auto !important;
+    left:auto !important;
+    right:0 !important;
+  }
+  html[dir="rtl"] .nova-sidebar {
+    left:auto !important;
+    right:0 !important;
+  }
+  .nova-side-top {
+    flex:0 0 auto !important;
+    min-height:42px !important;
+    padding:2px 4px 16px !important;
+  }
+  .nova-side-top .brand {
+    display:flex !important;
+    align-items:center !important;
+    gap:9px !important;
+    min-width:0 !important;
+    font-size:15px !important;
+  }
+  .nova-side-search {
+    flex:0 0 auto !important;
+    padding:0 2px 12px !important;
+  }
+  .nova-side-search > label {
+    margin:0 0 5px 2px !important;
+    font-size:10px !important;
+  }
+  .nova-sidebar .so-search-shell {
+    max-width:none !important;
+    width:100% !important;
+  }
+  .nova-sidebar .so-search-poda {
+    height:58px !important;
+  }
+  .nova-sidebar .so-search-main,
+  .nova-sidebar .so-search-input {
+    height:48px !important;
+  }
+  .nova-sidebar .so-search-input {
+    font-size:13px !important;
+  }
+  .nova-side-label {
+    flex:0 0 auto !important;
+    margin:5px 8px 8px !important;
+    font-size:9px !important;
+    letter-spacing:1.5px !important;
+  }
+  .nova-side-links {
+    flex:1 1 auto !important;
+    min-height:90px !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    display:flex !important;
+    flex-direction:column !important;
+    gap:6px !important;
+    padding:0 2px 8px !important;
+  }
+  .nova-side-links a {
+    box-sizing:border-box !important;
+    flex:0 0 auto !important;
+    min-height:44px !important;
+    padding:10px 11px !important;
+    gap:11px !important;
+    font-size:13px !important;
+    line-height:1.35 !important;
+    white-space:nowrap !important;
+  }
+  .nova-nav-icon {
+    flex:0 0 22px !important;
+    width:22px !important;
+    line-height:1 !important;
+  }
+  .nova-side-links a > span:nth-child(2) {
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+  .nova-side-links a b {
+    flex:0 0 auto !important;
+  }
+  .nova-side-settings {
+    flex:0 0 auto !important;
+    padding:10px 2px 8px !important;
+    margin-top:4px !important;
+  }
+  .nova-side-settings .nova-side-label {
+    margin:0 7px 7px !important;
+  }
+  .nova-theme-row {
+    min-height:44px !important;
+    box-sizing:border-box !important;
+    padding:7px 10px !important;
+  }
+  .nova-language-row {
+    gap:5px !important;
+    padding:8px 8px 2px !important;
+  }
+  .nova-language-row select {
+    min-height:36px !important;
+  }
+  .nova-side-bottom {
+    flex:0 0 auto !important;
+    margin-top:4px !important;
+    gap:9px !important;
+    padding:10px 4px 2px !important;
+    border-top:1px solid var(--line) !important;
+  }
+  .nova-side-bottom a,
+  .nova-side-bottom .nova-scroll-btn {
+    box-sizing:border-box !important;
+    min-height:38px !important;
+    display:flex !important;
+    align-items:center !important;
+    gap:9px !important;
+    padding:8px 10px !important;
+    border-radius:10px !important;
+    line-height:1.3 !important;
+  }
+  .nova-side-bottom small {
+    display:block !important;
+    padding:5px 8px 0 !important;
+    font-size:8px !important;
+    letter-spacing:1.4px !important;
+  }
+  html[dir="rtl"] .nova-side-bottom small {
+    text-align:right !important;
+  }
+  main,
+  .site-footer,
+  .so-global-footer {
+    margin-inline-start:280px !important;
+    margin-inline-end:0 !important;
+  }
+  .nova-header {
+    padding-inline-start:310px !important;
+  }
+}
