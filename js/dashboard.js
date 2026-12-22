@@ -14,6 +14,7 @@ let activity = storage.read(activityKey, []);
 let sessions = 0;
 let noteCount = 0;
 let notifications = [];
+let notificationFilter = "all";
 let notificationChannel = null;
 let timerRemaining = 25 * 60;
 let timerHandle = null;
@@ -63,27 +64,50 @@ function renderStats() {
 
 function renderNotifications() {
   const unread = notifications.filter((item) => !item.is_read).length;
-  $("dashNotificationCount").textContent = unread ? unread + " new" : "All caught up";
+  $("dashNotificationCount").textContent = unread ? unread + " unread" : "All caught up";
   $("dashNotificationCount").classList.toggle("has-unread", unread > 0);
-  $("dashNotificationList").innerHTML = notifications.length
-    ? notifications.map((item) => {
+  document.querySelectorAll("[data-notification-filter]").forEach((button) => {
+    const active = button.dataset.notificationFilter === notificationFilter;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  const visible = notifications.filter((item) => {
+    if (notificationFilter === "unread") return !item.is_read;
+    if (notificationFilter === "messages") return item.notification_type === "message";
+    if (notificationFilter === "social") return item.notification_type !== "message";
+    return true;
+  });
+  $("dashNotificationList").innerHTML = visible.length
+    ? visible.map((item) => {
       const actor = item.actor_name || "A SpaceOva member";
-      const action = item.notification_type === "like" ? "liked your post" : item.notification_type === "reply" ? "replied to your comment" : item.notification_type === "follow" ? "started following you" : "commented on your post";
+      const action = item.notification_type === "like" ? "liked your post" :
+        item.notification_type === "reply" ? "replied to your comment" :
+        item.notification_type === "follow" ? "started following you" :
+        item.notification_type === "message" ? "sent you a private message" : "commented on your post";
+      const icon = item.notification_type === "like" ? "♡" :
+        item.notification_type === "reply" ? "↳" :
+        item.notification_type === "follow" ? "+" :
+        item.notification_type === "message" ? "✉" : "✎";
+      const href = item.notification_type === "message" && item.conversation_id
+        ? "./messages.html?c=" + encodeURIComponent(item.conversation_id)
+        : item.notification_type === "follow" && item.actor_username
+          ? "./member.html?u=" + encodeURIComponent(item.actor_username)
+          : "./community.html";
       return '<li class="so-dash-notification ' + (item.is_read ? "" : "unread") + '">' +
-        '<span class="so-dash-notification-icon" aria-hidden="true">' + (item.notification_type === "like" ? "♡" : item.notification_type === "reply" ? "↳" : item.notification_type === "follow" ? "+" : "✎") + '</span>' +
+        '<span class="so-dash-notification-icon" aria-hidden="true">' + icon + '</span>' +
         '<span class="so-dash-notification-copy"><b>' + escapeHTML(actor) + '</b> ' + action +
         '<small>' + new Date(item.created_at).toLocaleString() + '</small></span>' +
-        '<a href="' + (item.notification_type === "follow" && item.actor_username ? "./member.html?u=" + encodeURIComponent(item.actor_username) : "./community.html") + '" aria-label="Open notification">↗</a></li>';
+        '<a data-open-notification="' + escapeHTML(item.id) + '" href="' + href + '" aria-label="Open notification">↗</a></li>';
     }).join("")
-    : '<li class="so-dash-hint">No notifications yet. Likes and comments on your community posts will show up here.</li>';
+    : '<li class="so-dash-hint">' + (notificationFilter === "messages" ? "No message notifications yet." : notificationFilter === "unread" ? "You are all caught up." : "No notifications in this category yet.") + '</li>';
 }
 
 async function loadNotifications() {
   const { data, error } = await supabase.from("user_notifications")
-    .select("id,actor_id,notification_type,post_id,is_read,created_at")
+    .select("id,actor_id,notification_type,post_id,conversation_id,message_id,is_read,created_at")
     .eq("recipient_id", user.id)
     .order("created_at", { ascending: false })
-    .limit(20);
+    .limit(50);
   if (error) throw error;
   notifications = data || [];
   const actorIds = [...new Set(notifications.map((item) => item.actor_id))];
@@ -96,11 +120,39 @@ async function loadNotifications() {
   const profiles = new Map((profileResult.data || []).map((profile) => [profile.user_id, profile]));
   notifications = notifications.map((item) => ({
     ...item,
-    actor_name: profiles.get(item.actor_id)?.is_public ? (profiles.get(item.actor_id)?.display_name || "SpaceOva member") : "A SpaceOva member", actor_username: profiles.get(item.actor_id)?.is_public ? profiles.get(item.actor_id)?.username : null
+    actor_name: profiles.get(item.actor_id)?.is_public ? (profiles.get(item.actor_id)?.display_name || "SpaceOva member") : "A SpaceOva member",
+    actor_username: profiles.get(item.actor_id)?.is_public ? profiles.get(item.actor_id)?.username : null
   }));
   renderNotifications();
 }
 
+
+document.querySelectorAll("[data-notification-filter]").forEach((button) => {
+  button.addEventListener("click", () => {
+    notificationFilter = button.dataset.notificationFilter;
+    renderNotifications();
+  });
+});
+
+$("dashNotificationList").addEventListener("click", async (event) => {
+  const link = event.target.closest("[data-open-notification]");
+  if (!link) return;
+  const item = notifications.find((entry) => entry.id === link.dataset.openNotification);
+  if (!item || item.is_read) return;
+  event.preventDefault();
+  link.setAttribute("aria-busy", "true");
+  const { error } = await supabase.from("user_notifications")
+    .update({ is_read: true })
+    .eq("id", item.id)
+    .eq("recipient_id", user.id);
+  if (error) {
+    announce(error.message || "Could not mark notification as read.", true);
+    location.href = link.href;
+    return;
+  }
+  await loadNotifications();
+  location.href = link.href;
+});
 
 async function migrateLegacyTasks() {
   const migratedKey = "spaceova-dashboard-tasks-migrated-v1";
