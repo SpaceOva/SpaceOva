@@ -32,7 +32,7 @@ if (header) {
     signedInUser = user || null;
     if (!user) {
       accountLink.href = "./auth.html";
-      accountAvatar.innerHTML = "S";
+      accountAvatar.replaceChildren(document.createTextNode("S"));
       accountLabel.textContent = "Sign in";
       accountLink.setAttribute("aria-label", "Sign in or create an account");
       accountLink.title = "Sign in or create an account";
@@ -42,7 +42,16 @@ if (header) {
     const initials = name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "U";
     accountLink.href = "./profile.html";
     const picture = user.user_metadata?.avatar_url || user.user_metadata?.picture || user.user_metadata?.photo_url;
-    accountAvatar.innerHTML = picture ? `<img src="${picture}" alt="" referrerpolicy="no-referrer">` : initials;
+    if (picture) {
+      const image = document.createElement("img");
+      image.alt = "";
+      image.referrerPolicy = "no-referrer";
+      image.loading = "lazy";
+      image.src = picture;
+      accountAvatar.replaceChildren(image);
+    } else {
+      accountAvatar.replaceChildren(document.createTextNode(initials));
+    }
     accountLabel.textContent = name;
     accountLink.setAttribute("aria-label", "Signed in as " + name);
     accountLink.title = (user.email || name) + " — signed in";
@@ -81,7 +90,7 @@ if (header) {
     </div>
   </div></div>
     <p class="nova-side-label">${label("EXPLORE")}</p>
-    <nav class="nova-side-links">${items.map(([url,en,ico])=>`<a href="./${url}" class="${current===url?"active":""}"><span class="nova-nav-icon">${ico}</span><span>${label(en)}</span><b>›</b></a>`).join("")}</nav>
+    <nav class="nova-side-links">${items.map(([url,en,ico])=>`<a href="./${url}" class="${current===url?"active":""}"${current===url?` aria-current="page"`:""}><span class="nova-nav-icon" aria-hidden="true">${ico}</span><span>${label(en)}</span><b aria-hidden="true">›</b></a>`).join("")}</nav>
     <div class="nova-side-settings"><p class="nova-side-label">PREFERENCES</p><div class="nova-theme-row"><span class="nova-theme-label">Appearance</span><label class="so-theme-switch" title="Toggle light and dark mode" aria-label="Toggle light and dark mode">
 <input id="themeToggle" type="checkbox" role="switch" aria-label="Light mode">
 <span class="so-theme-slider">
