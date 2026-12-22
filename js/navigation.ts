@@ -4,17 +4,12 @@ import { initPreferences } from "./preferences.js";
 type NavigationItem = readonly [href: string, label: string, icon: string];
 
 const current = location.pathname.split("/").pop() || "index.html";
+// Public navigation: only sections ready for visitors and customers.
+// Private workspace and development labs remain in the repository, not in the client menu.
 const items: NavigationItem[] = [
   ["index.html","Home","home"],
-  ["projects.html","Projects","projects"],
-  ["blog.html","Journal","journal"],
   ["skills.html","Skills","skills"],
   ["tools.html","Tools","tools"],
-  ["uiux-lab.html","UI/UX Lab","design"],
-  ["technology.html","Technology Lab","tech"],
-  ["dashboard.html","Dashboard","dashboard"],
-  ["workspace.html","Workspace","workspace"],
-  ["community.html","Community","community"],
   ["about.html","About","about"],
   ["contact.html","Contact","contact"]
 ];
@@ -116,7 +111,7 @@ if (header) {
 <span class="so-theme-star so-theme-star-1"></span><span class="so-theme-star so-theme-star-2"></span><span class="so-theme-star so-theme-star-3"></span>
 <svg viewBox="0 0 16 16" class="so-theme-cloud" aria-hidden="true"><path transform="matrix(.77976 0 0 .78395-299.99-418.63)" fill="#fff" d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925"></path></svg>
 </span></label></div><div class="nova-language-row"><label for="spaceovaLanguage">Language</label><select id="spaceovaLanguage" aria-label="Choose language"><option value="en">English</option><option value="ar">العربية</option></select></div></div>
-    <div class="nova-side-bottom"><button class="nova-scroll-btn" id="novaScrollTop" type="button" aria-label="Scroll to top">↑ <span>Scroll to top</span></button><a href="./profile.html">♙ <span>${label("My profile")}</span></a><a href="./admin/">⚙ <span>${label("Admin access")}</span></a><small>EXPLORE BEYOND LIMITS</small></div>
+    <div class="nova-side-bottom"><button class="nova-scroll-btn" id="novaScrollTop" type="button" aria-label="Scroll to top">↑ <span>Scroll to top</span></button><small>EXPLORE BEYOND LIMITS</small></div>
   </aside></div>`;
   document.body.prepend(drawer);
   const menu=document.querySelector<HTMLButtonElement>("#novaMenu"), close=document.querySelector<HTMLButtonElement>("#novaClose"), backdrop=document.querySelector<HTMLElement>("#novaBackdrop");
