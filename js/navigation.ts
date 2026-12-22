@@ -236,10 +236,10 @@ window.addEventListener("pageshow", (event) => {
 /* Native same-origin navigation is intentionally left untouched for faster page changes. */
 
 /* SpaceOva creator appreciation — remembers the visitor's choice on this device. */
-const soCreatorLike = document.getElementById("soCreatorLike");
+const soCreatorLike = document.getElementById("soCreatorLike") as HTMLInputElement | null;
 if (soCreatorLike) {
   const soLikeKey = "spaceova-creator-liked-v1";
-  const soLikeWrap = soCreatorLike.closest(".so-heart-container");
+  const soLikeWrap = soCreatorLike.closest<HTMLElement>(".so-heart-container");
   const soLikeStatus = document.createElement("span");
   soLikeStatus.className = "so-heart-status";
   soLikeStatus.setAttribute("aria-live", "polite");
