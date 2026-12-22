@@ -25,3 +25,5 @@ body:not(.light){--platform-panel:rgba(18,27,45,.82);--platform-line:rgba(148,16
 .community-edit-actions{display:flex;flex-wrap:wrap;gap:8px}
 .community-edit-actions .platform-button{font-size:12px}
 @media(max-width:480px){.community-post-head{align-items:flex-start}.community-post-actions{gap:3px}.community-post-edit,.community-post-delete{padding:6px}}
+
+.member-cover{height:210px;margin:24px 0 -8px;border:1px solid var(--platform-line);border-radius:22px;background-color:#18253c;background-size:cover;background-position:center;box-shadow:0 16px 50px rgba(15,23,42,.08)}.member-social-section{margin:18px 0 28px;padding:16px 20px;border:1px solid var(--platform-line);border-radius:16px;background:var(--platform-panel)}.member-social-section .profile-socials{margin-top:10px}.member-social-section .profile-socials a{padding:8px 12px;border:1px solid var(--platform-line);border-radius:10px;color:var(--platform-text);text-decoration:none;font-size:12px;background:rgba(127,145,175,.08)}.member-social-section .profile-socials a:hover{border-color:var(--platform-accent)}@media(max-width:680px){.member-cover{height:145px;border-radius:17px}}
