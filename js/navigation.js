@@ -43,5 +43,8 @@ if (header) {
   search.addEventListener("keydown",e=>{if(e.key==="Enter"){const first=results.querySelector("a");if(first)location.href=first.href;else if(search.value.trim())location.href="./projects.html"}});
   document.addEventListener("click",e=>{if(!e.target.closest(".nova-search"))results.classList.remove("visible")});
   document.querySelector("#novaNotify").addEventListener("click",()=>{let toast=document.querySelector(".nova-toast");if(!toast){toast=document.createElement("div");toast.className="nova-toast";document.body.append(toast)}toast.textContent=label("Notifications will be available with the Community release.","ستتوفر الإشعارات مع إطلاق المجتمع.");toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2600)});
-  if(oldLang) oldLang.addEventListener("click",()=>localStorage.setItem("spaceova-language",document.documentElement.lang==="ar"?"en":"ar"));
+  document.querySelector("#languageToggle").addEventListener("click",()=>{const lang=document.documentElement.lang==="ar"?"en":"ar";localStorage.setItem("spaceova-language",lang);location.reload()});
+  document.querySelector("#themeToggle").addEventListener("click",()=>{const light=!document.body.classList.contains("light");document.body.classList.toggle("light",light);localStorage.setItem("spaceova-theme",light?"light":"dark")});
+  document.body.classList.toggle("light",localStorage.getItem("spaceova-theme")==="light");
+  document.documentElement.dir=localStorage.getItem("spaceova-language")==="ar"?"rtl":document.documentElement.dir;
 }
