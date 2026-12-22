@@ -12,6 +12,7 @@ const items = [
   ["dashboard.html","Dashboard","▦"],
   ["workspace.html","Workspace","▣"],
   ["community.html","Community","◎"],
+  ["messages.html","Messages","✉"],
   ["about.html","About","◉"],
   ["contact.html","Contact","✉"]
 ];
