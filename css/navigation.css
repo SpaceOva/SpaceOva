@@ -243,3 +243,48 @@ body.light .so-page-loader{background:rgba(232,239,250,.96)}
  .so-panel{bottom:246px!important}
 }
 @media(prefers-reduced-motion:reduce){.so-dock-icon,.so-dock-item::after,.so-dock-tooltip{transition:none}}
+
+
+/* From Uiverse.io by Lakshay-art - https://uiverse.io/Lakshay-art/curvy-earwig-22
+   MIT License, Copyright (c) Lakshay-art (Lakshay Gupta)
+   Adapted for SpaceOva sidebar search; original search behaviour and IDs preserved.
+*/
+.nova-sidebar .nova-side-search{padding-inline:8px 8px;padding-bottom:20px}
+.nova-sidebar .so-search-shell{position:relative;width:100%;max-width:314px;margin:0 auto;isolation:isolate}
+.so-search-grid{position:absolute;inset:-28px -18px;z-index:-2;pointer-events:none;opacity:.18;filter:blur(1px);background-image:linear-gradient(to right,#0f0f10 1px,transparent 1px),linear-gradient(to bottom,#0f0f10 1px,transparent 1px);background-size:1rem 1rem;background-position:center}
+.so-search-poda{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:70px}
+.so-search-white,.so-search-border,.so-search-dark-bg,.so-search-glow{position:absolute;overflow:hidden;z-index:-1;border-radius:12px;width:100%;height:100%;max-height:70px;filter:blur(3px)}
+.so-search-white{max-width:307px;max-height:63px;border-radius:10px;filter:blur(2px)}
+.so-search-border{max-width:303px;max-height:59px;border-radius:11px;filter:blur(.5px)}
+.so-search-dark-bg{max-width:312px;max-height:65px}
+.so-search-glow{max-width:354px;max-height:130px;filter:blur(30px);opacity:.4}
+.so-search-white::before,.so-search-border::before,.so-search-dark-bg::before,.so-search-glow::before,.so-search-filter-border::before{content:"";position:absolute;top:50%;left:50%;width:600px;height:600px;transform:translate(-50%,-50%) rotate(83deg);background-repeat:no-repeat;background-position:0 0}
+.so-search-white::before{filter:brightness(1.4);background-image:conic-gradient(rgba(0,0,0,0),#a099d8,rgba(0,0,0,0) 8%,rgba(0,0,0,0) 50%,#dfa2da,rgba(0,0,0,0) 58%)}
+.so-search-border::before{transform:translate(-50%,-50%) rotate(70deg);filter:brightness(1.3);background-image:conic-gradient(#1c191c,#402fb5 5%,#1c191c 14%,#1c191c 50%,#cf30aa 60%,#1c191c 64%)}
+.so-search-dark-bg::before{background-image:conic-gradient(rgba(0,0,0,0),#18116a,rgba(0,0,0,0) 10%,rgba(0,0,0,0) 50%,#6e1b60,rgba(0,0,0,0) 60%)}
+.so-search-glow::before{width:999px;height:999px;transform:translate(-50%,-50%) rotate(60deg);background-image:conic-gradient(#000,#402fb5 5%,#000 38%,#000 50%,#cf30aa 60%,#000 87%)}
+.so-search-poda:hover>.so-search-dark-bg::before{transform:translate(-50%,-50%) rotate(-98deg)}
+.so-search-poda:hover>.so-search-glow::before{transform:translate(-50%,-50%) rotate(-120deg)}
+.so-search-poda:hover>.so-search-white::before{transform:translate(-50%,-50%) rotate(-97deg)}
+.so-search-poda:hover>.so-search-border::before{transform:translate(-50%,-50%) rotate(-110deg)}
+.so-search-poda:focus-within>.so-search-dark-bg::before{transform:translate(-50%,-50%) rotate(442deg);transition:all 4s}
+.so-search-poda:focus-within>.so-search-glow::before{transform:translate(-50%,-50%) rotate(420deg);transition:all 4s}
+.so-search-poda:focus-within>.so-search-white::before{transform:translate(-50%,-50%) rotate(443deg);transition:all 4s}
+.so-search-poda:focus-within>.so-search-border::before{transform:translate(-50%,-50%) rotate(430deg);transition:all 4s}
+.so-search-main{position:relative;width:100%;height:56px}
+.so-search-input{display:block;box-sizing:border-box;width:100%;height:56px;padding:0 91px 0 54px;border:0;border-radius:10px;outline:0;background:#010201;color:#fff;font:400 16px/1.2 inherit;box-shadow:none}
+.so-search-input::placeholder{color:#c0b9c0;opacity:1}
+.so-search-input:focus{outline:none}
+.so-search-main:focus-within>.so-search-input-mask{display:none}
+.so-search-input-mask{position:absolute;top:18px;left:54px;width:75px;height:20px;pointer-events:none;background:linear-gradient(90deg,transparent,#010201)}
+.so-search-pink-mask{position:absolute;top:10px;left:5px;width:30px;height:20px;pointer-events:none;background:#cf30aa;filter:blur(20px);opacity:.8;transition:all 2s}
+.so-search-main:hover>.so-search-pink-mask{opacity:0}
+.so-search-filter-icon{position:absolute;top:8px;right:8px;z-index:2;display:flex;align-items:center;justify-content:center;width:38px;height:40px;overflow:hidden;isolation:isolate;border:1px solid transparent;border-radius:10px;background:linear-gradient(180deg,#161329,#000,#1d1b4b)}
+.so-search-filter-border{position:absolute;top:7px;right:7px;width:40px;height:42px;overflow:hidden;border-radius:10px}
+.so-search-filter-border::before{transform:translate(-50%,-50%) rotate(90deg);filter:brightness(1.35);background-image:conic-gradient(rgba(0,0,0,0),#3d3a4f,rgba(0,0,0,0) 50%,rgba(0,0,0,0) 50%,#3d3a4f,rgba(0,0,0,0) 100%);animation:so-search-rotate 4s linear infinite}
+.so-search-icon{position:absolute;top:15px;left:17px;pointer-events:none}
+.so-search-icon svg{display:block}
+.nova-sidebar .so-search-shell .nova-search-results{top:calc(100% + 2px);left:0;right:0;width:100%;z-index:8}
+@keyframes so-search-rotate{to{transform:translate(-50%,-50%) rotate(450deg)}}
+@media(max-width:700px){.nova-sidebar .so-search-input{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.so-search-filter-border::before{animation:none}.so-search-white::before,.so-search-border::before,.so-search-dark-bg::before,.so-search-glow::before{transition:none!important}}
