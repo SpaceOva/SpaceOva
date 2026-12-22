@@ -28,14 +28,14 @@
           <h2 id="profileHeading">Your profile</h2>
           <p id="profileEmail">Loading account…</p>
         </div>
-        <span class="profile-status"><i></i> Signed in</span>
+        <div class="profile-card-actions"><span class="profile-status"><i></i> Signed in</span><button class="profile-edit-btn" id="editProfileButton" type="button">Edit profile</button></div>
       </div>
-      <form class="profile-form" id="profileForm">
+      <form class="profile-form" id="profileForm" hidden>
         <label for="profileName">Display name</label>
         <input id="profileName" name="displayName" type="text" maxlength="60" autocomplete="name" placeholder="Your name" required>
         <label for="profileEmailInput">Email address</label>
         <input id="profileEmailInput" type="email" readonly>
-        <button class="button-primary" id="saveProfile" type="submit">Save changes</button>
+        <div class="profile-form-actions"><button class="button-primary" id="saveProfile" type="submit">Save changes</button><button class="profile-cancel" id="cancelProfile" type="button">Cancel</button></div>
         <p class="profile-message" id="profileMessage" role="status" aria-live="polite"></p>
       </form>
       <div class="profile-footer">
