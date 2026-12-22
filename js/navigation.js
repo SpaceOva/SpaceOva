@@ -140,3 +140,64 @@ const topButton=document.getElementById("soBackTop");
 const updateTopButton=()=>topButton.classList.toggle("visible",window.scrollY>320);
 window.addEventListener("scroll",updateTopButton,{passive:true});updateTopButton();
 topButton.addEventListener("click",()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+
+
+/* From Uiverse.io by andrew-manzyk - https://uiverse.io/andrew-manzyk/unlucky-mouse-21
+   MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk)
+   Adapted for SpaceOva with scoped class names.
+*/
+/* Global page-entry and page-navigation loader */
+const soPageLoader = document.createElement("div");
+soPageLoader.className = "so-page-loader is-visible";
+soPageLoader.id = "soPageLoader";
+soPageLoader.setAttribute("role", "status");
+soPageLoader.setAttribute("aria-label", "Loading SpaceOva");
+soPageLoader.innerHTML = `
+  <div class="so-scrolling-loader" aria-hidden="true">
+    <div class="so-loader-text"><span>Loading</span></div>
+    <div class="so-loader-text"><span>Loading</span></div>
+    <div class="so-loader-text"><span>Loading</span></div>
+    <div class="so-loader-text"><span>Loading</span></div>
+    <div class="so-loader-text"><span>Loading</span></div>
+    <div class="so-loader-text"><span>Loading</span></div>
+    <div class="so-loader-text"><span>Loading</span></div>
+    <div class="so-loader-text"><span>Loading</span></div>
+    <div class="so-loader-text"><span>Loading</span></div>
+    <div class="so-loader-line"></div>
+  </div>`;
+document.body.append(soPageLoader);
+let soLoaderActive = true;
+const hideSoPageLoader = () => {
+  if (!soLoaderActive) return;
+  soLoaderActive = false;
+  soPageLoader.classList.remove("is-visible");
+  window.setTimeout(() => soPageLoader.remove(), 420);
+};
+const showSoPageLoader = () => {
+  if (!soLoaderActive) {
+    soLoaderActive = true;
+    if (!document.body.contains(soPageLoader)) document.body.append(soPageLoader);
+  }
+  soPageLoader.classList.add("is-visible");
+};
+const soInitialLoaderStarted = performance.now();
+const finishSoInitialLoad = () => {
+  const remaining = Math.max(0, 620 - (performance.now() - soInitialLoaderStarted));
+  window.setTimeout(hideSoPageLoader, remaining);
+};
+if (document.readyState === "complete") finishSoInitialLoad();
+else window.addEventListener("load", finishSoInitialLoad, { once: true });
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) hideSoPageLoader();
+});
+document.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest("a[href]");
+  if (!link || link.target === "_blank" || link.hasAttribute("download") || link.getAttribute("href").startsWith("#")) return;
+  const destination = new URL(link.href, location.href);
+  if (destination.origin !== location.origin) return;
+  if (destination.pathname === location.pathname && destination.search === location.search) return;
+  event.preventDefault();
+  showSoPageLoader();
+  window.setTimeout(() => { location.href = destination.href; }, 180);
+});
