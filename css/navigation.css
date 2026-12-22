@@ -272,7 +272,7 @@ body.light .so-page-loader{background:rgba(232,239,250,.96)}
 .so-search-poda:focus-within>.so-search-white::before{transform:translate(-50%,-50%) rotate(443deg);transition:all 4s}
 .so-search-poda:focus-within>.so-search-border::before{transform:translate(-50%,-50%) rotate(430deg);transition:all 4s}
 .so-search-main{position:relative;width:100%;height:56px}
-.so-search-input{display:block;box-sizing:border-box;width:100%;height:56px;padding:0 91px 0 54px;border:0;border-radius:10px;outline:0;background:#010201;color:#fff;font:400 16px/1.2 inherit;box-shadow:none}
+.so-search-input{display:block;box-sizing:border-box;width:100%;height:56px;padding:0 91px 0 54px;border:0;border-radius:10px;outline:0;background:#010201;color:#fff;font:inherit;font-size:16px;line-height:1.2;box-shadow:none}
 .so-search-input::placeholder{color:#c0b9c0;opacity:1}
 .so-search-input:focus{outline:none}
 .so-search-main:focus-within>.so-search-input-mask{display:none}
