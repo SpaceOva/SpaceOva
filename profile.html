@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171b27">
+  <meta name="description" content="Your SpaceOva account profile.">
+  <title>My Profile — SpaceOva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/navigation.css">
+  <link rel="stylesheet" href="./css/profile.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="profile-page">
+    <section class="profile-shell">
+      <div class="profile-heading">
+        <span class="eyebrow">YOUR SPACEOVA ACCOUNT</span>
+        <h1>My Profile<span>.</span></h1>
+        <p>Manage your account details in one simple place.</p>
+      </div>
+      <div class="profile-card">
+        <div class="profile-avatar" id="profileAvatar">U</div>
+        <div class="profile-identity">
+          <h2 id="profileHeading">Your profile</h2>
+          <p id="profileEmail">Loading account…</p>
+        </div>
+        <span class="profile-status"><i></i> Signed in</span>
+      </div>
+      <form class="profile-form" id="profileForm">
+        <label for="profileName">Display name</label>
+        <input id="profileName" name="displayName" type="text" maxlength="60" autocomplete="name" placeholder="Your name" required>
+        <label for="profileEmailInput">Email address</label>
+        <input id="profileEmailInput" type="email" readonly>
+        <button class="button-primary" id="saveProfile" type="submit">Save changes</button>
+        <p class="profile-message" id="profileMessage" role="status" aria-live="polite"></p>
+      </form>
+      <div class="profile-footer">
+        <a class="text-link" href="./index.html">← Back to SpaceOva</a>
+        <button class="profile-signout" id="signOutButton" type="button">Sign out</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./js/supabase-client.js"></script>
+  <script type="module" src="./js/navigation.js"></script>
+  <script type="module" src="./js/profile.js"></script>
+</body>
+</html>
