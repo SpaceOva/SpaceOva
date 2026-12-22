@@ -55,6 +55,12 @@ jobs:
               raise SystemExit("Broken local references:\n"+"\n".join(errors))
           print("All local HTML references resolve.")
           PY
+      - name: Build TypeScript production modules
+        run: |
+          set -eu
+          npm install --prefix tech-stack/frontend/typescript --no-package-lock
+          npm run build --prefix tech-stack/frontend/typescript
+          rm -rf tech-stack/frontend/typescript/node_modules build
       - name: Check JavaScript syntax
         run: |
           set -eu
