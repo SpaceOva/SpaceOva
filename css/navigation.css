@@ -950,6 +950,7 @@ body.nova-drawer-open{overflow:hidden!important;overscroll-behavior:none}
   --shadow:0 12px 34px rgba(30,61,70,.075);
   --so-ink:#182a35;--so-teal:#4f8f91;--so-mint:#b9d8d0;--so-blue:#829dbb;
 }
+body.light{--bg:#f4f7f8;--surface:rgba(255,255,255,.92);--surface2:#edf3f4;--text:#182a35;--muted:#667984;--line:rgba(35,75,88,.13);--purple:#4e8d91;--lav:#477b83;--accent:#477b83;--shadow:0 12px 34px rgba(30,61,70,.075)}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{color:var(--text);background:transparent!important;isolation:isolate}
 body::before{
