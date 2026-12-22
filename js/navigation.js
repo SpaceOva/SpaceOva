@@ -97,12 +97,12 @@ if (header) {
   const search=document.querySelector("#novaSearch"), results=document.querySelector("#novaSearchResults");
   search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();const matches=items.filter(([,en])=>en.toLowerCase().includes(q));results.innerHTML=q?matches.map(([u,en])=>`<a href="./${u}">${label(en)}</a>`).join("")||`<span>${label("No results")}</span>`:"";results.classList.toggle("visible",!!q)});
   search.addEventListener("keydown",e=>{if(e.key==="Enter"){const first=results.querySelector("a");if(first)location.href=first.href;else if(search.value.trim())location.href="./about.html"}});
-  document.addEventListener("click",e=>{if(!e.target.closest(".nova-search"))results.classList.remove("visible")});
+  document.addEventListener("click",e=>{if(!e.target.closest(".nova-side-search"))results.classList.remove("visible")});
   const themeToggle=document.querySelector("#themeToggle");
-  const savedTheme=localStorage.getItem("spaceova-theme") ? localStorage.getItem("spaceova-theme")==="light" : true;
+  let savedTheme=true;try{const storedTheme=localStorage.getItem("spaceova-theme");if(storedTheme)savedTheme=storedTheme==="light";}catch{}
   document.body.classList.toggle("light",savedTheme);
   themeToggle.checked=savedTheme;
-  themeToggle.addEventListener("change",()=>{const light=themeToggle.checked;document.body.classList.toggle("light",light);localStorage.setItem("spaceova-theme",light?"light":"dark");themeToggle.setAttribute("aria-label",light?"Light mode enabled":"Dark mode enabled");});
+  themeToggle.addEventListener("change",()=>{const light=themeToggle.checked;document.body.classList.toggle("light",light);try{localStorage.setItem("spaceova-theme",light?"light":"dark");}catch{}themeToggle.setAttribute("aria-label",light?"Light mode enabled":"Dark mode enabled");});
   document.documentElement.lang="en";document.documentElement.dir="ltr";document.body.dir="ltr";
   const sideScroll=document.getElementById("novaScrollTop");
   sideScroll?.addEventListener("click",()=>{document.getElementById("novaBackdrop")?.classList.remove("open");document.body.classList.remove("nova-drawer-open");window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
