@@ -4,7 +4,8 @@ const copy = {
   projectsEmpty: "The project collection is being prepared. Check back soon."
 };
 
-// Theme and language are handled by the shared preferences module.\ndocument.getElementById("menuToggle")?.addEventListener("click", () => {
+// Theme and language are handled by the shared preferences module.
+document.getElementById("menuToggle")?.addEventListener("click", () => {
   document.querySelector(".main-nav")?.classList.toggle("open");
 });
 const year = document.getElementById("year");
