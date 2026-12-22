@@ -128,7 +128,19 @@ async function handleImageChange(input, type) {
     const key = type === "avatar" ? "profile_avatar_url" : "profile_cover_url";
     const { data, error } = await supabase.auth.updateUser({ data: { [key]: url } });
     if (error) throw error;
-    displayUser(data.user);
+    currentUser = data.user;
+    if (type === "avatar") {
+      pendingAvatarUrl = url;
+      const name = nameInput.value.trim() || heading.textContent;
+      renderAvatar(avatar, url, name);
+      renderAvatar($("avatarPreview"), url, name);
+    } else {
+      pendingCoverUrl = url;
+      coverImage.src = url;
+      coverImage.hidden = false;
+      $("coverPreview").style.backgroundImage = 'url("' + url.replace(/["\\\\]/g, "") + '")';
+      $("coverPreview").textContent = "";
+    }
     showMessage(type === "avatar" ? "Profile photo updated." : "Cover image updated.");
   } catch (error) {
     showMessage(error.message || "Image upload failed. Please try again.", true);
