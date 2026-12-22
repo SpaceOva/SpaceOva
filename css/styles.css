@@ -383,3 +383,41 @@ body[dir=rtl] .project-info{text-align:right}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* From Uiverse.io by Smit-Prajapati - https://uiverse.io/Smit-Prajapati/smart-liger-5 */
+/* MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati) */
+/* SpaceOva creator card — scoped adaptation */
+.so-creator-section{padding-top:8px;padding-bottom:72px;perspective:1100px}
+.so-creator-card{position:relative;isolation:isolate;min-height:310px;max-width:920px;margin:0 auto;overflow:hidden;border-radius:24px;background:linear-gradient(135deg,#263d63,#17243d 52%,#101a2c);border:1px solid rgba(184,211,255,.28);box-shadow:0 25px 65px rgba(5,12,28,.3);transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s}
+.so-creator-card:hover{transform:rotate3d(.7,1,.15,7deg) translateY(-5px);box-shadow:0 35px 85px rgba(5,12,28,.42)}
+.so-creator-glass{position:relative;z-index:2;min-height:310px;padding:clamp(28px,5vw,54px);background:linear-gradient(115deg,rgba(255,255,255,.12),rgba(255,255,255,.025));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.so-creator-kicker{font:600 10px "Space Grotesk";letter-spacing:2.5px;color:#b8d2ff}
+.so-creator-glass h2{font:700 clamp(34px,5vw,56px)/.98 "Space Grotesk";letter-spacing:-2px;margin:25px 0 12px;color:#f5f8ff}
+.so-creator-glass h2 span{color:#9fc2ff}
+.so-creator-name{font:600 18px "Space Grotesk";margin:0 0 7px;color:#fff}
+.so-creator-description{font-size:13px;color:#d0ddf5;margin:0;line-height:1.7}
+.so-creator-orbit{position:absolute;z-index:1;border:1px solid rgba(190,215,255,.24);border-radius:50%;pointer-events:none;transition:transform .6s}
+.so-creator-orbit-one{width:310px;height:310px;right:-55px;top:-175px;box-shadow:0 0 0 22px rgba(190,215,255,.035),0 0 0 48px rgba(190,215,255,.025)}
+.so-creator-orbit-two{width:210px;height:210px;right:45px;top:-125px;border-color:rgba(190,215,255,.16)}
+.so-creator-card:hover .so-creator-orbit-one{transform:translate3d(-12px,18px,35px) scale(1.08)}
+.so-creator-card:hover .so-creator-orbit-two{transform:translate3d(10px,12px,45px) scale(1.12)}
+.so-creator-actions{display:flex;align-items:center;gap:18px;margin-top:27px;flex-wrap:wrap}
+.so-creator-view{display:inline-flex;align-items:center;gap:18px;padding:12px 17px;border-radius:9px;background:#dceaff;color:#152641;font:700 12px "Space Grotesk";box-shadow:0 7px 20px rgba(0,0,0,.18);transition:transform .25s,box-shadow .25s}
+.so-creator-view:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.24)}
+.so-creator-socials{display:flex;gap:9px}
+.so-creator-socials a{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(220,235,255,.35);border-radius:50%;background:rgba(255,255,255,.1);transition:transform .3s,background .3s}
+.so-creator-socials a:hover{transform:translateY(-6px) scale(1.08);background:rgba(255,255,255,.22)}
+.so-creator-socials svg{width:17px;height:17px;fill:#e7f0ff}
+.so-heart-container{--so-heart-color:rgb(255,91,137);position:relative;width:42px;height:42px;transition:.3s;margin-left:auto;flex:none}
+.so-heart-checkbox{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:5;cursor:pointer}
+.so-heart-svg-container{width:100%;height:100%;display:flex;justify-content:center;align-items:center}
+.so-heart-outline,.so-heart-filled{width:27px;height:27px;fill:var(--so-heart-color);position:absolute}
+.so-heart-filled{animation:so-keyframes-heart-filled 1s;display:none}
+.so-heart-celebrate{position:absolute;animation:so-keyframes-heart-celebrate .5s;animation-fill-mode:forwards;display:none;stroke:var(--so-heart-color);fill:var(--so-heart-color);stroke-width:2px;pointer-events:none}
+.so-heart-checkbox:checked~.so-heart-svg-container .so-heart-filled,.so-heart-checkbox:checked~.so-heart-svg-container .so-heart-celebrate{display:block}
+.so-heart-checkbox:focus-visible~.so-heart-svg-container{outline:2px solid #b8d2ff;outline-offset:5px;border-radius:50%}
+@keyframes so-keyframes-heart-filled{0%{transform:scale(0)}25%{transform:scale(1.2)}50%{transform:scale(1);filter:brightness(1.5)}}
+@keyframes so-keyframes-heart-celebrate{0%{transform:scale(0)}50%{opacity:1;filter:brightness(1.5)}100%{transform:scale(1.4);opacity:0}}
+@media(max-width:560px){.so-creator-section{padding-bottom:48px}.so-creator-card,.so-creator-glass{min-height:300px}.so-creator-glass{padding:25px 20px}.so-creator-orbit-one{right:-155px}.so-creator-orbit-two{right:-55px}.so-creator-actions{gap:12px}.so-heart-container{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.so-creator-card,.so-creator-orbit,.so-creator-view,.so-creator-socials a{transition:none}.so-heart-filled,.so-heart-celebrate{animation:none}}
