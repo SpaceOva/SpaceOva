@@ -1,7 +1,7 @@
 const STORAGE = { theme: "spaceova-theme", language: "spaceova-language" };
 
 const translations = {
-  "Home":"الرئيسية","Projects":"المشاريع","Journal":"المجلة","Skills":"المهارات","Tools":"الأدوات","Dashboard":"لوحة التحكم","Workspace":"مساحة العمل","Community":"المجتمع","About":"من نحن","Contact":"تواصل",
+  "Home":"الرئيسية","Projects":"المشاريع","Journal":"المجلة","Skills":"المهارات","Tools":"الأدوات","Technology Lab":"مختبر التقنيات","Dashboard":"لوحة التحكم","Workspace":"مساحة العمل","Community":"المجتمع","About":"من نحن","Contact":"تواصل",
   "EXPLORE":"استكشف","PREFERENCES":"التفضيلات","Search SpaceOva":"ابحث في SpaceOva","Search...":"بحث...",
   "Appearance":"المظهر","Language":"اللغة","Scroll to top":"العودة للأعلى","My profile":"ملفي الشخصي","Admin access":"دخول الإدارة",
   "Sign in":"تسجيل الدخول","Create account":"إنشاء حساب","No results":"لا توجد نتائج","Back to top ↑":"العودة للأعلى ↑",
