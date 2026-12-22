@@ -61,3 +61,30 @@ button,a,input,textarea,select{touch-action:manipulation}
  .editor-form{gap:14px}
  .editor-form input:not([type=checkbox]),.editor-form textarea{font-size:16px}
 }
+
+
+/* SPACEOVA V2.0 — ARCTIC MOUNTAIN GLASS ADMIN */
+:root{color-scheme:dark;--bg:#1d1e29;--surface:rgba(46,51,69,.62);--surface2:rgba(99,116,153,.24);--line:rgba(197,212,241,.2);--text:#f5f8ff;--muted:#b8c5df;--purple:#83aaff;--lav:#c5d4f1;--danger:#ff91a3}
+html,body{width:100%;min-width:1px;max-width:100%;overflow-x:clip}
+body{background:radial-gradient(ellipse at 80% 0%,#7394db30,transparent 40%),linear-gradient(145deg,#1d1e29,#252d42 55%,#1d1e29);color:var(--text)}
+.panel,.auth-card,.stat,.section-panel{background:rgba(46,51,69,.58);border-color:var(--line);backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%)}
+.auth-card{box-shadow:0 22px 70px #090f1d66}
+.auth-shell{width:100%;min-height:100vh;min-height:100svh;padding:clamp(12px,4vw,40px)}
+.auth-card{width:min(100%,460px);max-width:460px}
+.panel input,.editor input:not([type=checkbox]),.editor textarea{background:rgba(29,30,41,.72);border-color:var(--line)}
+.primary{background:linear-gradient(120deg,#5f82c8,#8db2ff);color:#101a2c}
+.dash-header{background:rgba(29,30,41,.72);border-color:var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.ghost,.record-actions button{background:rgba(99,116,153,.22);border-color:var(--line);color:#c5d4f1}
+.stat strong,.panel h1 span,.intro h1 span{color:#bcd0ff}
+@media(max-width:760px){
+ .auth-shell{padding:clamp(10px,4vw,24px)}
+ .auth-card{width:100%;padding:clamp(16px,5vw,28px)}
+ .wrap,.dash-wrap{width:100%;padding-inline:clamp(10px,4vw,22px)}
+ .stats,.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid,.admin-grid{grid-template-columns:minmax(0,1fr)}
+ .record{min-width:0;align-items:stretch;flex-direction:column}
+ .record-actions{width:100%}
+}
+@media(max-width:340px){.stats,.stats-grid{grid-template-columns:1fr}.dash-header{padding-inline:8px}.auth-card h1{font-size:clamp(27px,9vw,36px)}}
+@media(min-width:1500px){.wrap,.dash-wrap{max-width:1500px}.stats,.stats-grid,.admin-grid{gap:24px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
