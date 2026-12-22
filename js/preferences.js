@@ -185,7 +185,12 @@ export function initPreferences({ supabase, themeToggle, languageSelect }) {
   applyTheme(preferences.theme);
   applyLanguage(preferences.language);
 
-  document.addEventListener("spaceova:preferences-change", event => {\n    const nextTheme = event.detail?.theme;\n    if (nextTheme === "light" || nextTheme === "dark") { preferences.theme = nextTheme; applyTheme(nextTheme); scheduleSave(); }\n  });\n\n  themeToggle?.addEventListener("change", () => {
+  document.addEventListener("spaceova:preferences-change", event => {
+    const nextTheme = event.detail?.theme;
+    if (nextTheme === "light" || nextTheme === "dark") { preferences.theme = nextTheme; applyTheme(nextTheme); scheduleSave(); }
+  });
+
+  themeToggle?.addEventListener("change", () => {
     preferences.theme = themeToggle.checked ? "light" : "dark";
     applyTheme(preferences.theme);
     scheduleSave();
