@@ -11,13 +11,14 @@ function applyLanguage(lang){
   try{localStorage.setItem("spaceova-language",lang)}catch{}
 }
 function applyTheme(theme){document.body.classList.toggle("light",theme==="light");try{localStorage.setItem("spaceova-theme",theme)}catch{}}
-const savedLanguage=(()=>{try{return localStorage.getItem("spaceova-language")}catch{return null}})()||"en";
+const savedLanguage="en";
 const savedTheme=(()=>{try{return localStorage.getItem("spaceova-theme")}catch{return null}})()||"dark";
-applyLanguage(savedLanguage);applyTheme(savedTheme);
-document.getElementById("languageToggle")?.addEventListener("click",()=>applyLanguage(document.documentElement.lang==="en"?"ar":"en"));
+applyLanguage("en");applyTheme(savedTheme);
+
 document.getElementById("themeToggle")?.addEventListener("click",()=>applyTheme(document.body.classList.contains("light")?"dark":"light"));
 document.getElementById("menuToggle")?.addEventListener("click",()=>document.querySelector(".main-nav")?.classList.toggle("open"));
 document.getElementById("year").textContent=new Date().getFullYear();
+document.documentElement.lang="en";document.documentElement.dir="ltr";document.body.dir="ltr";
 
 async function loadFeaturedProjects(){
  const grid=document.getElementById("featuredProjects"),status=document.getElementById("projectsStatus");
@@ -27,7 +28,7 @@ async function loadFeaturedProjects(){
   if(!data?.length){grid.innerHTML="";status.textContent=copy[document.documentElement.lang]?.projectsEmpty||copy.en.projectsEmpty;return}
   status.textContent="";
   grid.innerHTML=data.map(p=>{const href=p.live_url||p.repository_url||"./projects.html";const cover=p.cover_image_url?'<img src="'+escapeHtml(p.cover_image_url)+'" alt="">':'<span class="cover-symbol">S.</span>';return '<article class="project-card"><a href="'+escapeHtml(href)+'" target="_blank" rel="noreferrer"><div class="project-cover">'+cover+'</div><div class="project-info"><span>SPACEOVA PROJECT</span><h3>'+escapeHtml(p.title||"Untitled project")+'</h3><p>'+escapeHtml(p.summary||"A project from the SpaceOva universe.")+'</p></div></a></article>'}).join("");
- }catch(error){grid.innerHTML="";status.textContent=document.documentElement.lang==="ar"?"المشاريع غير متاحة مؤقتاً. حاول مرة أخرى لاحقاً.":"Projects are temporarily unavailable. Please try again later.";console.error("SpaceOva projects:",error.message)}
+ }catch(error){grid.innerHTML="";status.textContent="Projects are temporarily unavailable. Please try again later.";console.error("SpaceOva projects:",error.message)}
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 loadFeaturedProjects();
