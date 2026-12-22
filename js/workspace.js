@@ -8,16 +8,22 @@ async function ensureProfile(){
  if(error)throw error;if(data)return data;
  const meta=user.user_metadata||{},base=(meta.display_name||meta.full_name||user.email?.split("@")[0]||"Explorer").trim();
  const username="member_"+user.id.replace(/-/g,"").slice(0,10);
- const {data:created,error:createError}=await supabase.from("member_profiles").insert({user_id:user.id,username,display_name:base.slice(0,80),bio:String(meta.profile_bio||"").slice(0,280),avatar_url:meta.profile_avatar_url||meta.avatar_url||meta.picture||null,is_public:true}).select().single();
+ const {data:created,error:createError}=await supabase.from("member_profiles").insert({user_id:user.id,username,display_name:base.slice(0,80),bio:String(meta.profile_bio||"").slice(0,280),avatar_url:meta.profile_avatar_url||meta.avatar_url||meta.picture||null,is_public:false}).select().single();
  if(createError)throw createError;return created;
 }
 function renderProjects(){
  $("projectCount").textContent=projects.length;
  $("workspaceProjects").innerHTML=projects.length?projects.map(p=>'<article class="platform-item"><div><h3>'+esc(p.title)+'</h3><p>'+esc(p.description||"No description")+'</p><small>'+esc(p.status)+' · '+(p.is_public?"Public":"Private")+'</small></div><div class="platform-item-actions"><button data-project-status="'+p.id+'">Change status</button><button class="danger" data-project-delete="'+p.id+'">Delete</button></div></article>').join(""):'<div class="platform-empty">Your project space is empty. Start with one idea.</div>';
 }
+function renderTaskProjectOptions(){
+ const select=$("taskProject");if(!select)return;
+ const selected=select.value;
+ select.innerHTML='<option value="">No project</option>'+projects.map(p=>'<option value="'+p.id+'">'+esc(p.title)+'</option>').join("");
+ if(projects.some(p=>p.id===selected))select.value=selected;
+}
 function renderTasks(){
  $("taskCount").textContent=tasks.length;
- $("workspaceTasks").innerHTML=tasks.length?tasks.map(t=>'<article class="platform-item"><div><h3 style="'+(t.is_done?"text-decoration:line-through;opacity:.65":"")+'">'+esc(t.title)+'</h3><small>'+(t.due_date?"Due "+esc(t.due_date):"No due date")+'</small></div><div class="platform-item-actions"><button data-task-done="'+t.id+'">'+(t.is_done?"Reopen":"Complete")+'</button><button class="danger" data-task-delete="'+t.id+'">Delete</button></div></article>').join(""):'<div class="platform-empty">No tasks yet. Add your next small step.</div>';
+ $("workspaceTasks").innerHTML=tasks.length?tasks.map(t=>{const project=projects.find(p=>p.id===t.project_id);return '<article class="platform-item"><div><h3 style="'+(t.is_done?"text-decoration:line-through;opacity:.65":"")+'">'+esc(t.title)+'</h3><small>'+(project?"Project: "+esc(project.title)+" · ":"")+(t.due_date?"Due "+esc(t.due_date):"No due date")+'</small></div><div class="platform-item-actions"><button data-task-done="'+t.id+'">'+(t.is_done?"Reopen":"Complete")+'</button><button class="danger" data-task-delete="'+t.id+'">Delete</button></div></article>'}).join(""):'<div class="platform-empty">No tasks yet. Add your next small step.</div>';
 }
 function renderNotes(){
  $("noteCount").textContent=notes.length;
@@ -30,7 +36,7 @@ async function refresh(){
   supabase.from("workspace_notes").select("*").order("updated_at",{ascending:false})
  ]);
  for(const q of [p,t,n])if(q.error)throw q.error;
- projects=p.data||[];tasks=t.data||[];notes=n.data||[];renderProjects();renderTasks();renderNotes();
+ projects=p.data||[];tasks=t.data||[];notes=n.data||[];renderProjects();renderTaskProjectOptions();renderTasks();renderNotes();
 }
 const profileForm=$("memberProfileForm");
 profileForm.addEventListener("submit",async e=>{
@@ -46,7 +52,7 @@ $("workspaceProjectForm").addEventListener("submit",async e=>{
 });
 $("workspaceTaskForm").addEventListener("submit",async e=>{
  e.preventDefault();const b=e.currentTarget.querySelector("button");b.disabled=true;
- try{const {error}=await supabase.from("workspace_tasks").insert({owner_id:user.id,title:$("taskTitle").value.trim(),due_date:$("taskDue").value||null});if(error)throw error;e.currentTarget.reset();await refresh();status("Task added to your workspace.");}
+ try{const {error}=await supabase.from("workspace_tasks").insert({owner_id:user.id,title:$("taskTitle").value.trim(),due_date:$("taskDue").value||null,project_id:$("taskProject").value||null});if(error)throw error;e.currentTarget.reset();await refresh();status("Task added to your workspace.");}
  catch(err){status(err.message||"Could not add task.",true)}finally{b.disabled=false}
 });
 $("workspaceNoteForm").addEventListener("submit",async e=>{
