@@ -21,16 +21,40 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Validate static site structure
+      - name: Validate required pages and assets
         run: |
-          test -f index.html
-          test -f projects.html
-          test -f about.html
-          test -f blog.html
-          test -f tools.html
-          test -f contact.html
-          test -f admin/index.html
-          test -f js/supabase-client.js
+          set -eu
+          for file in index.html about.html contact.html skills.html tools.html dashboard.html profile.html auth.html projects.html blog.html post.html admin/index.html js/supabase-client.js assets/spaceova-mark.svg; do
+            test -f "$file"
+          done
+      - name: Check local HTML links and assets
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.refs=[]
+              def handle_starttag(self, tag, attrs):
+                  attrs=dict(attrs)
+                  for key in ("href","src"):
+                      value=attrs.get(key,"")
+                      if value and not value.startswith(("#","https://","http://","mailto:","tel:","data:","javascript:","//")):
+                          self.refs.append(value.split("#",1)[0].split("?",1)[0])
+          errors=[]
+          for page in Path(".").rglob("*.html"):
+              parser=Links()
+              parser.feed(page.read_text(encoding="utf-8"))
+              for ref in parser.refs:
+                  if not ref: continue
+                  target=(page.parent/ref).resolve()
+                  if not target.exists():
+                      errors.append(f"{page}: {ref}")
+          if errors:
+              raise SystemExit("Broken local references:\n"+"\n".join(errors))
+          print("All local HTML references resolve.")
+          PY
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
