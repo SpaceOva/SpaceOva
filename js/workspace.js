@@ -42,7 +42,7 @@ function syncPublicProfileLink(profile){const wrap=$("publicProfileLink"),link=$
 const profileForm=$("memberProfileForm");
 profileForm.addEventListener("submit",async e=>{
  e.preventDefault();const b=profileForm.querySelector("button");b.disabled=true;
- try{const payload={user_id:user.id,display_name:$("memberDisplayName").value.trim(),username:$("memberUsername").value.trim().toLowerCase(),bio:$("memberBio").value.trim(),avatar_url:user.user_metadata?.profile_avatar_url||user.user_metadata?.avatar_url||user.user_metadata?.picture||null,is_public:$("memberPublic").checked,updated_at:new Date().toISOString()};
+ try{const payload={user_id:user.id,display_name:$("memberDisplayName").value.trim(),username:$("memberUsername").value.trim().toLowerCase(),bio:$("memberBio").value.trim(),avatar_url:user.user_metadata?.profile_avatar_url||user.user_metadata?.avatar_url||user.user_metadata?.picture||null,cover_url:user.user_metadata?.profile_cover_url||null,social_links:user.user_metadata?.profile_socials||{},is_public:$("memberPublic").checked,updated_at:new Date().toISOString()};
  const {error}=await supabase.from("member_profiles").update(payload).eq("user_id",user.id);if(error)throw error;syncPublicProfileLink(payload);status("Your public profile has been saved.");}
  catch(err){status(err.message||"Could not save profile.",true)}finally{b.disabled=false}
 });
