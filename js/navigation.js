@@ -5,6 +5,7 @@ const items = [
   ["index.html","Home","⌂"],
   ["skills.html","Skills","✧"],
   ["tools.html","Tools","⌘"],
+  ["dashboard.html","Dashboard","▦"],
   ["about.html","About","◎"],
   ["contact.html","Contact","✉"]
 ];
