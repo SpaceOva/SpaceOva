@@ -20,6 +20,12 @@
 </section>
 <section class="so-dash-panel so-dash-notifications" aria-labelledby="dashNotificationsTitle">
 <div class="so-dash-panel-head"><div><span class="eyebrow">YOUR ORBIT</span><h2 id="dashNotificationsTitle">Notifications <span id="dashNotificationCount" class="so-dash-notification-count">0</span></h2></div><button id="dashMarkNotificationsRead" class="so-dash-text-btn" type="button">Mark all read</button></div>
+<div class="so-dash-notification-filters" role="group" aria-label="Filter notifications">
+<button type="button" data-notification-filter="all" class="active" aria-pressed="true">All</button>
+<button type="button" data-notification-filter="unread" aria-pressed="false">Unread</button>
+<button type="button" data-notification-filter="social" aria-pressed="false">Community</button>
+<button type="button" data-notification-filter="messages" aria-pressed="false">Messages</button>
+</div>
 <ul id="dashNotificationList" class="so-dash-notification-list" aria-live="polite"><li class="so-dash-hint">Loading notifications…</li></ul>
 </section>
 <div class="so-dash-layout">
