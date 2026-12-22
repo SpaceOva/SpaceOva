@@ -8,7 +8,7 @@ async function ensureProfile(){
  if(error)throw error;if(data)return data;
  const meta=user.user_metadata||{},base=(meta.display_name||meta.full_name||user.email?.split("@")[0]||"Explorer").trim();
  const username="member_"+user.id.replace(/-/g,"").slice(0,10);
- const {data:created,error:createError}=await supabase.from("member_profiles").insert({user_id:user.id,username,display_name:base.slice(0,80),is_public:true}).select().single();
+ const {data:created,error:createError}=await supabase.from("member_profiles").insert({user_id:user.id,username,display_name:base.slice(0,80),bio:String(meta.profile_bio||"").slice(0,280),avatar_url:meta.profile_avatar_url||meta.avatar_url||meta.picture||null,is_public:true}).select().single();
  if(createError)throw createError;return created;
 }
 function renderProjects(){
@@ -35,7 +35,7 @@ async function refresh(){
 const profileForm=$("memberProfileForm");
 profileForm.addEventListener("submit",async e=>{
  e.preventDefault();const b=profileForm.querySelector("button");b.disabled=true;
- try{const payload={user_id:user.id,display_name:$("memberDisplayName").value.trim(),username:$("memberUsername").value.trim().toLowerCase(),is_public:$("memberPublic").checked,updated_at:new Date().toISOString()};
+ try{const payload={user_id:user.id,display_name:$("memberDisplayName").value.trim(),username:$("memberUsername").value.trim().toLowerCase(),bio:$("memberBio").value.trim(),avatar_url:user.user_metadata?.profile_avatar_url||user.user_metadata?.avatar_url||user.user_metadata?.picture||null,is_public:$("memberPublic").checked,updated_at:new Date().toISOString()};
  const {error}=await supabase.from("member_profiles").update(payload).eq("user_id",user.id);if(error)throw error;status("Your public profile has been saved.");}
  catch(err){status(err.message||"Could not save profile.",true)}finally{b.disabled=false}
 });
@@ -71,7 +71,7 @@ document.addEventListener("click",async e=>{
 async function init(){
  const {data,error}=await supabase.auth.getUser();if(error||!data.user){location.replace("./auth.html");return}
  user=data.user;const profile=await ensureProfile();
- $("memberDisplayName").value=profile.display_name||"";$("memberUsername").value=profile.username||"";$("memberPublic").checked=profile.is_public;
+ $("memberDisplayName").value=profile.display_name||"";$("memberUsername").value=profile.username||"";$("memberBio").value=profile.bio||"";$("memberPublic").checked=profile.is_public;
  await refresh();status("Workspace connected. Your private data is synced to your account.");
  $("year").textContent=new Date().getFullYear();
 }
