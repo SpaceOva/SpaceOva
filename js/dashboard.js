@@ -1,25 +1,271 @@
 import { supabase } from "./supabase-client.js";
-const $=id=>document.getElementById(id);
-const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
-const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
-const taskKey="spaceova-dashboard-tasks-v1",activityKey="spaceova-dashboard-activity-v1",sessionKey="spaceova-dashboard-focus-v1",notesKey="spaceova-quick-note-v1";
-let tasks=read(taskKey,[]),activity=read(activityKey,[]),sessions=Number(localStorage.getItem(sessionKey)||0);
-const log=(message,icon="✦")=>{activity.unshift({message,icon,at:Date.now()});activity=activity.slice(0,12);write(activityKey,activity);renderActivity()};
-const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const renderTasks=()=>{$("dashTaskList").innerHTML=tasks.length?tasks.map((t,i)=>'<li class="so-dash-task '+(t.done?"done":"")+'"><input type="checkbox" data-task="'+i+'" '+(t.done?"checked":"")+' aria-label="Complete task"><span>'+escapeHTML(t.text)+'</span><button type="button" data-delete="'+i+'" aria-label="Delete task">×</button></li>').join(""):'<li class="so-dash-hint">No tasks yet. Add one small step to get started.</li>'; $("dashCompleted").textContent=tasks.filter(t=>t.done).length};
-const renderActivity=()=>{$("dashActivityList").innerHTML=activity.length?activity.map(a=>'<li><i>'+a.icon+'</i><span>'+escapeHTML(a.message)+'<small>'+new Date(a.at).toLocaleString()+'</small></span></li>').join(""):'<li class="so-dash-hint">Your recent actions will appear here.</li>'};
-const renderStats=()=>{$("dashSessions").textContent=sessions;$("dashNotes").textContent=(localStorage.getItem(notesKey)||"").trim()?1:0};
-$("dashDate").textContent=new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric"}).format(new Date());
-$("dashTaskForm").addEventListener("submit",e=>{e.preventDefault();const text=$("dashTaskInput").value.trim();if(!text)return;tasks.push({text,done:false});write(taskKey,tasks);$("dashTaskInput").value="";renderTasks();log("Added a task: "+text,"＋")});
-$("dashTaskList").addEventListener("change",e=>{if(e.target.matches("[data-task]")){const i=Number(e.target.dataset.task);tasks[i].done=e.target.checked;write(taskKey,tasks);renderTasks();if(tasks[i].done)log("Completed: "+tasks[i].text,"✓")}});
-$("dashTaskList").addEventListener("click",e=>{const b=e.target.closest("[data-delete]");if(!b)return;tasks.splice(Number(b.dataset.delete),1);write(taskKey,tasks);renderTasks();log("Removed a task","−")});
-$("dashClearActivity").addEventListener("click",()=>{activity=[];write(activityKey,activity);renderActivity()});
-let remaining=25*60,interval=null;
-const drawTimer=()=>{$("dashClock").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");$("dashProgress").style.width=((25*60-remaining)/(25*60)*100)+"%"};
-const stopTimer=()=>{if(interval)clearInterval(interval);interval=null;$("dashStart").textContent="Resume focus"};
-$("dashStart").addEventListener("click",()=>{if(interval){stopTimer();$("dashTimerStatus").textContent="Paused. Take a breath.";return}if(remaining<=0)remaining=25*60;$("dashStart").textContent="Pause";$("dashTimerStatus").textContent="Stay with one task. You've got this.";interval=setInterval(()=>{remaining--;drawTimer();if(remaining<=0){stopTimer();sessions++;localStorage.setItem(sessionKey,String(sessions));renderStats();$("dashTimerStatus").textContent="Focus session complete. Nice work!";log("Completed a 25-minute focus session","◷");remaining=25*60;drawTimer();$("dashStart").textContent="Start focus"}},1000)});
-$("dashReset").addEventListener("click",()=>{stopTimer();remaining=25*60;drawTimer();$("dashTimerStatus").textContent="Timer reset. Ready when you are."});
-$("dashTheme").addEventListener("click",()=>{const light=!document.body.classList.contains("light");document.body.classList.toggle("light",light);try{localStorage.setItem("spaceova-theme",light?"light":"dark")}catch{}$("dashThemeLabel").textContent=light?"Light mode is on":"Dark mode is on";document.dispatchEvent(new CustomEvent("spaceova:preferences-change",{detail:{theme:light?"light":"dark"}}));log("Changed the appearance to "+(light?"light":"dark"),"◐")});
-$("dashOpenAI").addEventListener("click",()=>{const button=document.getElementById("soAiLaunch");if(button)button.click();else location.href="./tools.html"});
-supabase.auth.getUser().then(({data})=>{const u=data?.user;if(u){const name=u.user_metadata?.display_name||u.user_metadata?.full_name||u.email?.split("@")[0]||"Explorer";$("dashName").textContent=name}});
-renderTasks();renderActivity();renderStats();drawTimer();$("year").textContent=new Date().getFullYear();
+
+const $ = (id) => document.getElementById(id);
+const storage = {
+  read(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
+  write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
+};
+const activityKey = "spaceova-dashboard-activity-v1";
+const legacyTaskKey = "spaceova-dashboard-tasks-v1";
+const legacyFocusKey = "spaceova-dashboard-focus-v1";
+let user = null;
+let tasks = [];
+let activity = storage.read(activityKey, []);
+let sessions = 0;
+let noteCount = 0;
+let timerRemaining = 25 * 60;
+let timerHandle = null;
+let busy = false;
+
+const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[char]));
+
+function announce(message, isError = false) {
+  const node = $("dashStatus");
+  if (!node) return;
+  node.textContent = message;
+  node.dataset.state = isError ? "error" : "success";
+}
+
+function recordActivity(message, icon = "✦") {
+  activity.unshift({ message, icon, at: Date.now() });
+  activity = activity.slice(0, 12);
+  storage.write(activityKey, activity);
+  renderActivity();
+}
+
+function renderActivity() {
+  $("dashActivityList").innerHTML = activity.length
+    ? activity.map((item) => '<li><i>' + escapeHTML(item.icon) + '</i><span>' +
+      escapeHTML(item.message) + '<small>' + new Date(item.at).toLocaleString() +
+      '</small></span></li>').join("")
+    : '<li class="so-dash-hint">Your recent actions will appear here on this device.</li>';
+}
+
+function renderTasks() {
+  $("dashTaskList").innerHTML = tasks.length
+    ? tasks.map((task) => '<li class="so-dash-task ' + (task.is_done ? "done" : "") + '">' +
+      '<input type="checkbox" data-task="' + task.id + '" ' + (task.is_done ? "checked" : "") +
+      ' aria-label="Complete task"><span>' + escapeHTML(task.title) + '</span>' +
+      '<button type="button" data-delete="' + task.id + '" aria-label="Delete task">×</button></li>').join("")
+    : '<li class="so-dash-hint">No tasks yet. Add one small step to get started.</li>';
+  $("dashCompleted").textContent = tasks.filter((task) => task.is_done).length;
+}
+
+function renderStats() {
+  $("dashSessions").textContent = sessions;
+  $("dashNotes").textContent = noteCount;
+}
+
+async function migrateLegacyTasks() {
+  const migratedKey = "spaceova-dashboard-tasks-migrated-v1";
+  if (localStorage.getItem(migratedKey)) return;
+  const oldTasks = storage.read(legacyTaskKey, []);
+  if (!Array.isArray(oldTasks) || oldTasks.length === 0) {
+    localStorage.setItem(migratedKey, "1");
+    return;
+  }
+  const rows = oldTasks
+    .filter((task) => task && typeof task.text === "string" && task.text.trim())
+    .map((task) => ({
+      owner_id: user.id,
+      title: task.text.trim().slice(0, 180),
+      is_done: Boolean(task.done)
+    }));
+  if (!rows.length) {
+    localStorage.setItem(migratedKey, "1");
+    return;
+  }
+  const { error } = await supabase.from("workspace_tasks").insert(rows);
+  if (error) {
+    announce("Your earlier device tasks are still here. Cloud migration will retry later.", true);
+    return;
+  }
+  localStorage.setItem(migratedKey, "1");
+  recordActivity("Imported your earlier device tasks into your account", "⇧");
+}
+
+async function loadDashboardData() {
+  const [taskResponse, noteResponse] = await Promise.all([
+    supabase.from("workspace_tasks")
+      .select("id,title,is_done,created_at")
+      .order("created_at", { ascending: false }),
+    supabase.from("workspace_notes")
+      .select("id", { count: "exact", head: true })
+  ]);
+  if (taskResponse.error) throw taskResponse.error;
+  if (noteResponse.error) throw noteResponse.error;
+  tasks = taskResponse.data || [];
+  noteCount = noteResponse.count || 0;
+  renderTasks();
+  renderStats();
+}
+
+async function initialize() {
+  const { data, error } = await supabase.auth.getUser();
+  if (error || !data.user) {
+    location.replace("./auth.html");
+    return;
+  }
+  user = data.user;
+  const metadata = user.user_metadata || {};
+  const displayName = metadata.display_name || metadata.full_name || metadata.name ||
+    user.email?.split("@")[0] || "Explorer";
+  $("dashName").textContent = displayName;
+  sessions = Math.max(0, Number(metadata.spaceova_focus_sessions) || 0);
+  $("dashDate").textContent = new Intl.DateTimeFormat(undefined, {
+    weekday: "short", month: "short", day: "numeric"
+  }).format(new Date());
+  await migrateLegacyTasks();
+  await loadDashboardData();
+  announce("Your dashboard is connected. Tasks and notes sync with your account.");
+}
+
+$("dashTaskForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const input = $("dashTaskInput");
+  const button = event.currentTarget.querySelector('button[type="submit"]');
+  const title = input.value.trim();
+  if (!title || !user || busy) return;
+  busy = true;
+  button.disabled = true;
+  try {
+    const { error } = await supabase.from("workspace_tasks").insert({
+      owner_id: user.id,
+      title: title.slice(0, 180)
+    });
+    if (error) throw error;
+    input.value = "";
+    await loadDashboardData();
+    recordActivity("Added a task: " + title, "＋");
+    announce("Task saved to your account.");
+  } catch (error) {
+    announce(error.message || "Could not save this task.", true);
+  } finally {
+    busy = false;
+    button.disabled = false;
+  }
+});
+
+$("dashTaskList").addEventListener("change", async (event) => {
+  const checkbox = event.target.closest("[data-task]");
+  if (!checkbox) return;
+  checkbox.disabled = true;
+  const task = tasks.find((item) => item.id === checkbox.dataset.task);
+  if (!task) return;
+  try {
+    const { error } = await supabase.from("workspace_tasks")
+      .update({ is_done: checkbox.checked, updated_at: new Date().toISOString() })
+      .eq("id", task.id);
+    if (error) throw error;
+    await loadDashboardData();
+    if (checkbox.checked) recordActivity("Completed: " + task.title, "✓");
+  } catch (error) {
+    announce(error.message || "Could not update this task.", true);
+    await loadDashboardData();
+  }
+});
+
+$("dashTaskList").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-delete]");
+  if (!button) return;
+  button.disabled = true;
+  try {
+    const task = tasks.find((item) => item.id === button.dataset.delete);
+    const { error } = await supabase.from("workspace_tasks").delete().eq("id", button.dataset.delete);
+    if (error) throw error;
+    await loadDashboardData();
+    recordActivity("Removed a task" + (task ? ": " + task.title : ""), "−");
+    announce("Task deleted.");
+  } catch (error) {
+    announce(error.message || "Could not delete this task.", true);
+    button.disabled = false;
+  }
+});
+
+$("dashClearActivity").addEventListener("click", () => {
+  activity = [];
+  storage.write(activityKey, activity);
+  renderActivity();
+});
+
+function drawTimer() {
+  $("dashClock").textContent = String(Math.floor(timerRemaining / 60)).padStart(2, "0") +
+    ":" + String(timerRemaining % 60).padStart(2, "0");
+  $("dashProgress").style.width = ((25 * 60 - timerRemaining) / (25 * 60) * 100) + "%";
+}
+
+function stopTimer() {
+  if (timerHandle) clearInterval(timerHandle);
+  timerHandle = null;
+  $("dashStart").textContent = "Resume focus";
+}
+
+async function finishFocusSession() {
+  const nextCount = sessions + 1;
+  const { data, error } = await supabase.auth.updateUser({
+    data: { spaceova_focus_sessions: nextCount }
+  });
+  if (error) {
+    announce("Session completed, but the account statistic could not sync.", true);
+    return;
+  }
+  user = data.user;
+  sessions = nextCount;
+  renderStats();
+  recordActivity("Completed a 25-minute focus session", "◷");
+  announce("Focus session completed and synced to your account.");
+}
+
+$("dashStart").addEventListener("click", () => {
+  if (timerHandle) {
+    stopTimer();
+    $("dashTimerStatus").textContent = "Paused. Take a breath.";
+    return;
+  }
+  if (timerRemaining <= 0) timerRemaining = 25 * 60;
+  $("dashStart").textContent = "Pause";
+  $("dashTimerStatus").textContent = "Stay with one task. You've got this.";
+  timerHandle = setInterval(async () => {
+    timerRemaining -= 1;
+    drawTimer();
+    if (timerRemaining <= 0) {
+      stopTimer();
+      $("dashTimerStatus").textContent = "Focus session complete. Nice work!";
+      await finishFocusSession();
+      timerRemaining = 25 * 60;
+      drawTimer();
+      $("dashStart").textContent = "Start focus";
+    }
+  }, 1000);
+});
+
+$("dashReset").addEventListener("click", () => {
+  stopTimer();
+  timerRemaining = 25 * 60;
+  drawTimer();
+  $("dashTimerStatus").textContent = "Timer reset. Ready when you are.";
+});
+
+$("dashTheme").addEventListener("click", () => {
+  const light = !document.body.classList.contains("light");
+  document.body.classList.toggle("light", light);
+  try { localStorage.setItem("spaceova-theme", light ? "light" : "dark"); } catch {}
+  $("dashThemeLabel").textContent = light ? "Light mode is on" : "Dark mode is on";
+  document.dispatchEvent(new CustomEvent("spaceova:preferences-change", {
+    detail: { theme: light ? "light" : "dark" }
+  }));
+  recordActivity("Changed the appearance to " + (light ? "light" : "dark"), "◐");
+});
+
+$("dashOpenAI").addEventListener("click", () => {
+  const launcher = document.getElementById("soAiLaunch");
+  if (launcher) launcher.click();
+  else location.href = "./tools.html";
+});
+
+renderActivity();
+drawTimer();
+$("year").textContent = new Date().getFullYear();
+initialize().catch((error) => announce(error.message || "Dashboard could not load.", true));
