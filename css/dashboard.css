@@ -48,3 +48,13 @@
 .so-dash-notification>a:hover{color:var(--lav)}
 .so-dash-notification-copy{overflow-wrap:anywhere}
 @media(max-width:520px){.so-dash-notification-filters{gap:6px}.so-dash-notification-filters button{padding:7px 10px}}
+
+/* SpaceOva 2027 dashboard palette */
+body{background:radial-gradient(ellipse at 85% 0%,rgba(124,245,223,.09),transparent 30%),#080d13!important;color:#eef5f3!important}
+.so-dashboard{color:#eef5f3!important}
+.so-dash-panel,.so-dash-stat{background:rgba(14,23,30,.9)!important;border:1px solid rgba(181,220,219,.14)!important;border-radius:17px!important;color:#eef5f3!important}
+.so-dash-panel h2,.so-dash-stat strong,.so-dash-welcome h1{color:#eef5f3!important}
+.so-dash-panel input,.so-dash-panel textarea{background:#0a1319!important;color:#eef5f3!important;border-color:#29413f!important}
+.so-dash-task-form button,.so-dash-text-btn{color:#7cf5df!important}
+.so-dash-task-form button{background:#7cf5df!important;color:#081411!important}
+.so-dash-notification.unread{border-color:rgba(124,245,223,.32)!important;background:rgba(124,245,223,.06)!important}
