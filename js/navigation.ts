@@ -105,9 +105,34 @@ if (header) {
   </aside></div>`;
   document.body.prepend(drawer);
   const menu=document.querySelector<HTMLButtonElement>("#novaMenu"), close=document.querySelector<HTMLButtonElement>("#novaClose"), backdrop=document.querySelector<HTMLElement>("#novaBackdrop");
-  const setOpen=(open)=>{backdrop.classList.toggle("open",open);menu.setAttribute("aria-expanded",String(open));document.body.classList.toggle("nova-drawer-open",open)};
-  menu.addEventListener("click",()=>setOpen(true));close.addEventListener("click",()=>setOpen(false));backdrop.addEventListener("click",e=>{if(e.target===backdrop)setOpen(false)});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false)});
+  const mobileDrawer = window.matchMedia("(max-width:1099px)");
+  let drawerReturnFocus: HTMLElement | null = null;
+  const setOpen=(open: boolean)=>{
+    if(!mobileDrawer.matches)return;
+    backdrop.classList.toggle("open",open);
+    backdrop.setAttribute("aria-hidden",String(!open));
+    menu.setAttribute("aria-expanded",String(open));
+    menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+    document.body.classList.toggle("nova-drawer-open",open);
+    if(open){drawerReturnFocus=document.activeElement as HTMLElement;window.requestAnimationFrame(()=>close.focus());}
+    else if(drawerReturnFocus){drawerReturnFocus.focus();drawerReturnFocus=null;}
+  };
+  menu.addEventListener("click",()=>setOpen(true));
+  close.addEventListener("click",()=>setOpen(false));
+  backdrop.addEventListener("click",e=>{if(e.target===backdrop)setOpen(false);});
+  backdrop.querySelectorAll<HTMLAnchorElement>(".nova-side-links a,.nova-side-bottom a").forEach(link=>link.addEventListener("click",()=>setOpen(false)));
+  mobileDrawer.addEventListener("change",event=>{if(!event.matches){backdrop.classList.remove("open");backdrop.setAttribute("aria-hidden","true");menu.setAttribute("aria-expanded","false");document.body.classList.remove("nova-drawer-open");}});
+  document.addEventListener("keydown",event=>{
+    if(!mobileDrawer.matches||!backdrop.classList.contains("open"))return;
+    if(event.key==="Escape"){event.preventDefault();setOpen(false);return;}
+    if(event.key==="Tab"){
+      const focusable=[...backdrop.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null);
+      if(!focusable.length)return;
+      const first=focusable[0],last=focusable[focusable.length-1];
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+    }
+  });
   const search=document.querySelector<HTMLInputElement>("#novaSearch"), results=document.querySelector<HTMLElement>("#novaSearchResults");
   search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();const matches=items.filter(([,en])=>en.toLowerCase().includes(q));results.innerHTML=q?matches.map(([u,en])=>`<a href="./${u}">${label(en)}</a>`).join("")||`<span>${label("No results")}</span>`:"";results.classList.toggle("visible",!!q)});
   search.addEventListener("keydown",e=>{if(e.key==="Enter"){const first=results.querySelector<HTMLAnchorElement>("a");if(first)location.href=first.href;else if(search.value.trim())location.href="./about.html"}});
