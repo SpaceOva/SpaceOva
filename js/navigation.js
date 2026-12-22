@@ -233,3 +233,24 @@ document.addEventListener("click", (event) => {
   showSoPageLoader();
   window.setTimeout(() => { location.href = destination.href; }, 180);
 });
+
+/* SpaceOva creator appreciation — remembers the visitor's choice on this device. */
+const soCreatorLike = document.getElementById("soCreatorLike");
+if (soCreatorLike) {
+  const soLikeKey = "spaceova-creator-liked-v1";
+  const soLikeWrap = soCreatorLike.closest(".so-heart-container");
+  const soLikeStatus = document.createElement("span");
+  soLikeStatus.className = "so-heart-status";
+  soLikeStatus.setAttribute("aria-live", "polite");
+  soLikeStatus.textContent = "A little love goes a long way";
+  soLikeWrap.insertAdjacentElement("afterend", soLikeStatus);
+  try { soCreatorLike.checked = localStorage.getItem(soLikeKey) === "true"; } catch {}
+  const updateSoCreatorLike = () => {
+    const liked = soCreatorLike.checked;
+    soLikeStatus.textContent = liked ? "Thanks for the love!" : "A little love goes a long way";
+    soLikeWrap.title = liked ? "You liked this creator card" : "Like this creator card";
+    try { localStorage.setItem(soLikeKey, String(liked)); } catch {}
+  };
+  updateSoCreatorLike();
+  soCreatorLike.addEventListener("change", updateSoCreatorLike);
+}
