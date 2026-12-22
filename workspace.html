@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="./assets/spaceova-mark.svg">
+<meta name="description" content="Your private SpaceOva workspace for projects, tasks and notes.">
+<meta name="theme-color" content="#111827"><title>Workspace — SpaceOva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/styles.css"><link rel="stylesheet" href="./css/navigation.css"><link rel="stylesheet" href="./css/platform.css">
+<script type="module" src="./js/workspace.js"></script>
+</head>
+<body class="light" id="top"><header class="site-header"></header>
+<main class="platform-wrap">
+<section class="platform-hero"><div><span class="eyebrow">YOUR PRIVATE UNIVERSE</span><h1>My Workspace<span>.</span></h1><p>Projects, tasks and notes — synced to your SpaceOva account.</p></div><a class="platform-quiet-link" href="./dashboard.html">Dashboard ↗</a></section>
+<p class="platform-status" id="workspaceStatus" role="status" aria-live="polite">Connecting to your workspace…</p>
+<section class="platform-profile panel"><div><span class="eyebrow">PUBLIC IDENTITY</span><h2>Your community profile</h2><p class="platform-muted">Choose how other explorers see you in the community.</p></div>
+<form id="memberProfileForm" class="platform-inline-form"><label>Display name<input id="memberDisplayName" maxlength="80" required></label><label>Username<input id="memberUsername" minlength="3" maxlength="24" pattern="[a-z0-9_]{3,24}" required><small>3–24 lowercase letters, numbers or underscores.</small></label><label class="platform-check"><input id="memberPublic" type="checkbox"> Show my profile publicly</label><button class="platform-button" type="submit">Save profile</button></form></section>
+<div class="platform-columns">
+<section class="panel"><div class="platform-panel-head"><div><span class="eyebrow">01 / BUILD</span><h2>My projects</h2></div><span class="platform-count" id="projectCount">0</span></div>
+<form id="workspaceProjectForm" class="platform-form"><label>Project name<input id="projectTitle" maxlength="120" placeholder="A new idea…" required></label><label>Description<textarea id="projectDescription" rows="3" maxlength="4000" placeholder="What are you building?"></textarea></label><div class="platform-form-row"><label>Status<select id="projectStatus"><option value="active">Active</option><option value="paused">Paused</option><option value="completed">Completed</option></select></label><label class="platform-check"><input id="projectPublic" type="checkbox"> Public project</label></div><button class="platform-button" type="submit">Create project +</button></form>
+<div id="workspaceProjects" class="platform-list"></div></section>
+<section class="panel"><div class="platform-panel-head"><div><span class="eyebrow">02 / EXECUTE</span><h2>My tasks</h2></div><span class="platform-count" id="taskCount">0</span></div>
+<form id="workspaceTaskForm" class="platform-form"><label>Task<input id="taskTitle" maxlength="180" placeholder="What needs to get done?" required></label><label>Due date<input id="taskDue" type="date"></label><button class="platform-button" type="submit">Add task +</button></form>
+<div id="workspaceTasks" class="platform-list"></div></section>
+</div>
+<section class="panel platform-notes"><div class="platform-panel-head"><div><span class="eyebrow">03 / CAPTURE</span><h2>Private notes</h2><p class="platform-muted">Only you can read these notes.</p></div><span class="platform-count" id="noteCount">0</span></div>
+<form id="workspaceNoteForm" class="platform-form"><input id="noteId" type="hidden"><label>Note title<input id="noteTitle" maxlength="160" placeholder="Untitled note"></label><label>Content<textarea id="noteContent" rows="5" maxlength="20000" placeholder="Capture an idea, plan or reminder…"></textarea></label><div class="platform-form-row"><button class="platform-button" type="submit" id="noteSave">Save note</button><button class="platform-button secondary" type="button" id="noteNew">New note</button></div></form>
+<div id="workspaceNotes" class="platform-note-grid"></div></section>
+</main>
+<footer class="site-footer section-wrap"><a class="brand" href="./index.html"><img class="so-brand-icon" src="./assets/spaceova-mark.svg" alt=""><span>SPACEOVA</span></a><span>© <span id="year"></span> SpaceOva.</span><a href="./community.html">Community ↗</a></footer>
+<script type="module" src="./js/navigation.js"></script></body></html>
