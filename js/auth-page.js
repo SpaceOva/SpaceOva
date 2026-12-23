@@ -7,6 +7,7 @@ const signInTab = $("signInTab");
 const signUpTab = $("signUpTab");
 const googleButton = $("googleSignIn");
 const redirectTo = new URL("./auth.html", location.href).href;
+const recoveryRedirectTo = new URL("./auth.html?mode=recovery", location.href).href;
 
 let mode = "signin";
 let redirecting = false;
@@ -33,15 +34,22 @@ async function verifyAndContinue() {
 
 function setMode(next) {
   mode = next;
+  const recovery = mode === "recovery";
   const signup = mode === "signup";
-  signInTab.classList.toggle("active", !signup);
+  signInTab.hidden = recovery;
+  signUpTab.hidden = recovery;
+  googleButton.hidden = recovery;
+  document.querySelector(".auth-divider").hidden = recovery;
+  $("authEmail").closest(".so-auth-field").hidden = recovery;
+  $("authEmail").required = !recovery;
+  signInTab.classList.toggle("active", !signup && !recovery);
   signUpTab.classList.toggle("active", signup);
   $("nameField").hidden = !signup;
-  $("authTitle").textContent = signup ? "Create your SpaceOva account." : "Welcome to SpaceOva.";
-  $("authSubtitle").textContent = signup ? "Join the community and build your profile." : "Sign in to continue your journey.";
-  $("authSubmit").textContent = signup ? "Create account" : "Sign in";
-  $("forgotPassword").hidden = signup;
-  $("authPassword").autocomplete = signup ? "new-password" : "current-password";
+  $("authTitle").textContent = recovery ? "Choose a new password." : signup ? "Create your SpaceOva account." : "Welcome to SpaceOva.";
+  $("authSubtitle").textContent = recovery ? "Your new password will secure your account." : signup ? "Join the community and build your profile." : "Sign in to continue your journey.";
+  $("authSubmit").textContent = recovery ? "Update password" : signup ? "Create account" : "Sign in";
+  $("forgotPassword").hidden = signup || recovery;
+  $("authPassword").autocomplete = signup || recovery ? "new-password" : "current-password";
   message("");
 }
 
@@ -71,7 +79,12 @@ form.addEventListener("submit", async (event) => {
   try {
     const email = $("authEmail").value.trim();
     const password = $("authPassword").value;
-    if (mode === "signup") {
+    if (mode === "recovery") {
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+      message("Your password has been updated. Opening SpaceOva…");
+      setTimeout(goToHome, 500);
+    } else if (mode === "signup") {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
@@ -101,8 +114,11 @@ $("forgotPassword").addEventListener("click", async () => {
     message("Enter your email address first.", true);
     return;
   }
-  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
-  message(error ? error.message : "Password reset email sent. Check your inbox.", !!error);
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: recoveryRedirectTo });
+    if (error) throw error;
+    message("Password reset email sent. Open the link in your email to choose a new password.");
+  } catch (error) { message(error.message || "Password reset could not be started.", true); }
 });
 
 // Process the PKCE callback explicitly. Do not redirect merely because Google
@@ -119,10 +135,17 @@ async function handleCallbackAndSession() {
   }
 
   const code = params.get("code");
+  const isRecovery = params.get("mode") === "recovery" || params.get("type") === "recovery";
   if (code) {
     message("Finishing secure sign-in…");
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (error) throw error;
+    if (isRecovery) {
+      setMode("recovery");
+      message("Choose a new password to finish resetting your account.");
+      processingCallback = false;
+      return;
+    }
     await verifyAndContinue();
     return;
   }
