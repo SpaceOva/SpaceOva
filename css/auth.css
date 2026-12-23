@@ -101,3 +101,17 @@ body.light .google-button{background:rgba(255,255,255,.68)!important;border-colo
  #authForm .so-uiverse-inputForm{height:52px!important}
  .auth-legal{font-size:10px!important;line-height:1.5!important}
 }
+
+
+/* Auth page light theme contrast */
+body.light .auth-kicker{color:#315f9f!important}
+body.light .auth-panel h1,body.light .auth-panel h1 span{color:#17243a!important}
+body.light .auth-subtitle,body.light #authForm label,body.light .auth-legal{color:#52627b!important}
+body.light .auth-tabs{background:#e8eef8!important}
+body.light .auth-tabs button{color:#52627b!important}
+body.light .auth-tabs button.active{background:#fff!important;color:#17243a!important;box-shadow:0 2px 8px rgba(30,50,80,.12)}
+body.light #authForm input{background:#fff!important;color:#17243a!important;border-color:#b8c6da!important}
+body.light #authForm input::placeholder{color:#718096!important;opacity:1}
+body.light .forgot-button,body.light .auth-status{color:#315f9f!important}
+body.light .google-button{color:#17243a!important;background:#fff!important;border-color:#c5d0df!important}
+body.light .auth-submit{color:#fff!important}
