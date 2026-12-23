@@ -217,8 +217,10 @@ export function initPreferences({ supabase, themeToggle, languageSelect }) {
     if (stored && (stored.theme || stored.language)) {
       syncing = true;
       preferences = {
-        theme: stored.theme === "dark" ? "dark" : "light",
-        language: stored.language === "ar" ? "ar" : "en"
+        // Keep the device preference when an older account has no saved theme.
+        // Missing/unknown values must never silently force Light mode.
+        theme: stored.theme === "dark" || stored.theme === "light" ? stored.theme : preferences.theme,
+        language: stored.language === "ar" || stored.language === "en" ? stored.language : preferences.language
       };
       applyTheme(preferences.theme);
       applyLanguage(preferences.language);
