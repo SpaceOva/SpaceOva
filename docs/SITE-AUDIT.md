@@ -60,3 +60,17 @@ Previously observed Supabase advisor findings need a fresh re-check before any d
 ## Current repair status
 
 The first repair batch and a second platform Light-theme contrast repair are committed. The static quality workflow passed required-file checks, local HTML reference checks, TypeScript build, JavaScript syntax checks, and technology-lab starter validation. The latest Light-theme CSS change still requires its own workflow/deployment confirmation and visual browser testing. End-to-end Supabase/browser testing remains outstanding.
+
+
+## Supabase security and performance pass — 2026-12-23
+
+- Applied migration `spaceova_rls_policy_performance_v1`.
+- Consolidated the duplicate authenticated DELETE policies for community comments and posts without changing owner/admin permissions.
+- Consolidated member profile SELECT and UPDATE owner/admin access into one policy per action.
+- Wrapped admin JWT claim reads as `(select auth.jwt())` for init-plan evaluation.
+- Added indexes for `community_post_comments.owner_id`, `community_post_likes.user_id`, and `community_reports.reporter_id`.
+- Verified policy counts: one permissive policy per affected role/action on the four reviewed tables.
+- Re-ran Supabase performance checks: init-plan, multiple-permissive-policy, and unindexed-FK warnings no longer appear. The new indexes are currently flagged as unused because they have not yet served a query; do not remove them without workload evidence.
+- Security check still reports leaked-password protection disabled in Supabase Auth. The connected tools do not expose the Auth setting required to change it; enable it in Supabase Dashboard > Authentication > Security and re-run the security check.
+- GitHub Pages deployment and quality workflow both passed for commit `dfd77fefbb152e28eb67ee37d580462a6ba406f9`.
+- Visual QA in a real browser and multi-account end-to-end testing remain outstanding.
