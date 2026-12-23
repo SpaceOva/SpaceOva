@@ -172,6 +172,15 @@ function applyTheme(theme) {
 export function initPreferences({ supabase, themeToggle, languageSelect }) {
   let syncing = false;
   let saveTimer;
+  // Track explicit choices separately from defaults written during initialization.
+  let hasLocalTheme = false;
+  let hasLocalLanguage = false;
+  try {
+    const savedTheme = localStorage.getItem(STORAGE.theme);
+    const savedLanguage = localStorage.getItem(STORAGE.language);
+    hasLocalTheme = savedTheme === "dark" || savedTheme === "light";
+    hasLocalLanguage = savedLanguage === "en" || savedLanguage === "ar";
+  } catch {}
   let preferences = {
     theme: (() => { try { return localStorage.getItem(STORAGE.theme) || "dark"; } catch { return "light"; } })(),
     language: (() => { try { return localStorage.getItem(STORAGE.language) || "en"; } catch { return "en"; } })()
@@ -197,15 +206,17 @@ export function initPreferences({ supabase, themeToggle, languageSelect }) {
 
   document.addEventListener("spaceova:preferences-change", event => {
     const nextTheme = event.detail?.theme;
-    if (nextTheme === "light" || nextTheme === "dark") { preferences.theme = nextTheme; applyTheme(nextTheme); scheduleSave(); }
+    if (nextTheme === "light" || nextTheme === "dark") { hasLocalTheme = true; preferences.theme = nextTheme; applyTheme(nextTheme); scheduleSave(); }
   });
 
   themeToggle?.addEventListener("change", () => {
+    hasLocalTheme = true;
     preferences.theme = themeToggle.checked ? "light" : "dark";
     applyTheme(preferences.theme);
     scheduleSave();
   });
   languageSelect?.addEventListener("change", () => {
+    hasLocalLanguage = true;
     preferences.language = languageSelect.value === "ar" ? "ar" : "en";
     applyLanguage(preferences.language);
     scheduleSave();
@@ -214,13 +225,6 @@ export function initPreferences({ supabase, themeToggle, languageSelect }) {
   const loadAccountPreferences = async (user) => {
     if (!user) return;
     const stored = user.user_metadata?.spaceova_preferences || {};
-    let hasLocalTheme = false;
-    let hasLocalLanguage = false;
-    try {
-      hasLocalTheme = localStorage.getItem(STORAGE.theme) === "dark" || localStorage.getItem(STORAGE.theme) === "light";
-      hasLocalLanguage = localStorage.getItem(STORAGE.language) === "en" || localStorage.getItem(STORAGE.language) === "ar";
-    } catch {}
-
     // The choice already active on this device must survive sign-in.
     // Account settings are used only on a device with no local choice yet.
     syncing = true;
@@ -232,6 +236,8 @@ export function initPreferences({ supabase, themeToggle, languageSelect }) {
     };
     applyTheme(preferences.theme);
     applyLanguage(preferences.language);
+    hasLocalTheme = true;
+    hasLocalLanguage = true;
     syncing = false;
 
     // Keep the account in sync with the preference the user is actually using.
