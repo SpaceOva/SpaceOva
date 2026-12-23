@@ -82,3 +82,12 @@ body.light .profile-identity .profile-bio{color:#27364d!important}
 body.light .profile-footer .text-link,body.light .profile-signout{color:#24334a!important}
 body.light .profile-edit-btn{background:#e6eefb!important;color:#17243a!important;border-color:rgba(65,108,174,.22)!important}
 body.light .profile-page{background:transparent!important}
+
+
+/* Profile page light theme contrast */
+body.light .profile-heading .eyebrow{color:#315f9f!important}
+body.light .profile-heading h1,body.light .profile-identity h2{color:#17243a!important}
+body.light .profile-heading>p,body.light .profile-identity p,body.light .profile-status,body.light .social-heading,body.light .social-empty{color:#52627b!important}
+body.light .profile-identity .profile-bio{color:#27364d!important}
+body.light .profile-footer .text-link,body.light .profile-signout{color:#244b85!important}
+body.light .profile-edit-btn{color:#17243a!important;background:#e5edf9!important;border-color:#c1cde0!important}
