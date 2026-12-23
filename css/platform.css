@@ -157,8 +157,9 @@ body:not(.nova-home) .messages-bubble.own{background:#b9f8e6!important;color:#07
 
 /* SPACEOVA COSMIC SIGNAL — shared platform components */
 :root{--bg:#050812;--surface:rgba(11,18,34,.88);--surface2:rgba(22,35,65,.78);--text:#f5f7ff;--muted:#9ba8c5;--line:rgba(125,157,230,.22);--accent:#2778ff;--purple:#8b5cf6;--lav:#b8a4ff;--shadow:0 20px 65px rgba(0,0,0,.34)}
-body,body.light{color:#f5f7ff!important;background-color:#050812!important}
-body.light{color-scheme:dark!important}
+body:not(.light){color:#f5f7ff!important;background-color:#050812!important}
+body.light:not(.nova-home){color:#111a30!important;background-color:var(--bg,#f3f6ff)!important}
+body.light{color-scheme:light!important}
 h1,h2,h3,h4,strong{color:#f5f7ff}
 p,.muted,small{color:#aab7d0}
 button,.btn,.button,.action-button{border-radius:10px}
