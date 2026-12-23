@@ -231,3 +231,60 @@ body:not(.nova-home) .messages-compose textarea{background:rgba(8,15,32,.62)!imp
 body.light:not(.nova-home) .messages-compose textarea{background:rgba(255,255,255,.7)!important}
 @media(max-width:760px){body:not(.nova-home) .panel,body:not(.nova-home) .card,body:not(.nova-home) .post-card,body:not(.nova-home) .messages-chat,body:not(.nova-home) .messages-list{-webkit-backdrop-filter:blur(15px)!important;backdrop-filter:blur(15px)!important}}
 @media(prefers-reduced-motion:no-preference){body:not(.nova-home) .panel,body:not(.nova-home) .card,body:not(.nova-home) .post-card{transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease}}
+
+
+/* Final light-theme contrast contract — overrides legacy platform colors */
+body.light:not(.nova-home) .platform-wrap,
+body.light:not(.nova-home) .so-dashboard{color:var(--text,#17243a)!important}
+body.light:not(.nova-home) .platform-hero h1,
+body.light:not(.nova-home) .platform-panel-head h2,
+body.light:not(.nova-home) .platform-wrap h2,
+body.light:not(.nova-home) .platform-wrap h3,
+body.light:not(.nova-home) .so-dashboard h1,
+body.light:not(.nova-home) .so-dashboard h2,
+body.light:not(.nova-home) .so-dashboard h3{color:var(--text,#17243a)!important}
+body.light:not(.nova-home) .platform-hero p,
+body.light:not(.nova-home) .platform-muted,
+body.light:not(.nova-home) .platform-status,
+body.light:not(.nova-home) .platform-item p,
+body.light:not(.nova-home) .platform-item small,
+body.light:not(.nova-home) .platform-note p,
+body.light:not(.nova-home) .community-post-head small,
+body.light:not(.nova-home) .community-comment-head small,
+body.light:not(.nova-home) .community-comment-count,
+body.light:not(.nova-home) .messages-person-copy small,
+body.light:not(.nova-home) .messages-chat-head p,
+body.light:not(.nova-home) .messages-bubble small,
+body.light:not(.nova-home) .messages-empty{color:var(--muted,#52627b)!important}
+body.light:not(.nova-home) .platform-form label,
+body.light:not(.nova-home) .platform-inline-form label,
+body.light:not(.nova-home) .platform-item,
+body.light:not(.nova-home) .platform-item-actions button,
+body.light:not(.nova-home) .platform-note-actions button,
+body.light:not(.nova-home) .community-post,
+body.light:not(.nova-home) .community-comment,
+body.light:not(.nova-home) .messages-conversation,
+body.light:not(.nova-home) .messages-directory-item,
+body.light:not(.nova-home) .messages-bubble{color:var(--text,#17243a)!important}
+body.light:not(.nova-home) .platform-wrap input,
+body.light:not(.nova-home) .platform-wrap textarea,
+body.light:not(.nova-home) .platform-wrap select,
+body.light:not(.nova-home) .messages-search,
+body.light:not(.nova-home) .messages-compose textarea,
+body.light:not(.nova-home) .community-edit-form textarea,
+body.light:not(.nova-home) .community-comment-form textarea,
+body.light:not(.nova-home) .community-reply-form textarea{background:rgba(255,255,255,.88)!important;color:#17243a!important;border-color:rgba(63,91,151,.28)!important}
+body.light:not(.nova-home) .platform-wrap input::placeholder,
+body.light:not(.nova-home) .platform-wrap textarea::placeholder,
+body.light:not(.nova-home) .messages-search::placeholder,
+body.light:not(.nova-home) .messages-compose textarea::placeholder{color:#687991!important;opacity:1}
+body.light:not(.nova-home) .platform-button:not(.secondary){color:#fff!important}
+body.light:not(.nova-home) .platform-button.secondary,
+body.light:not(.nova-home) .community-reply-button,
+body.light:not(.nova-home) .community-post-edit,
+body.light:not(.nova-home) .messages-directory-item button{color:#245bb2!important}
+body.light:not(.nova-home) .platform-empty{color:#52627b!important;background:rgba(255,255,255,.52)!important}
+body.light:not(.nova-home) .community-post-toolbar,
+body.light:not(.nova-home) .messages-chat-head,
+body.light:not(.nova-home) .messages-compose{border-color:var(--line)!important}
+body.light:not(.nova-home) .messages-bubble.mine{color:#17243a!important;background:linear-gradient(120deg,rgba(39,120,255,.14),rgba(139,92,246,.12))!important}
