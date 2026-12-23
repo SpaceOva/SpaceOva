@@ -16,8 +16,7 @@ const secondaryItems = [
   ["uiux-lab.html","UI/UX Lab","✧"],
   ["dashboard.html","Dashboard","▦"],
   ["about.html","About","◉"],
-  ["contact.html","Contact","✉"],
-  ["ai.html","AI Studio","✦"]
+  ["contact.html","Contact","✉"]
 ];
 const items = [...primaryItems, ...secondaryItems];
 const secondaryIsActive = secondaryItems.some(([url]) => current === url);
@@ -154,10 +153,10 @@ document.querySelectorAll('input[name="soQuickNav"]').forEach(input=>input.addEv
   if(input.value==="home")location.href="./index.html";
   if(input.value==="tools")location.href="./tools.html";
   if(input.value==="notes"){notePanel.hidden=false;aiPanel.hidden=true;noteText.focus();}
-  if(input.value==="ai"){location.href="./ai.html";}
+  if(input.value==="ai"){aiPanel.hidden=false;notePanel.hidden=true;document.getElementById("soChatInput").focus();}
 }));
 document.getElementById("soNoteLaunch").addEventListener("click",()=>{notePanel.hidden=!notePanel.hidden;aiPanel.hidden=true;if(!notePanel.hidden)noteText.focus();});
-document.getElementById("soAiLaunch").addEventListener("click",()=>{location.href="./ai.html";});
+document.getElementById("soAiLaunch").addEventListener("click",()=>{aiPanel.hidden=!aiPanel.hidden;notePanel.hidden=true;if(!aiPanel.hidden)document.getElementById("soChatInput").focus();});
 document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>{document.getElementById(button.dataset.close).hidden=true;}));
 document.getElementById("soNoteDownload").addEventListener("click",()=>{const blob=new Blob([noteText.value],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="spaceova-notes.txt";a.click();URL.revokeObjectURL(url);});
 document.getElementById("soNoteClear").addEventListener("click",()=>{if(!noteText.value||confirm("Clear your saved note?")){noteText.value="";try{localStorage.removeItem(NOTE_KEY);}catch{}updateNoteMeta();noteStatus.textContent="Note cleared";}});
