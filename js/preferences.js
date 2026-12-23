@@ -213,19 +213,29 @@ export function initPreferences({ supabase, themeToggle, languageSelect }) {
 
   const loadAccountPreferences = async (user) => {
     if (!user) return;
-    const stored = user.user_metadata?.spaceova_preferences;
-    if (stored && (stored.theme || stored.language)) {
-      syncing = true;
-      preferences = {
-        // Keep the device preference when an older account has no saved theme.
-        // Missing/unknown values must never silently force Light mode.
-        theme: stored.theme === "dark" || stored.theme === "light" ? stored.theme : preferences.theme,
-        language: stored.language === "ar" || stored.language === "en" ? stored.language : preferences.language
-      };
-      applyTheme(preferences.theme);
-      applyLanguage(preferences.language);
-      syncing = false;
-    } else {
+    const stored = user.user_metadata?.spaceova_preferences || {};
+    let hasLocalTheme = false;
+    let hasLocalLanguage = false;
+    try {
+      hasLocalTheme = localStorage.getItem(STORAGE.theme) === "dark" || localStorage.getItem(STORAGE.theme) === "light";
+      hasLocalLanguage = localStorage.getItem(STORAGE.language) === "en" || localStorage.getItem(STORAGE.language) === "ar";
+    } catch {}
+
+    // The choice already active on this device must survive sign-in.
+    // Account settings are used only on a device with no local choice yet.
+    syncing = true;
+    preferences = {
+      theme: hasLocalTheme ? preferences.theme :
+        (stored.theme === "dark" || stored.theme === "light" ? stored.theme : preferences.theme),
+      language: hasLocalLanguage ? preferences.language :
+        (stored.language === "en" || stored.language === "ar" ? stored.language : preferences.language)
+    };
+    applyTheme(preferences.theme);
+    applyLanguage(preferences.language);
+    syncing = false;
+
+    // Keep the account in sync with the preference the user is actually using.
+    if (stored.theme !== preferences.theme || stored.language !== preferences.language) {
       await saveToAccount();
     }
   };
