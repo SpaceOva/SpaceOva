@@ -85,3 +85,12 @@ The first repair batch and a second platform Light-theme contrast repair are com
 - Refreshed the homepage stylesheet cache keys. Other HTML routes still need a coordinated cache-key refresh.
 - Remaining: navigation.css is still about 136 KB with repeated selectors; safely consolidating those rules requires a dedicated regression-tested pass. Do not describe the CSS architecture cleanup as complete yet.
 - GitHub Actions quality checks and Pages deployment for the latest commit are pending; live visual verification remains outstanding.
+
+## Consolidated minimalist pass — 2026-12-23
+
+- Reorganized the global sidebar into five primary destinations (Home, Workspace, Community, Tools, Messages) and a collapsible More group for secondary destinations. All routes remain available and search still indexes every destination.
+- Removed duplicate sidebar shortcuts to Profile and Scroll to top; the account control and global back-to-top control remain available.
+- Hid the redundant mobile quick-navigation dock because it duplicated Note Bot and AI launchers already present in the floating utility stack. The underlying utility panels and routes remain intact.
+- Aligned the navigation stylesheet's root dark/light tokens with the platform identity palette.
+- Removed superseded animated-background declarations so the final slow blue/violet ambient layer is the single authoritative background. Reduced-motion support remains.
+- CSS/JS syntax and live visual checks still need CI/browser confirmation before declaring the final pass complete.

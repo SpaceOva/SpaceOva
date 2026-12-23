@@ -2,20 +2,24 @@ import { supabase } from "./supabase-client.js";
 import { initPreferences } from "./preferences.js?v=20261223-preserve-theme";
 
 const current = location.pathname.split("/").pop() || "index.html";
-const items = [
+const primaryItems = [
   ["index.html","Home","⌂"],
+  ["workspace.html","Workspace","▣"],
+  ["community.html","Community","◎"],
+  ["tools.html","Tools","⌘"],
+  ["messages.html","Messages","✉"]
+];
+const secondaryItems = [
   ["projects.html","Projects","◇"],
   ["blog.html","Journal","▤"],
   ["skills.html","Skills","✧"],
-  ["tools.html","Tools","⌘"],
   ["uiux-lab.html","UI/UX Lab","✧"],
   ["dashboard.html","Dashboard","▦"],
-  ["workspace.html","Workspace","▣"],
-  ["community.html","Community","◎"],
-  ["messages.html","Messages","✉"],
   ["about.html","About","◉"],
   ["contact.html","Contact","✉"]
 ];
+const items = [...primaryItems, ...secondaryItems];
+const secondaryIsActive = secondaryItems.some(([url]) => current === url);
 const header = document.querySelector(".site-header");
 if (header) {
   const label = (en) => en;
@@ -79,15 +83,19 @@ if (header) {
       <div class="nova-search-results" id="novaSearchResults"></div>
     </div>
     </div>
-    <p class="nova-side-label">${label("EXPLORE")}</p>
-    <nav class="nova-side-links">${items.map(([url,en,ico])=>`<a href="./${url}" class="${current===url?"active":""}"${current===url?` aria-current="page"`:""}><span class="nova-nav-icon" aria-hidden="true">${ico}</span><span>${label(en)}</span><b aria-hidden="true">›</b></a>`).join("")}</nav>
+    <p class="nova-side-label">${label("SPACE")}</p>
+    <nav class="nova-side-links">${primaryItems.map(([url,en,ico])=>`<a href="./${url}" class="${current===url?"active":""}"${current===url?` aria-current="page"`:""}><span class="nova-nav-icon" aria-hidden="true">${ico}</span><span>${label(en)}</span><b aria-hidden="true">›</b></a>`).join("")}</nav>
+    <details class="nova-more-nav" ${secondaryIsActive?"open":""}>
+      <summary><span>More</span><span class="nova-more-chevron" aria-hidden="true">⌄</span></summary>
+      <nav class="nova-side-links nova-secondary-links">${secondaryItems.map(([url,en,ico])=>`<a href="./${url}" class="${current===url?"active":""}"${current===url?` aria-current="page"`:""}><span class="nova-nav-icon" aria-hidden="true">${ico}</span><span>${label(en)}</span><b aria-hidden="true">›</b></a>`).join("")}</nav>
+    </details>
     <div class="nova-side-settings"><p class="nova-side-label">PREFERENCES</p><div class="nova-theme-row"><span class="nova-theme-label">Appearance</span><label class="so-theme-switch" title="Toggle light and dark mode" aria-label="Toggle light and dark mode">
 <input id="themeToggle" type="checkbox" role="switch" aria-label="Light mode">
 <span class="so-theme-slider">
 <span class="so-theme-star so-theme-star-1"></span><span class="so-theme-star so-theme-star-2"></span><span class="so-theme-star so-theme-star-3"></span>
 <svg viewBox="0 0 16 16" class="so-theme-cloud" aria-hidden="true"><path transform="matrix(.77976 0 0 .78395-299.99-418.63)" fill="#fff" d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925"></path></svg>
 </span></label></div><div class="nova-language-row"><label for="spaceovaLanguage">Language</label><select id="spaceovaLanguage" aria-label="Choose language"><option value="en">English</option><option value="ar">العربية</option></select></div></div>
-    <div class="nova-side-bottom"><button class="nova-scroll-btn" id="novaScrollTop" type="button" aria-label="Scroll to top">↑ <span>Scroll to top</span></button><a href="./profile.html">♙ <span>${label("My profile")}</span></a><a href="./admin/">⚙ <span>${label("Admin access")}</span></a><small>EXPLORE BEYOND LIMITS</small></div>
+    <div class="nova-side-bottom"><a href="./admin/">⚙ <span>${label("Admin access")}</span></a><small>EXPLORE BEYOND LIMITS</small></div>
   </aside></div>`;
   document.body.prepend(drawer);
   const menu=document.querySelector("#novaMenu"), close=document.querySelector("#novaClose"), backdrop=document.querySelector("#novaBackdrop");
@@ -99,8 +107,6 @@ if (header) {
   search.addEventListener("keydown",e=>{if(e.key==="Enter"){const first=results.querySelector("a");if(first)location.href=first.href;else if(search.value.trim())location.href="./about.html"}});
   document.addEventListener("click",e=>{if(!e.target.closest(".nova-side-search"))results.classList.remove("visible")});
   initPreferences({ supabase, themeToggle: document.querySelector("#themeToggle"), languageSelect: document.querySelector("#spaceovaLanguage") });
-  const sideScroll=document.getElementById("novaScrollTop");
-  sideScroll?.addEventListener("click",()=>{document.getElementById("novaBackdrop")?.classList.remove("open");document.body.classList.remove("nova-drawer-open");window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
 }
 
 
