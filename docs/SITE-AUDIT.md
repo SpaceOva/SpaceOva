@@ -1,0 +1,61 @@
+# SpaceOva — Site Audit & Repair Plan
+
+Last reviewed: 2026-12-23
+Repository: https://github.com/SpaceOva/SpaceOva
+
+This is a staged static-code audit. A green static workflow is not a substitute for live browser, multi-account, mobile, and backend testing.
+
+## Priority 0 — Release reliability
+
+- [x] Separate the custom quality-check workflow from GitHub Pages deployment. The previous custom workflow used the same Pages concurrency group and also attempted a second deployment, creating cancellation/failure noise.
+- [x] Keep the custom workflow as validation only; GitHub's Pages workflow is the sole publisher.
+- [x] Quality checks passed on commit `e494fd283d92d5ffa763fda154c38ce726f597d6`.
+- [ ] Confirm the Pages deployment for that commit completes and the live site serves the same commit.
+
+## Priority 1 — Theme and visual correctness
+
+- [x] Remove hard-coded `class="light"` from public pages so the saved theme preference controls appearance instead of every page starting in Light mode.
+- [x] Fix account-preference fallback: a missing theme in older account metadata must preserve the current device preference instead of silently forcing Light mode.
+- [x] Add cache-busting to the shared navigation/preferences module on public pages.
+- [x] Rework profile page text and card colors to use readable theme-specific colors in both Light and Dark modes.
+- [ ] Validate the profile, authentication, dashboard, workspace, community, and messages pages on a real phone and desktop after deployment.
+- [ ] Consolidate the repeated CSS overrides. Current sizes: `css/navigation.css` ~132 KB and `css/styles.css` ~40 KB. Static inspection found repeated selectors including `.nova-sidebar` (20 occurrences), `.nova-header` (17), and `.nova-tile` (14). This is a major source of cascade conflicts and makes future changes hard to verify.
+
+## Priority 1 — Authentication and member data
+
+- [x] Add a password-recovery mode to the auth page so reset links can accept a new password instead of treating recovery as an ordinary sign-in.
+- [x] Ensure a `member_profiles` row exists before profile edits and uploads try to sync public profile fields.
+- [ ] End-to-end test email sign-in, signup confirmation, Google OAuth callback, password recovery, sign-out, and session refresh against the live Supabase project.
+- [ ] Verify the exact allowed redirect URLs and storage bucket policies in Supabase.
+- [ ] Verify that a failed public-profile sync cannot leave the account metadata and public profile silently out of sync.
+
+## Priority 2 — Product completeness and reliability
+
+- [ ] Projects and Journal pages currently have empty/placeholder states when no published content exists; confirm whether they should remain hidden until real content is available.
+- [ ] The floating AI assistant is a scripted preview, not a connected generative AI service. Keep its label honest until a real model/backend is configured.
+- [ ] Test workspace projects, tasks, notes, dashboard notifications, community posts/comments/likes/follows/reports, and direct messages with at least two separate accounts.
+- [ ] Check pagination and load limits for community feeds, comments, messages, and member directories.
+- [ ] Verify profile image upload, file type/size checks, Storage permissions, and cleanup of replaced images.
+
+## Priority 1 — Backend security review
+
+Previously observed Supabase advisor findings need a fresh re-check before any database edits:
+- Auth leaked-password protection was reported disabled.
+- Several RLS policies were flagged for repeated `auth.uid()` evaluation.
+- Several tables had overlapping permissive policies.
+
+- [ ] Re-run Supabase security/performance advisors and inspect the exact policies.
+- [ ] Fix policy warnings only after confirming intended public/private access for each table.
+- [ ] Confirm user-controlled metadata is never used for admin authorization; privileged roles must come from trusted app metadata.
+
+## Priority 3 — Final quality pass
+
+- [ ] Accessibility: keyboard-only navigation, visible focus, labels, screen-reader status, contrast, reduced-motion behavior, and touch target sizes.
+- [ ] Performance: image dimensions/formats, lazy loading, external font impact, mobile network performance, and JavaScript startup cost.
+- [ ] Browser compatibility: Android Chrome on the supported older device class, modern desktop Chrome/Firefox/Safari.
+- [ ] Regression tests for every public route and every signed-in route.
+- [ ] Capture before/after screenshots for mobile and desktop before calling the design complete.
+
+## Current repair status
+
+The first repair batch is committed. The static quality workflow passed required-file checks, local HTML reference checks, TypeScript build, JavaScript syntax checks, and technology-lab starter validation. Live Pages deployment and end-to-end Supabase/browser testing remain outstanding.
