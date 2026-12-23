@@ -1287,3 +1287,34 @@ body::before,body::after{opacity:.55;filter:blur(32px)}
 .nova-contact h2 em{color:#a994ff!important}
 .nova-period{color:#ff5268!important}
 @media(max-width:700px){.so-brand-icon{width:32px;height:32px;flex-basis:32px}.nova-brand{font-size:12px;letter-spacing:1.7px}}
+
+
+/* SPACEOVA 2027 — unified cosmic visual system */
+:root{
+ --so-ink:#070b18;--so-panel:#0d1428;--so-panel-2:#131d38;
+ --so-blue:#347dff;--so-blue-soft:#8bb5ff;--so-violet:#9672ff;
+ --so-red:#ff5268;--so-white:#f7f8ff;--so-muted:#a9b5d1;
+ --so-line:rgba(139,169,235,.19);--so-glow:rgba(52,125,255,.2);
+}
+body:not(.light){--bg:var(--so-ink);--surface:rgba(13,20,40,.9);--surface2:rgba(20,31,58,.88);--text:var(--so-white);--muted:var(--so-muted);--line:var(--so-line);--purple:var(--so-violet);--lav:#b8a6ff;--accent:var(--so-blue);color-scheme:dark}
+body.light{--bg:#f3f6ff;--surface:rgba(255,255,255,.9);--surface2:rgba(231,237,252,.92);--text:#111a30;--muted:#63718f;--line:rgba(63,91,151,.18);--purple:#7958db;--lav:#7658d5;--accent:#286de5;color-scheme:light}
+body{background:radial-gradient(ellipse at 8% 8%,rgba(52,125,255,.13),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(150,114,255,.12),transparent 30%),radial-gradient(ellipse at 82% 86%,rgba(255,82,104,.055),transparent 27%),var(--bg)!important;color:var(--text)}
+.nova-header{background:rgba(7,11,24,.78)!important;border-bottom:1px solid var(--so-line)!important;box-shadow:0 10px 35px rgba(0,0,0,.08)}
+body.light .nova-header{background:rgba(246,248,255,.84)!important}
+.nova-brand,.nova-side-top .brand{color:var(--text)!important;letter-spacing:2px}
+.so-brand-icon{width:40px;height:40px;flex-basis:40px;filter:drop-shadow(0 5px 18px rgba(52,125,255,.25))}
+.nova-menu-btn,.nova-header .icon-button,.nova-language,.nova-setting-btn{border:1px solid var(--line)!important;border-radius:14px!important;background:var(--surface)!important;color:var(--text)!important}
+.nova-menu-btn:hover,.nova-header .icon-button:hover,.nova-language:hover,.nova-setting-btn:hover{border-color:rgba(52,125,255,.55)!important;box-shadow:0 0 0 3px rgba(52,125,255,.09)}
+.nova-account{color:var(--text)!important}.nova-avatar{background:linear-gradient(135deg,#347dff,#7958db)!important;border:1px solid rgba(178,199,255,.55)!important;color:white!important}
+.nova-drawer-backdrop{background:rgba(2,5,14,.58)!important}
+.nova-sidebar{background:rgba(10,16,33,.97)!important;border-color:var(--so-line)!important;box-shadow:18px 0 60px rgba(0,0,0,.28)!important}
+body.light .nova-sidebar{background:rgba(248,250,255,.97)!important}
+.nova-side-label,.nova-side-search>label,.nova-side-bottom small{color:var(--muted)!important}
+.nova-side-links a{color:var(--muted)!important;border-radius:13px!important}
+.nova-side-links a:hover,.nova-side-links a.active{color:var(--text)!important;background:linear-gradient(100deg,rgba(52,125,255,.14),rgba(150,114,255,.09))!important;border-color:var(--line)!important}
+.nova-side-links a.active{box-shadow:inset 3px 0 var(--so-blue)!important}
+.nova-nav-icon{color:var(--so-blue-soft)!important}
+.nova-side-settings{border-color:var(--line)!important}
+.nova-side-bottom a{color:var(--text)!important}
+.nova-toast{background:var(--surface)!important;color:var(--text)!important;border-color:var(--line)!important}
+@media(max-width:700px){.so-brand-icon{width:33px;height:33px;flex-basis:33px}.nova-brand{font-size:12px;letter-spacing:1.5px}}

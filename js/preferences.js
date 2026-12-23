@@ -173,7 +173,7 @@ export function initPreferences({ supabase, themeToggle, languageSelect }) {
   let syncing = false;
   let saveTimer;
   let preferences = {
-    theme: (() => { try { return localStorage.getItem(STORAGE.theme) || "light"; } catch { return "light"; } })(),
+    theme: (() => { try { return localStorage.getItem(STORAGE.theme) || "dark"; } catch { return "light"; } })(),
     language: (() => { try { return localStorage.getItem(STORAGE.language) || "en"; } catch { return "en"; } })()
   };
 
