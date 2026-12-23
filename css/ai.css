@@ -54,3 +54,22 @@ body.so-ai-studio footer.site-footer{margin-left:280px;width:calc(100% - 280px)}
  body.so-ai-studio .ai-persona-list{display:flex;overflow-x:auto}
  body.so-ai-studio footer.site-footer{margin-left:0;width:100%}
 }
+
+/* High-specificity text contract: legacy global white-label rules must not wash out this light page */
+body.so-ai-studio .ai-persona,
+body.so-ai-studio .ai-persona-copy strong,
+body.so-ai-studio .ai-persona-copy small,
+body.so-ai-studio .ai-rail-heading,
+body.so-ai-studio .ai-rail-heading small{color:#202431!important}
+body.so-ai-studio .ai-persona.active .ai-persona-copy strong{color:#1d2b43!important}
+body.so-ai-studio .ai-persona.active .ai-persona-copy small{color:#65738b!important}
+body.so-ai-studio .ai-intro h1,
+body.so-ai-studio .ai-welcome h2,
+body.so-ai-studio .ai-current-info strong,
+body.so-ai-studio .ai-current-avatar{color:#171b27!important}
+body.so-ai-studio .ai-intro p,
+body.so-ai-studio .ai-welcome p,
+body.so-ai-studio .ai-current-info span,
+body.so-ai-studio .ai-footnote{color:#646b78!important}
+body.so-ai-studio .ai-current-avatar{color:#2865bb!important}
+body.so-ai-studio .ai-suggestion{color:#42628d!important}
