@@ -60,3 +60,26 @@ body.so-ai-studio #novaSidebar .nova-side-links a.active{background:#e8edf5!impo
  body.so-ai-studio .ai-persona{min-width:164px}
  body.so-ai-studio .ai-chat-card{min-height:520px}
 }
+
+/* Sidebar contrast correction: prevent legacy white branding from leaking into the light editorial shell */
+body.so-editorial-home header.site-header.nova-header .nova-brand,
+body.so-editorial-home header.site-header.nova-header .nova-brand>span,
+body.so-editorial-home header.site-header.nova-header .nova-account,
+body.so-editorial-home header.site-header.nova-header .nova-account>span{color:#202020!important}
+body.so-editorial-home #novaSidebar .nova-side-top .brand,
+body.so-editorial-home #novaSidebar .nova-side-top .brand>span{color:#252525!important}
+body.so-editorial-home #novaSidebar .nova-side-label,
+body.so-editorial-home #novaSidebar .nova-side-search>label,
+body.so-editorial-home #novaSidebar .nova-side-bottom small{color:#77746e!important}
+body.so-editorial-home #novaSidebar .nova-side-links a,
+body.so-editorial-home #novaSidebar .nova-side-bottom a,
+body.so-editorial-home #novaSidebar .nova-side-settings,
+body.so-editorial-home #novaSidebar .nova-language-row,
+body.so-editorial-home #novaSidebar .nova-theme-row{color:#45433f!important}
+body.so-editorial-home #novaSidebar .nova-side-links a.active{color:#244d8b!important}
+body.so-editorial-home #novaSidebar .nova-side-search .so-search-input{background:#fff!important;color:#252525!important}
+body.so-editorial-home #novaSidebar .nova-side-search .so-search-input::placeholder{color:#858585!important}
+body.so-editorial-home #novaSidebar .nova-setting-btn{background:#fff!important;color:#292825!important;border-color:#deddd9!important}
+body.so-editorial-home #novaSidebar .nova-language-row select{background:#fff!important;color:#292825!important;border-color:#deddd9!important}
+body.so-editorial-home #novaSidebar .nova-menu-btn,
+body.so-editorial-home #novaSidebar .icon-button{background:#fff!important;color:#333!important;border-color:#deddd9!important}
