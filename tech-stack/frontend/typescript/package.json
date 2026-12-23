@@ -1,0 +1,13 @@
+{
+  "name": "spaceova-frontend-typescript",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json && cp ../../../build/navigation.js ../../../js/navigation.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

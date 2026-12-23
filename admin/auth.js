@@ -1,0 +1,5 @@
+import {supabase} from "../js/supabase-client.js";
+const form=document.getElementById("loginForm"),status=document.getElementById("loginStatus"),button=document.getElementById("loginButton");
+async function currentAdmin(){const {data:{user},error}=await supabase.auth.getUser();return !error&&user?.app_metadata?.role==="admin"?user:null}
+if(await currentAdmin())location.replace("./dashboard.html");
+form.addEventListener("submit",async e=>{e.preventDefault();if(!form.reportValidity())return;button.disabled=true;status.textContent="Checking credentials…";try{const {error}=await supabase.auth.signInWithPassword({email:form.elements.email.value.trim(),password:form.elements.password.value});if(error)throw error;const user=await currentAdmin();if(!user){await supabase.auth.signOut();throw new Error("This account is not authorized as a SpaceOva administrator. The project owner must grant the admin role in app_metadata.")}location.replace("./dashboard.html")}catch(err){status.textContent=err.message||"Sign in failed."}finally{button.disabled=false}});

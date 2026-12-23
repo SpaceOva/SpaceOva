@@ -1,0 +1,41 @@
+:root {
+  /* Reference tokens — not imported by production pages yet. */
+  --so-color-bg: #f4f7fc;
+  --so-color-surface: #ffffff;
+  --so-color-text: #1d2638;
+  --so-color-muted: #64748b;
+  --so-color-accent: #527dc7;
+  --so-color-border: rgba(68, 94, 139, 0.18);
+  --so-radius-sm: 0.65rem;
+  --so-radius-md: 0.9rem;
+  --so-radius-lg: 1.25rem;
+  --so-space-1: 0.25rem;
+  --so-space-2: 0.5rem;
+  --so-space-3: 0.75rem;
+  --so-space-4: 1rem;
+  --so-space-6: 1.5rem;
+  --so-content-max: 72rem;
+}
+
+[data-theme="dark"] {
+  --so-color-bg: #171b27;
+  --so-color-surface: #222b3c;
+  --so-color-text: #f2f6ff;
+  --so-color-muted: #aab8ce;
+  --so-color-accent: #86aef5;
+  --so-color-border: rgba(174, 199, 238, 0.17);
+}
+
+:focus-visible {
+  outline: 2px solid var(--so-color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,41 @@
+.skills-page{padding-bottom:30px}
+.skills-hero{padding-top:clamp(70px,10vw,145px);padding-bottom:clamp(55px,8vw,110px);text-align:center}
+.skills-hero .eyebrow{justify-content:center}
+.skills-hero h1{font:600 clamp(48px,8vw,92px)/1.02 "Space Grotesk";letter-spacing:-4px;margin:25px 0 18px}
+.skills-hero h1 span,.skills-next h2 span{color:var(--lav)}
+.skills-hero>p{max-width:620px;margin:0 auto;color:var(--muted);font-size:clamp(14px,1.2vw,17px);line-height:1.9}
+.skills-hero-meta{display:flex;justify-content:center;gap:clamp(15px,4vw,48px);flex-wrap:wrap;margin-top:38px;color:var(--muted);font:10px "Space Grotesk";letter-spacing:1.7px}
+.skills-section{padding-block:clamp(45px,6vw,85px)}
+.skills-section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px}
+.skills-section-heading h2{font:600 clamp(30px,4vw,46px)/1.1 "Space Grotesk";letter-spacing:-1.5px;margin:12px 0 0}
+.skills-section-heading h2 span{color:var(--lav)}
+.skills-section-heading>p{max-width:430px;margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skills-grid-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.skill-card{min-width:0;padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:16px;background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 12px 38px rgba(8,14,30,.12);transition:transform .2s,border-color .2s}
+.skill-card:hover{transform:translateY(-4px);border-color:#8db2ff88}
+.skill-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.skill-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:var(--surface2);color:var(--ice);font:700 15px "Space Grotesk"}
+.skill-level{color:var(--ice);font:700 9px "Space Grotesk";letter-spacing:1.3px}
+.skill-level-growing{color:var(--muted)}
+.skill-card h3{font:600 24px "Space Grotesk";margin:24px 0 9px}
+.skill-card p{min-height:48px;margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.skill-track{height:5px;margin-top:25px;border-radius:9px;background:var(--surface2);overflow:hidden}
+.skill-track i{display:block;width:var(--level);height:100%;border-radius:9px;background:linear-gradient(90deg,#5f82c8,#a9c6ff)}
+.skill-card>small{display:block;margin-top:10px;color:var(--muted);font-size:10px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.skill-tags span{padding:7px 10px;border:1px solid var(--line);border-radius:20px;color:var(--muted);font-size:10px}
+.language-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.language-card{display:flex;align-items:center;gap:13px;min-width:0;padding:17px;border:1px solid var(--line);border-radius:13px;background:var(--glass)}
+.language-card>span{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:11px;background:var(--surface2);color:var(--ice);font:700 11px "Space Grotesk"}
+.language-card h3{margin:0 0 4px;font:600 14px "Space Grotesk"}
+.language-card p{margin:0;color:var(--muted);font-size:11px}
+.language-card>b{margin-inline-start:auto;color:var(--muted);font:10px "Space Grotesk"}
+.skills-next{padding-block:45px 100px}
+.skills-next-panel{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:clamp(25px,5vw,55px);border:1px solid var(--line);border-radius:18px;background:radial-gradient(ellipse at 90% 15%,rgba(115,148,219,.18),transparent 45%),var(--glass);backdrop-filter:blur(22px)}
+.skills-next h2{font:600 clamp(30px,4vw,48px)/1.1 "Space Grotesk";letter-spacing:-1.5px;margin:15px 0}
+.skills-next p{max-width:500px;color:var(--muted);font-size:13px;line-height:1.8}
+.skills-next .button-primary{white-space:nowrap}
+@media(max-width:800px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.language-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skills-section-heading{align-items:flex-start;flex-direction:column;gap:13px}}
+@media(max-width:560px){.skills-hero{padding-top:65px}.skills-hero h1{font-size:clamp(44px,12vw,62px);letter-spacing:-2px}.skills-grid,.skills-grid-two,.language-grid{grid-template-columns:minmax(0,1fr)}.skill-card p{min-height:0}.skills-next-panel{align-items:flex-start;flex-direction:column}.skills-next{padding-bottom:65px}}
+@media(prefers-reduced-motion:reduce){.skill-card{transition:none}}
