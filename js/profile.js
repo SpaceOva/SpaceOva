@@ -99,9 +99,33 @@ function displayUser(user) {
   pendingAvatarUrl = photo;
   pendingCoverUrl = coverUrl;
 }
+async function ensureMemberProfile(user) {
+  const { data, error } = await supabase.from("member_profiles")
+    .select("user_id").eq("user_id", user.id).maybeSingle();
+  if (error) throw error;
+  if (data) return;
+
+  const meta = user.user_metadata || {};
+  const displayName = meta.display_name || meta.full_name || meta.name ||
+    user.email?.split("@")[0] || "Explorer";
+  const { error: insertError } = await supabase.from("member_profiles").insert({
+    user_id: user.id,
+    username: "member_" + user.id.replace(/-/g, "").slice(0, 10),
+    display_name: displayName.trim().slice(0, 80),
+    bio: String(meta.profile_bio || "").slice(0, 280),
+    avatar_url: meta.profile_avatar_url || meta.avatar_url || meta.picture || null,
+    cover_url: meta.profile_cover_url || null,
+    social_links: meta.profile_socials || {},
+    is_public: false
+  });
+  // Another page may create the row at the same time; accept that race only.
+  if (insertError && insertError.code !== "23505") throw insertError;
+}
+
 async function loadProfile() {
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) { location.replace("./auth.html"); return; }
+  await ensureMemberProfile(data.user);
   displayUser(data.user);
 }
 async function uploadImage(file, type) {
