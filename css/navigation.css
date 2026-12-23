@@ -1734,3 +1734,64 @@ body.light.nova-home .nova-sidebar .nova-search{
  .so-minimal-home .nova-tile .tile-arrow{font-size:11px!important}
  .so-minimal-home .nova-tile .tile-number{font-size:6px!important;letter-spacing:0!important}
 }
+
+
+/* Final mobile shortcut layout: three genuinely small square buttons */
+@media(max-width:760px){
+ body.so-minimal-home section.nova-bento.so-minimal-links{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:10px!important;
+  width:100%!important;
+  padding:18px 16px 44px!important;
+ }
+ body.so-minimal-home section.nova-bento.so-minimal-links > a.nova-tile{
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  padding:9px!important;
+  border-radius:15px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  overflow:hidden!important;
+ }
+ body.so-minimal-home section.nova-bento.so-minimal-links > a.nova-tile > .tile-number{
+  font-size:6px!important;
+  line-height:1!important;
+  letter-spacing:.02em!important;
+  white-space:nowrap!important;
+ }
+ body.so-minimal-home section.nova-bento.so-minimal-links > a.nova-tile > .tile-art{
+  flex:1 1 auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:66%!important;
+  margin:2px auto!important;
+  transform:scale(.76)!important;
+  transform-origin:center!important;
+ }
+ body.so-minimal-home section.nova-bento.so-minimal-links > a.nova-tile > .tile-bottom{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:2px!important;
+  padding:0!important;
+  border-top:0!important;
+ }
+ body.so-minimal-home section.nova-bento.so-minimal-links .tile-bottom h3{
+  font-size:clamp(9px,2.7vw,12px)!important;
+  line-height:1.1!important;
+  margin:0!important;
+  white-space:nowrap!important;
+ }
+ body.so-minimal-home section.nova-bento.so-minimal-links .tile-bottom p{display:none!important}
+ body.so-minimal-home section.nova-bento.so-minimal-links .tile-arrow{
+  font-size:10px!important;
+  flex:0 0 auto!important;
+ }
+}
