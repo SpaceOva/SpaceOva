@@ -1,5 +1,5 @@
 import { supabase } from "./supabase-client.js";
-import { initPreferences } from "./preferences.js";
+import { initPreferences } from "./preferences.js?v=20261223-themefix";
 
 const current = location.pathname.split("/").pop() || "index.html";
 const items = [
