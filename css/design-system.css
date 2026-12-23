@@ -39,10 +39,24 @@ body.so-editorial-home #novaSidebar .nova-side-top .brand{color:#222!important}
 body.so-editorial-home #novaSidebar .nova-theme-row,body.so-editorial-home #novaSidebar .nova-language-row{border-color:#deddd9!important}
 body.so-editorial-home #novaSidebar .nova-side-search input{background:#fff!important;color:#252525!important;border:1px solid #deddd9!important}
 body.so-editorial-home #novaSidebar .icon-button{color:#333!important;border-color:#deddd9!important}
-body.so-ai-studio main.ai-shell{margin-left:max(300px,calc((100vw - 1180px)/2 + 280px));width:min(980px,calc(100vw - 330px))}
+body.so-ai-studio .ai-shell{position:relative;margin:42px 36px 64px max(316px,calc((100vw - 1180px)/2 + 280px))!important;width:min(980px,calc(100vw - 360px))!important;max-width:980px}
 body.so-ai-studio footer.site-footer{margin-left:280px;width:calc(100% - 280px)}
 body.so-ai-studio header.site-header.nova-header{background:rgba(240,239,236,.96)!important;color:#202020!important;border-bottom:1px solid #deddd9!important}
 body.so-ai-studio #novaSidebar.nova-sidebar{background:rgba(247,246,243,.985)!important;color:#292825!important;border-right:1px solid #deddd9!important}
 body.so-ai-studio #novaSidebar .nova-side-links a{color:#45433f!important}
 body.so-ai-studio #novaSidebar .nova-side-links a.active{background:#e8edf5!important;color:#244d8b!important}
-@media(max-width:760px){body.so-ai-studio main.ai-shell{margin:28px auto 50px;width:calc(100% - 24px)}body.so-ai-studio footer.site-footer{margin-left:0;width:100%}}
+@media(max-width:760px){body.so-ai-studio .ai-shell{margin:28px 12px 50px!important;width:calc(100% - 24px)!important}body.so-ai-studio footer.site-footer{margin-left:0;width:100%}}
+
+/* Hard layout guard: keep AI Studio clear of the fixed desktop navigation */
+@media(min-width:761px){
+ body.so-ai-studio .ai-shell{margin-left:316px!important;width:calc(100% - 352px)!important;max-width:1180px}
+ body.so-ai-studio .ai-layout{grid-template-columns:230px minmax(0,1fr);gap:20px}
+ body.so-ai-studio .ai-chat-card{min-width:0}
+}
+@media(max-width:760px){
+ body.so-ai-studio .ai-shell{margin:24px 12px 48px!important;width:calc(100% - 24px)!important}
+ body.so-ai-studio .ai-layout{grid-template-columns:minmax(0,1fr)}
+ body.so-ai-studio .ai-persona-list{display:flex;overflow-x:auto}
+ body.so-ai-studio .ai-persona{min-width:164px}
+ body.so-ai-studio .ai-chat-card{min-height:520px}
+}
