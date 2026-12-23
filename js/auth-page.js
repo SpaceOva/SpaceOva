@@ -6,6 +6,7 @@ const status = $("authStatus");
 const signInTab = $("signInTab");
 const signUpTab = $("signUpTab");
 const googleButton = $("googleSignIn");
+const githubButton = $("githubSignIn");
 const appleButton = $("appleSignIn");
 const redirectTo = new URL("./auth.html", location.href).href;
 const recoveryRedirectTo = new URL("./auth.html?mode=recovery", location.href).href;
@@ -29,7 +30,7 @@ function goToHome() {
 async function verifyAndContinue() {
   const { data, error } = await supabase.auth.getUser();
   if (error) throw error;
-  if (!data.user) throw new Error("Google returned, but no authenticated user session was found. Please try again.");
+  if (!data.user) throw new Error("The identity provider returned, but no authenticated session was found. Please try again.");
   goToHome();
 }
 
@@ -40,6 +41,7 @@ function setMode(next) {
   signInTab.hidden = recovery;
   signUpTab.hidden = recovery;
   googleButton.hidden = recovery;
+  githubButton.hidden = recovery;
   appleButton.hidden = true;
   document.querySelector(".auth-divider").hidden = recovery;
   $("authEmail").closest(".so-auth-field").hidden = recovery;
@@ -70,6 +72,21 @@ googleButton.addEventListener("click", async () => {
   } catch (error) {
     message(error.message || "Google sign-in could not be started.", true);
     googleButton.disabled = false;
+  }
+});
+
+githubButton.addEventListener("click", async () => {
+  githubButton.disabled = true;
+  message("Connecting to GitHub…");
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "github",
+      options: { redirectTo, scopes: "read:user user:email" }
+    });
+    if (error) throw error;
+  } catch (error) {
+    message(error.message || "GitHub sign-in could not be started. Check that GitHub is enabled in Supabase.", true);
+    githubButton.disabled = false;
   }
 });
 
