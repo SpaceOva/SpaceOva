@@ -1795,3 +1795,21 @@ body.light.nova-home .nova-sidebar .nova-search{
   flex:0 0 auto!important;
  }
 }
+
+
+/* Light theme readability: enforce accessible contrast across shared UI. */
+body.light{color:#17243a!important;background-color:#edf2fa!important;color-scheme:light}
+body.light :is(h1,h2,h3,h4,h5,h6,p,li,label,small,strong,span,summary,dt,dd){text-shadow:none}
+body.light :is(p,li,small,.muted,.eyebrow,.section-kicker,.nova-side-label,.nova-side-links a,.nova-side-bottom small){color:#52627b}
+body.light :is(h1,h2,h3,h4,h5,h6,strong,.nova-brand,.nova-account,.nova-menu-btn,.nova-side-links a.active,.nova-side-bottom a){color:#17243a}
+body.light :is(input,textarea,select){color:#17243a!important;background-color:#fff!important;border-color:rgba(54,79,119,.28)!important}
+body.light :is(input,textarea,select)::placeholder{color:#687991!important;opacity:1}
+body.light :is(button,a){-webkit-tap-highlight-color:transparent}
+body.light .nova-sidebar{background:rgba(241,246,255,.98)!important}
+body.light .nova-side-links a:hover,body.light .nova-side-links a.active{background:#dfe9f8!important;color:#17243a!important}
+body.light .nova-search,body.light .nova-search-results{background:rgba(255,255,255,.96)!important;color:#52627b!important}
+body.light .nova-search-results a,body.light .nova-search-results span{color:#17243a!important}
+body.light .nova-toast{background:rgba(255,255,255,.97)!important;color:#17243a!important}
+body.light .site-footer,body.light .so-global-footer{color:#52627b}
+body.light :is(.btn-secondary,.secondary-button,.text-link){color:#244b85!important}
+body.light :is(.btn-primary,.primary-button){color:#fff!important}
