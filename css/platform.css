@@ -190,3 +190,43 @@ body:not(.nova-home) button.primary,body:not(.nova-home) .btn-primary,body:not(.
 body:not(.nova-home) a{color:#8bb5ff}
 body.light:not(.nova-home) a{color:#286de5}
 body:not(.nova-home) hr{border-color:var(--line)!important}
+
+
+/* SPACEOVA GLASS V2 — shared inner-page surfaces */
+body:not(.nova-home){--so-glass:rgba(13,22,45,.64);--so-glass-strong:rgba(9,16,35,.82);--so-glass-border:rgba(177,201,255,.19);--so-glass-edge:rgba(255,255,255,.10)}
+body.light:not(.nova-home){--so-glass:rgba(255,255,255,.68);--so-glass-strong:rgba(246,249,255,.84);--so-glass-border:rgba(72,101,160,.19);--so-glass-edge:rgba(255,255,255,.78)}
+body:not(.nova-home) .panel,body:not(.nova-home) .card,body:not(.nova-home) .stat-card,body:not(.nova-home) .task-card,body:not(.nova-home) .note-card,body:not(.nova-home) .post-card,body:not(.nova-home) .conversation-card,body:not(.nova-home) .message-panel,body:not(.nova-home) .workspace-panel,body:not(.nova-home) .tool-panel,body:not(.nova-home) .profile-card,body:not(.nova-home) .messages-chat,body:not(.nova-home) .messages-list{
+ background:linear-gradient(145deg,var(--so-glass),var(--so-glass-strong))!important;
+ -webkit-backdrop-filter:blur(22px) saturate(155%)!important;backdrop-filter:blur(22px) saturate(155%)!important;
+ border:1px solid var(--so-glass-border)!important;
+ box-shadow:0 22px 58px rgba(0,0,0,.19),inset 0 1px 0 var(--so-glass-edge),0 0 28px rgba(48,119,255,.045)!important;
+}
+body:not(.nova-home) .panel,body:not(.nova-home) .card,body:not(.nova-home) .post-card,body:not(.nova-home) .workspace-panel,body:not(.nova-home) .tool-panel{position:relative;overflow:hidden}
+body:not(.nova-home) .panel:before,body:not(.nova-home) .card:before,body:not(.nova-home) .post-card:before,body:not(.nova-home) .workspace-panel:before,body:not(.nova-home) .tool-panel:before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(132deg,rgba(255,255,255,.075),transparent 24%,transparent 72%,rgba(139,92,246,.055));opacity:.9
+}
+body:not(.nova-home) .panel:hover,body:not(.nova-home) .card:hover,body:not(.nova-home) .post-card:hover{
+ border-color:rgba(109,166,255,.34)!important;box-shadow:0 25px 65px rgba(0,0,0,.23),0 0 34px rgba(39,120,255,.09),inset 0 1px 0 var(--so-glass-edge)!important
+}
+body:not(.nova-home) input,body:not(.nova-home) textarea,body:not(.nova-home) select{
+ background:rgba(8,15,32,.42)!important;border-color:var(--so-glass-border)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.045)!important;
+ -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important
+}
+body.light:not(.nova-home) input,body.light:not(.nova-home) textarea,body.light:not(.nova-home) select{background:rgba(255,255,255,.58)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)!important}
+body:not(.nova-home) button.primary,body:not(.nova-home) .btn-primary,body:not(.nova-home) .primary-button,body:not(.nova-home) .button-primary{
+ background:linear-gradient(115deg,#347dff,#7658e8 72%,#8b5cf6)!important;
+ border:1px solid rgba(197,215,255,.25)!important;box-shadow:0 12px 30px rgba(39,120,255,.22),0 0 25px rgba(139,92,246,.10),inset 0 1px 0 rgba(255,255,255,.22)!important
+}
+body:not(.nova-home) .messages-conversation,body:not(.nova-home) .messages-directory-item{
+ background:rgba(17,28,54,.48)!important;border:1px solid var(--so-glass-border)!important;
+ -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important
+}
+body.light:not(.nova-home) .messages-conversation,body.light:not(.nova-home) .messages-directory-item{background:rgba(255,255,255,.55)!important}
+body:not(.nova-home) .messages-conversation.active{border-color:rgba(109,166,255,.55)!important;background:rgba(39,120,255,.13)!important;box-shadow:0 0 25px rgba(39,120,255,.10)!important}
+body:not(.nova-home) .messages-bubble{background:rgba(37,55,92,.55)!important;border-color:var(--so-glass-border)!important}
+body:not(.nova-home) .messages-bubble.mine{background:linear-gradient(120deg,rgba(39,120,255,.24),rgba(139,92,246,.20))!important}
+body:not(.nova-home) .messages-compose textarea{background:rgba(8,15,32,.62)!important}
+body.light:not(.nova-home) .messages-compose textarea{background:rgba(255,255,255,.7)!important}
+@media(max-width:760px){body:not(.nova-home) .panel,body:not(.nova-home) .card,body:not(.nova-home) .post-card,body:not(.nova-home) .messages-chat,body:not(.nova-home) .messages-list{-webkit-backdrop-filter:blur(15px)!important;backdrop-filter:blur(15px)!important}}
+@media(prefers-reduced-motion:no-preference){body:not(.nova-home) .panel,body:not(.nova-home) .card,body:not(.nova-home) .post-card{transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease}}
