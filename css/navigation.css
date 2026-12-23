@@ -1318,3 +1318,69 @@ body.light .nova-sidebar{background:rgba(248,250,255,.97)!important}
 .nova-side-bottom a{color:var(--text)!important}
 .nova-toast{background:var(--surface)!important;color:var(--text)!important;border-color:var(--line)!important}
 @media(max-width:700px){.so-brand-icon{width:33px;height:33px;flex-basis:33px}.nova-brand{font-size:12px;letter-spacing:1.5px}}
+
+
+/* SPACEOVA HOME — cinematic editorial layout */
+.nova-home{min-height:100vh;background:radial-gradient(ellipse at 8% 10%,rgba(52,125,255,.14),transparent 32%),radial-gradient(ellipse at 88% 16%,rgba(150,114,255,.12),transparent 30%),#070b18!important;color:#f7f8ff!important}
+.nova-home.light{background:radial-gradient(ellipse at 8% 10%,rgba(52,125,255,.09),transparent 32%),radial-gradient(ellipse at 88% 16%,rgba(150,114,255,.08),transparent 30%),#f3f6ff!important;color:#111a30!important}
+.nova-home main{width:auto!important;max-width:none!important;margin-inline:250px 0!important;padding:0 clamp(18px,4vw,64px)!important}
+.nova-hero{max-width:1440px!important;min-height:660px!important;margin:0 auto!important;padding:clamp(52px,7vw,100px) 0 clamp(54px,7vw,96px)!important;grid-template-columns:minmax(0,1fr) minmax(360px,.94fr)!important;gap:clamp(28px,5vw,78px)!important;align-items:center!important}
+.nova-kicker{color:#aebfe2!important;letter-spacing:2px!important;font-size:10px!important}
+.nova-live-dot{background:#ff5268!important;box-shadow:0 0 16px rgba(255,82,104,.75)!important}
+.nova-kicker-index{color:#7889ac!important}
+.nova-hero h1{font:600 clamp(52px,6.5vw,92px)/.98 "Space Grotesk",sans-serif!important;letter-spacing:-.075em!important;color:#f7f8ff!important;margin:28px 0 22px!important}
+.nova-hero h1 em{color:#8bb5ff!important;font-style:normal!important}
+.nova-hero-lead{max-width:520px!important;color:#a9b5d1!important;font-size:clamp(14px,1.2vw,17px)!important;line-height:1.9!important}
+.nova-hero-actions{display:flex!important;align-items:center!important;gap:22px!important;margin-top:34px!important}
+.nova-button,.nova-button-bright{border-radius:14px!important;padding:15px 20px!important;background:linear-gradient(110deg,#347dff,#7958db)!important;color:#fff!important;box-shadow:0 12px 32px rgba(52,125,255,.22)!important;font-weight:700!important}
+.nova-underlink{color:#c0cce6!important;border-bottom-color:rgba(139,169,235,.3)!important}
+.nova-hero-foot{display:flex!important;flex-wrap:wrap!important;gap:clamp(12px,2.2vw,28px)!important;margin-top:64px!important;color:#7889ac!important;letter-spacing:1.5px!important;font-size:9px!important}
+.nova-hero-visual{height:auto!important;min-height:500px!important;aspect-ratio:4/5!important;max-height:620px!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;border:1px solid rgba(139,169,235,.24)!important;border-radius:32px!important;background:#0b1226!important;box-shadow:0 35px 100px rgba(0,0,0,.32),0 0 80px rgba(52,125,255,.1)!important}
+.nova-hero-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;z-index:0!important;filter:brightness(.82) saturate(.94)!important;transform:scale(1.015)!important}
+.nova-hero-visual:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,9,20,.42),transparent 24%,transparent 65%,rgba(5,9,20,.62)),linear-gradient(90deg,rgba(5,9,20,.14),transparent 55%);pointer-events:none}
+.nova-visual-top,.nova-visual-bottom{position:absolute!important;z-index:2!important;left:24px!important;right:24px!important;display:flex!important;justify-content:space-between!important;align-items:flex-start!important;color:#dce6ff!important}
+.nova-visual-top{top:23px!important;font:600 9px "Space Grotesk"!important;letter-spacing:1.8px!important}
+.nova-visual-bottom{bottom:24px!important;align-items:end!important}
+.nova-visual-bottom strong{font:700 clamp(21px,2.5vw,34px)/.95 "Space Grotesk"!important;letter-spacing:-1px!important;color:#fff!important}
+.nova-visual-bottom span{font:600 9px/1.7 "Space Grotesk"!important;letter-spacing:1.2px!important;text-align:right!important;color:#b7c7e8!important}
+.nova-orbit-scene{display:none!important}
+.nova-side-index{color:#7284a7!important;font:600 9px "Space Grotesk"!important;letter-spacing:2px!important}
+.nova-intro,.nova-bento,.nova-statement,.nova-featured,.nova-contact{max-width:1440px!important;margin-inline:auto!important}
+.nova-intro{padding:clamp(54px,7vw,94px) 0 35px!important;border-top:1px solid rgba(139,169,235,.14)!important}
+.nova-section-tag{color:#8e9fc2!important;font:600 10px "Space Grotesk"!important;letter-spacing:2px!important}
+.nova-section-tag>span{color:#8bb5ff!important}
+.nova-intro-grid{grid-template-columns:1.05fr .95fr!important;gap:40px!important;margin-top:28px!important}
+.nova-intro h2{font:600 clamp(34px,4.6vw,62px)/1.05 "Space Grotesk"!important;letter-spacing:-.06em!important;color:#f7f8ff!important}
+.nova-intro h2 span{color:#a994ff!important}
+.nova-intro-grid>p{max-width:490px!important;color:#a9b5d1!important;line-height:1.9!important;font-size:15px!important}
+.nova-bento{padding:35px 0 clamp(70px,9vw,120px)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+.nova-tile{min-height:360px!important;padding:22px!important;border:1px solid rgba(139,169,235,.18)!important;border-radius:24px!important;background:linear-gradient(145deg,rgba(16,27,54,.94),rgba(8,14,30,.98))!important;box-shadow:0 18px 55px rgba(0,0,0,.16)!important;transition:transform .28s,border-color .28s,box-shadow .28s!important}
+.nova-tile:hover{transform:translateY(-5px)!important;border-color:rgba(103,155,255,.48)!important;box-shadow:0 26px 70px rgba(0,0,0,.28),0 0 35px rgba(52,125,255,.08)!important}
+.tile-number{color:#8497bd!important;font:600 9px "Space Grotesk"!important;letter-spacing:1.8px!important}
+.tile-art{min-height:220px!important}
+.tile-window{border-radius:18px!important;background:linear-gradient(145deg,rgba(40,75,143,.4),rgba(16,24,49,.75))!important;border-color:rgba(139,169,235,.3)!important}
+.tile-window b,.community-word,.tile-art-projects>b{color:#f7f8ff!important}
+.tile-bottom{border-color:rgba(139,169,235,.16)!important}
+.tile-bottom h3{color:#f7f8ff!important}
+.tile-bottom p{color:#9eaccb!important}
+.tile-arrow{color:#8bb5ff!important}
+.nova-statement{max-width:none!important;padding:clamp(75px,10vw,130px) max(clamp(18px,4vw,64px),calc((100vw - 1440px)/2))!important;background:linear-gradient(110deg,rgba(52,125,255,.13),rgba(150,114,255,.12) 58%,rgba(255,82,104,.055))!important;border-block:1px solid rgba(139,169,235,.16)!important}
+.nova-statement>p{font:600 clamp(36px,5.5vw,76px)/1.08 "Space Grotesk"!important;color:#f7f8ff!important}
+.nova-statement em{color:#8bb5ff!important}
+.nova-contact{padding:clamp(75px,9vw,120px) 0!important;grid-template-columns:1.1fr .9fr!important}
+.nova-contact h2{font:600 clamp(36px,5vw,64px)/1.05 "Space Grotesk"!important;color:#f7f8ff!important;letter-spacing:-.06em!important}
+.nova-contact h2 em{color:#a994ff!important}
+.nova-contact-side p{color:#a9b5d1!important;line-height:1.8!important}
+.nova-email{color:#9db8eb!important}
+.nova-footer{margin-inline-start:250px!important;padding:24px clamp(18px,4vw,64px)!important;border-top:1px solid rgba(139,169,235,.16)!important;background:#050814!important;color:#8e9fc2!important}
+.nova-footer-brand{color:#f7f8ff!important}
+body.light.nova-home .nova-hero h1,body.light.nova-home .nova-intro h2,body.light.nova-home .nova-contact h2{color:#111a30!important}
+body.light.nova-home .nova-hero-lead,body.light.nova-home .nova-intro-grid>p,body.light.nova-home .nova-contact-side p{color:#586783!important}
+body.light.nova-home .nova-tile{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(234,240,253,.98))!important;border-color:rgba(63,91,151,.16)!important}
+body.light.nova-home .tile-bottom h3,body.light.nova-home .community-word,body.light.nova-home .tile-art-projects>b{color:#111a30!important}
+body.light.nova-home .nova-statement>p{color:#111a30!important}
+body.light.nova-home .nova-footer{background:#e8eefb!important;color:#64718f!important}
+body.light.nova-home .nova-footer-brand{color:#111a30!important}
+@media(max-width:1100px){.nova-home main{margin-inline:0!important;padding-inline:clamp(18px,4vw,48px)!important}.nova-footer{margin-inline-start:0!important}.nova-hero{min-height:0!important;grid-template-columns:1fr 1fr!important}.nova-hero-visual{min-height:420px!important}.nova-side-index{display:none}}
+@media(max-width:760px){.nova-home main{padding-inline:18px!important}.nova-hero{grid-template-columns:1fr!important;padding:46px 0 55px!important;gap:30px!important}.nova-hero-copy{max-width:650px}.nova-hero h1{font-size:clamp(48px,12vw,72px)!important}.nova-hero-visual{min-height:0!important;aspect-ratio:1/1!important;max-height:470px!important;width:100%!important}.nova-hero-foot{margin-top:38px!important}.nova-intro-grid,.nova-contact{grid-template-columns:1fr!important;gap:16px!important}.nova-bento{grid-template-columns:1fr!important;padding-top:20px!important}.nova-tile{min-height:310px!important}.nova-statement{padding-inline:18px!important}.nova-footer{margin-inline:0!important;padding-inline:18px!important}}
+@media(prefers-reduced-motion:reduce){.nova-tile{transition:none!important}}
