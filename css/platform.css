@@ -376,3 +376,46 @@ body.light::before{
 .nova-sidebar,.nova-setting-btn,.nova-search-results{background:rgba(8,15,31,.94)!important;border-color:var(--line)!important}
 body.light .nova-header,body.light .site-header{background:rgba(248,250,255,.82)!important}
 body.light .nova-sidebar,body.light .nova-setting-btn,body.light .nova-search-results{background:rgba(245,248,255,.96)!important}
+
+
+/* Minimal ambient motion: slow orbital color drift, never competing with content. */
+body::before{
+  content:"";
+  position:fixed;
+  inset:-24%;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.92;
+  background:
+    radial-gradient(ellipse 38% 34% at 18% 28%,rgba(39,120,255,.24),transparent 72%),
+    radial-gradient(ellipse 34% 38% at 78% 24%,rgba(139,92,246,.19),transparent 72%),
+    radial-gradient(ellipse 30% 32% at 62% 78%,rgba(255,59,85,.045),transparent 75%),
+    linear-gradient(135deg,#050812 0%,#0b1429 52%,#070c1a 100%);
+  background-size:160% 160%,170% 170%,180% 180%,100% 100%;
+  background-position:0% 35%,100% 20%,50% 100%,center;
+  animation:so-minimal-ambient 42s ease-in-out infinite alternate!important;
+  transform:translate3d(0,0,0);
+  will-change:background-position,transform;
+}
+body.light::before{
+  opacity:.82;
+  background:
+    radial-gradient(ellipse 38% 34% at 18% 28%,rgba(39,120,255,.13),transparent 72%),
+    radial-gradient(ellipse 34% 38% at 78% 24%,rgba(139,92,246,.11),transparent 72%),
+    linear-gradient(135deg,#f3f6ff 0%,#eaf0fc 52%,#f8f9ff 100%);
+  background-size:160% 160%,170% 170%,100% 100%;
+  animation:so-minimal-ambient-light 48s ease-in-out infinite alternate!important;
+}
+@keyframes so-minimal-ambient{
+  0%{background-position:0% 35%,100% 20%,50% 100%,center;transform:translate3d(-.5%,0,0) scale(1)}
+  50%{background-position:48% 58%,54% 44%,34% 64%,center;transform:translate3d(.4%,.3%,0) scale(1.025)}
+  100%{background-position:100% 48%,0% 70%,72% 20%,center;transform:translate3d(0,-.3%,0) scale(1.01)}
+}
+@keyframes so-minimal-ambient-light{
+  0%{background-position:0% 35%,100% 20%,center;transform:translate3d(-.3%,0,0) scale(1)}
+  100%{background-position:100% 48%,0% 70%,center;transform:translate3d(.3%,.2%,0) scale(1.015)}
+}
+/* Keep motion calm and disable it for visitors who request reduced motion. */
+@media(prefers-reduced-motion:reduce){
+  body::before{animation:none!important;transform:none!important;will-change:auto}
+}
