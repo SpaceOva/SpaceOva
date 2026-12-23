@@ -182,7 +182,7 @@ export function initPreferences({ supabase, themeToggle, languageSelect }) {
     hasLocalLanguage = savedLanguage === "en" || savedLanguage === "ar";
   } catch {}
   let preferences = {
-    theme: (() => { try { return localStorage.getItem(STORAGE.theme) || "dark"; } catch { return "light"; } })(),
+    theme: (() => { try { return localStorage.getItem(STORAGE.theme) || "light"; } catch { return "light"; } })(),
     language: (() => { try { return localStorage.getItem(STORAGE.language) || "en"; } catch { return "en"; } })()
   };
 
