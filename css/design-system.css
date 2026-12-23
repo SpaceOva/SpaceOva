@@ -29,20 +29,3 @@ body:not(.nova-home):not(.so-ai-studio) ::selection{background:rgba(109,166,255,
 .so-ai-studio .ai-chat-card{box-shadow:0 16px 38px rgba(29,42,65,.055)!important;border-radius:18px!important}
 @media(max-width:760px){.so-editorial-home .editorial-main{padding-top:18px}.so-editorial-home .editorial-spread{gap:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body::before{animation:none!important}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
-/* Final selector-level alignment for the injected navigation shell */
-body.so-editorial-home header.site-header.nova-header{background:rgba(240,239,236,.96)!important;color:#202020!important;border-bottom:1px solid #deddd9!important;box-shadow:none!important}
-body.so-editorial-home #novaSidebar.nova-sidebar{background:rgba(247,246,243,.985)!important;color:#292825!important;border-right:1px solid #deddd9!important;box-shadow:8px 0 28px rgba(20,20,20,.045)!important}
-body.so-editorial-home #novaSidebar :is(.nova-side-label,.nova-side-search label,.nova-side-bottom small){color:#77746e!important}
-body.so-editorial-home #novaSidebar .nova-side-links a{color:#45433f!important}
-body.so-editorial-home #novaSidebar .nova-side-links a.active{background:#e8edf5!important;color:#244d8b!important}
-body.so-editorial-home #novaSidebar .nova-side-top .brand{color:#222!important}
-body.so-editorial-home #novaSidebar .nova-theme-row,body.so-editorial-home #novaSidebar .nova-language-row{border-color:#deddd9!important}
-body.so-editorial-home #novaSidebar .nova-side-search input{background:#fff!important;color:#252525!important;border:1px solid #deddd9!important}
-body.so-editorial-home #novaSidebar .icon-button{color:#333!important;border-color:#deddd9!important}
-body.so-ai-studio main.ai-shell{margin-left:max(300px,calc((100vw - 1180px)/2 + 280px));width:min(980px,calc(100vw - 330px))}
-body.so-ai-studio footer.site-footer{margin-left:280px;width:calc(100% - 280px)}
-body.so-ai-studio header.site-header.nova-header{background:rgba(240,239,236,.96)!important;color:#202020!important;border-bottom:1px solid #deddd9!important}
-body.so-ai-studio #novaSidebar.nova-sidebar{background:rgba(247,246,243,.985)!important;color:#292825!important;border-right:1px solid #deddd9!important}
-body.so-ai-studio #novaSidebar .nova-side-links a{color:#45433f!important}
-body.so-ai-studio #novaSidebar .nova-side-links a.active{background:#e8edf5!important;color:#244d8b!important}
-@media(max-width:760px){body.so-ai-studio main.ai-shell{margin:28px auto 50px;width:calc(100% - 24px)}body.so-ai-studio footer.site-footer{margin-left:0;width:100%}}
