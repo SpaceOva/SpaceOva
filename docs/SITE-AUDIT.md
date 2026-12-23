@@ -74,3 +74,14 @@ The first repair batch and a second platform Light-theme contrast repair are com
 - Security check still reports leaked-password protection disabled in Supabase Auth. The connected tools do not expose the Auth setting required to change it; enable it in Supabase Dashboard > Authentication > Security and re-run the security check.
 - GitHub Pages deployment and quality workflow both passed for commit `dfd77fefbb152e28eb67ee37d580462a6ba406f9`.
 - Visual QA in a real browser and multi-account end-to-end testing remain outstanding.
+
+## Minimal visual cleanup batch — 2026-12-23
+
+- Recolored legacy navigation accents to the current blue / violet / ink / white palette, with red retained only as a restrained accent.
+- Recolored legacy homepage accents so older components no longer reintroduce cyan / pink / mint tones.
+- Removed the superseded dashboard mint palette block; the later unified theme and Glass V2 rules remain authoritative.
+- Verified CSS brace counts are balanced in navigation.css (1,230 / 1,230), styles.css (511 / 511), and dashboard.css (115 / 115).
+- Verified the reviewed files no longer contain the retired mint/lime palette tokens.
+- Refreshed the homepage stylesheet cache keys. Other HTML routes still need a coordinated cache-key refresh.
+- Remaining: navigation.css is still about 136 KB with repeated selectors; safely consolidating those rules requires a dedicated regression-tested pass. Do not describe the CSS architecture cleanup as complete yet.
+- GitHub Actions quality checks and Pages deployment for the latest commit are pending; live visual verification remains outstanding.
