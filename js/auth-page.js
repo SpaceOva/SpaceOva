@@ -5,7 +5,7 @@ const form = $("authForm");
 const status = $("authStatus");
 const signInTab = $("signInTab");
 const signUpTab = $("signUpTab");
-const googleButton = $("googleSignIn");
+const googleButton = $("googleSignIn");\nconst appleButton = $("appleSignIn");
 const redirectTo = new URL("./auth.html", location.href).href;
 const recoveryRedirectTo = new URL("./auth.html?mode=recovery", location.href).href;
 
@@ -38,7 +38,7 @@ function setMode(next) {
   const signup = mode === "signup";
   signInTab.hidden = recovery;
   signUpTab.hidden = recovery;
-  googleButton.hidden = recovery;
+  googleButton.hidden = recovery;\n  appleButton.hidden = recovery;
   document.querySelector(".auth-divider").hidden = recovery;
   $("authEmail").closest(".so-auth-field").hidden = recovery;
   $("authEmail").required = !recovery;
@@ -68,6 +68,19 @@ googleButton.addEventListener("click", async () => {
   } catch (error) {
     message(error.message || "Google sign-in could not be started.", true);
     googleButton.disabled = false;
+  }
+});\n\nappleButton.addEventListener("click", async () => {
+  appleButton.disabled = true;
+  message("Connecting to Apple…");
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "apple",
+      options: { redirectTo, scopes: "email name" }
+    });
+    if (error) throw error;
+  } catch (error) {
+    message(error.message || "Apple sign-in could not be started.", true);
+    appleButton.disabled = false;
   }
 });
 
