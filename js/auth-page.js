@@ -38,7 +38,7 @@ function setMode(next) {
   const signup = mode === "signup";
   signInTab.hidden = recovery;
   signUpTab.hidden = recovery;
-  googleButton.hidden = recovery;\n  appleButton.hidden = recovery;
+  googleButton.hidden = recovery;\n  appleButton.hidden = true;
   document.querySelector(".auth-divider").hidden = recovery;
   $("authEmail").closest(".so-auth-field").hidden = recovery;
   $("authEmail").required = !recovery;
@@ -134,7 +134,7 @@ $("forgotPassword").addEventListener("click", async () => {
   } catch (error) { message(error.message || "Password reset could not be started.", true); }
 });
 
-// Process the PKCE callback explicitly. Do not redirect merely because Google
+// Process the PKCE callback explicitly. Do not redirect merely because an OAuth provider
 // navigated back: exchange the one-time code and verify the user with Auth first.
 async function handleCallbackAndSession() {
   if (processingCallback) return;
