@@ -1,5 +1,6 @@
 import { supabase } from "./supabase-client.js";
 import { initPreferences } from "./preferences.js?v=20261223-preserve-theme";
+if(!document.querySelector("#spaceova-design-system")){const l=document.createElement("link");l.id="spaceova-design-system";l.rel="stylesheet";l.href="./css/design-system.css?v=20261223-rebuild1";document.head.append(l)}
 
 const current = location.pathname.split("/").pop() || "index.html";
 const primaryItems = [
@@ -25,11 +26,9 @@ if (header) {
   const label = (en) => en;
   header.className = "site-header nova-header";
   header.innerHTML = `
-    <button class="nova-menu-btn" id="novaMenu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
     <a class="brand nova-brand" href="./index.html" aria-label="SpaceOva home"><img class="so-brand-icon" src="./assets/spaceova-mark.svg" alt=""><span>SPACEOVA</span></a>
-    <div class="header-actions nova-actions">
-      <a class="nova-account" href="./auth.html" aria-label="Sign in or create an account"><span class="nova-avatar" id="novaAvatar">S</span><span id="novaAccountLabel">Sign in</span></a>
-    </div>`;
+    <nav class="nova-top-links" aria-label="Main menu"><a href="./index.html" class="${current==="index.html"?"active":""}">Home</a><a href="./about.html" class="${current==="about.html"?"active":""}">About</a><a href="./tools.html" class="${["tools.html","workspace.html","community.html","ai.html"].includes(current)?"active":""}">Services</a><a href="./contact.html" class="${current==="contact.html"?"active":""}">Contact</a></nav>
+    <div class="header-actions nova-actions"><button class="nova-menu-btn" id="novaMenu" type="button" aria-label="Open more pages" aria-expanded="false">☰</button><a class="nova-account" href="./auth.html" aria-label="Sign in or create an account"><span id="novaAccountLabel">Sign in</span><span class="nova-avatar" id="novaAvatar">↗</span></a></div>`;
   const accountLink = header.querySelector(".nova-account");
   const accountAvatar = header.querySelector("#novaAvatar");
   const accountLabel = header.querySelector("#novaAccountLabel");
