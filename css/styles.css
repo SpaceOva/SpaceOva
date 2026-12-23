@@ -563,3 +563,37 @@ body:not(.light) .hero h1{
 .orbit{border-color:rgba(117,112,222,.38);box-shadow:0 0 15px rgba(98,232,255,.12)}
 .spark{text-shadow:0 0 12px rgba(98,232,255,.8),0 0 24px rgba(255,120,210,.45)}
 @media(prefers-reduced-motion:reduce){body::after{filter:blur(18px)}}
+
+
+/* SpaceOva homepage — aligned to the platform identity. */
+:root{
+  --bg:#050812;--surface:rgba(11,18,34,.78);--surface2:rgba(18,29,52,.72);
+  --text:#f5f7ff;--muted:#9ba8c5;--line:rgba(145,174,235,.19);
+  --purple:#8b5cf6;--lav:#b8a4ff;--accent:#2778ff;--red:#ff3b55;
+  --glass:rgba(10,18,35,.68);--space-cyan:#6da6ff;
+}
+body.light{
+  --bg:#f3f6ff;--surface:rgba(255,255,255,.82);--surface2:rgba(231,238,252,.82);
+  --text:#17223a;--muted:#596985;--line:rgba(55,86,145,.18);
+  --purple:#7650d8;--lav:#6849c4;--accent:#2468dc;--red:#d92f4b;
+  --glass:rgba(255,255,255,.72);--space-cyan:#397bdc;
+}
+body{background:var(--bg);color:var(--text)}
+body:not(.light){background:radial-gradient(ellipse at 12% 18%,rgba(39,120,255,.15),transparent 38%),radial-gradient(ellipse at 82% 20%,rgba(139,92,246,.14),transparent 40%),radial-gradient(ellipse at 55% 90%,rgba(255,59,85,.045),transparent 36%),var(--bg)}
+body.light{background:radial-gradient(ellipse at 12% 18%,rgba(39,120,255,.08),transparent 38%),radial-gradient(ellipse at 82% 20%,rgba(139,92,246,.07),transparent 40%),var(--bg)}
+.hero h1 span,.section-heading h2 span,.about-grid h2 span,.contact-panel h2 span{color:var(--lav)}
+.eyebrow,.project-info>span,.skill-list span,.tool-stats strong,.cover-symbol{color:var(--lav)}
+.button-primary,.header-cta{color:#fff;background:linear-gradient(112deg,#246df0 0%,#7650d8 72%,#8b5cf6 100%);box-shadow:0 10px 30px rgba(39,120,255,.22),0 0 24px rgba(139,92,246,.13)}
+.project-card,.tool-panel,.contact-form,.contact-aside,.contact-panel{
+  border:1px solid var(--line);background:var(--glass);
+  box-shadow:0 18px 52px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);
+}
+.project-card:hover{border-color:rgba(109,166,255,.58);box-shadow:0 18px 48px rgba(39,120,255,.15),0 0 24px rgba(139,92,246,.10)}
+.project-cover{background:radial-gradient(circle at 35% 30%,rgba(39,120,255,.42),transparent 30%),radial-gradient(circle at 75% 70%,rgba(139,92,246,.27),transparent 36%),linear-gradient(135deg,#101c39,#24184a 58%,#0a1428)}
+.tool-textarea,.contact-form input,.contact-form textarea{border-color:var(--line);background:var(--glass);color:var(--text)}
+.tool-textarea:focus,.contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(39,120,255,.16),0 0 22px rgba(139,92,246,.12)}
+.planet{box-shadow:inset -35px -20px 70px #030611,0 0 48px rgba(39,120,255,.22),0 0 100px rgba(139,92,246,.18)}
+.orbit{border-color:rgba(139,92,246,.38);box-shadow:0 0 15px rgba(39,120,255,.12)}
+.spark{text-shadow:0 0 12px rgba(109,166,255,.8),0 0 24px rgba(139,92,246,.38)}
+body.light .project-card,body.light .contact-panel{box-shadow:0 18px 48px rgba(42,66,115,.10),inset 0 1px 0 rgba(255,255,255,.8)}
