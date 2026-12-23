@@ -1395,3 +1395,97 @@ body.light.nova-home .nova-footer-brand{color:#111a30!important}
 .nova-sidebar .nova-search-results{top:49px!important;z-index:8!important;background:#0d1428!important;border:1px solid rgba(139,169,235,.24)!important}
 .nova-visual-bottom span{max-width:130px!important}
 @media(max-width:760px){.nova-visual-bottom span{display:none!important}.nova-visual-bottom strong{font-size:27px!important}}
+
+
+/* SPACEOVA — premium visual refinement */
+.nova-header{height:82px!important;padding-inline:clamp(18px,4vw,42px)!important;display:flex!important;align-items:center!important;gap:18px!important}
+.nova-brand{display:inline-flex!important;align-items:center!important;gap:11px!important;color:var(--text,#101a32)!important;font:700 14px/1 "Space Grotesk",sans-serif!important;letter-spacing:2.6px!important;white-space:nowrap!important;opacity:1!important}
+.nova-brand span{display:inline-block!important;color:inherit!important;opacity:1!important}
+.nova-menu-btn{width:48px!important;height:48px!important;display:grid!important;place-items:center!important;font-size:20px!important;background:var(--surface,rgba(255,255,255,.8))!important;color:var(--text,#101a32)!important;border:1px solid var(--line,rgba(50,70,110,.15))!important;border-radius:17px!important;box-shadow:0 7px 24px rgba(16,30,70,.07)!important}
+.nova-actions{margin-inline-start:auto!important}
+.nova-account{display:flex!important;align-items:center!important;gap:9px!important;color:var(--text,#101a32)!important}
+.nova-avatar{width:44px!important;height:44px!important;display:grid!important;place-items:center!important;border-radius:50%!important;font-weight:700!important}
+.nova-home main{position:relative!important}
+.nova-hero{position:relative!important;isolation:isolate!important}
+.nova-hero:before{content:"";position:absolute;z-index:-1;inset:0 -5vw auto;height:100%;pointer-events:none;background:radial-gradient(ellipse at 72% 28%,rgba(52,125,255,.11),transparent 40%),radial-gradient(ellipse at 84% 76%,rgba(150,114,255,.09),transparent 36%)}
+.nova-hero-copy{position:relative!important;z-index:2!important}
+.nova-kicker{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:10px!important;line-height:1.7!important}
+.nova-kicker-index{display:inline-block!important;margin-inline-start:8px!important}
+.nova-hero h1{max-width:780px!important;text-wrap:balance!important}
+.nova-hero-lead{max-width:560px!important}
+.nova-hero-actions{flex-wrap:wrap!important}
+.nova-hero-visual{background:#070b18!important}
+.nova-hero-image{object-fit:cover!important;object-position:center 50%!important;filter:brightness(.92) saturate(1.04)!important;animation:soOrbitFloat 18s ease-in-out infinite alternate!important}
+@keyframes soOrbitFloat{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+.nova-tile{position:relative!important;overflow:hidden!important}
+.nova-tile:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(52,125,255,.055),transparent 45%,rgba(150,114,255,.045));opacity:.8}
+.nova-tile>*{position:relative;z-index:1}
+.nova-tile .tile-art{min-height:230px!important}
+.nova-tile .tile-bottom{padding-top:18px!important}
+.nova-tile .tile-bottom h3{font-size:21px!important;letter-spacing:-.5px!important}
+.nova-tile .tile-bottom p{font-size:13px!important;line-height:1.7!important}
+.nova-statement{position:relative!important;overflow:hidden!important}
+.nova-statement:after{content:"S";position:absolute;right:4vw;bottom:-.5em;font:700 clamp(180px,30vw,420px)/.8 "Space Grotesk";color:rgba(139,181,255,.045);pointer-events:none}
+.nova-contact{gap:36px!important}
+.nova-button{min-height:54px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.nova-underlink{font-weight:600!important}
+.nova-sidebar{width:min(360px,88vw)!important;padding:22px!important}
+.nova-side-top{display:flex!important;align-items:center!important;justify-content:space-between!important}
+.nova-side-top .brand{display:flex!important;align-items:center!important;gap:10px!important;color:var(--text)!important}
+.nova-side-links a{min-height:44px!important;padding:10px 12px!important;display:flex!important;align-items:center!important;gap:12px!important}
+.nova-side-links a b{margin-inline-start:auto!important}
+.nova-side-search{display:block!important;width:100%!important;margin:22px 0!important}
+.nova-side-search>label{display:block!important;margin-bottom:9px!important;font-size:11px!important}
+.nova-sidebar .nova-search{box-sizing:border-box!important}
+body.light.nova-home .nova-header{background:rgba(248,250,255,.92)!important;border-bottom-color:rgba(62,89,150,.13)!important}
+body.light.nova-home .nova-brand,body.light.nova-home .nova-account{color:#111a30!important}
+body.light.nova-home .nova-menu-btn{background:#fff!important;color:#111a30!important}
+body.light.nova-home .nova-hero{background:transparent!important}
+body.light.nova-home .nova-hero h1{color:#10172a!important}
+body.light.nova-home .nova-hero-lead{color:#52617d!important}
+body.light.nova-home .nova-kicker{color:#657493!important}
+body.light.nova-home .nova-kicker-index{color:#7887a4!important}
+body.light.nova-home .nova-underlink{color:#34466a!important;border-bottom-color:rgba(52,77,130,.25)!important}
+body.light.nova-home .nova-underlink span{color:#347dff!important}
+body.light.nova-home .nova-hero-foot{color:#647391!important}
+body.light.nova-home .nova-hero-visual{border-color:rgba(90,123,190,.24)!important;box-shadow:0 25px 70px rgba(33,54,102,.17)!important}
+body.light.nova-home .nova-tile{color:#111a30!important}
+body.light.nova-home .nova-tile .tile-bottom p{color:#63718e!important}
+@media(max-width:760px){
+ .nova-header{height:72px!important;padding-inline:16px!important;gap:12px!important}
+ .nova-menu-btn{width:44px!important;height:44px!important;border-radius:15px!important}
+ .nova-brand{gap:8px!important;font-size:12px!important;letter-spacing:1.8px!important}
+ .so-brand-icon{width:35px!important;height:35px!important;flex-basis:35px!important}
+ .nova-account{gap:0!important}
+ .nova-account #novaAccountLabel{display:none!important}
+ .nova-avatar{width:40px!important;height:40px!important}
+ .nova-home main{padding-inline:20px!important}
+ .nova-hero{padding:42px 0 44px!important;gap:30px!important}
+ .nova-kicker{font-size:9px!important;letter-spacing:1.55px!important;gap:8px!important}
+ .nova-kicker-index{margin-inline-start:22px!important}
+ .nova-hero h1{font-size:clamp(43px,11.4vw,58px)!important;line-height:1.02!important;letter-spacing:-.068em!important;margin:28px 0 20px!important;max-width:100%!important}
+ .nova-hero-lead{font-size:14px!important;line-height:1.85!important;max-width:100%!important}
+ .nova-hero-actions{display:grid!important;grid-template-columns:1fr!important;gap:17px!important;margin-top:27px!important}
+ .nova-button,.nova-button-bright{width:100%!important;min-height:56px!important;justify-content:space-between!important;padding:0 19px!important}
+ .nova-underlink{justify-self:start!important;padding:0 0 8px!important;font-size:13px!important}
+ .nova-hero-foot{margin-top:32px!important;padding-top:20px!important;border-top:1px solid rgba(130,151,195,.2)!important;gap:10px 15px!important;font-size:8px!important;letter-spacing:1.1px!important}
+ .nova-hero-visual{aspect-ratio:1.08/1!important;min-height:0!important;max-height:none!important;border-radius:25px!important}
+ .nova-hero-image{object-position:center center!important}
+ .nova-visual-top{left:18px!important;right:18px!important;top:18px!important;font-size:8px!important;letter-spacing:1.2px!important}
+ .nova-visual-bottom{left:18px!important;right:18px!important;bottom:19px!important}
+ .nova-visual-bottom strong{font-size:24px!important}
+ .nova-intro{padding:64px 0 24px!important}
+ .nova-intro-grid{gap:17px!important}
+ .nova-intro h2{font-size:37px!important;line-height:1.08!important}
+ .nova-intro-grid>p{font-size:14px!important}
+ .nova-bento{gap:13px!important;padding:28px 0 72px!important}
+ .nova-tile{min-height:300px!important;padding:19px!important;border-radius:21px!important}
+ .nova-tile .tile-art{min-height:185px!important}
+ .nova-tile .tile-bottom h3{font-size:19px!important}
+ .nova-statement{padding:65px 20px!important}
+ .nova-statement>p{font-size:clamp(34px,9vw,45px)!important;line-height:1.12!important}
+ .nova-contact{padding:68px 0!important;gap:25px!important}
+ .nova-contact h2{font-size:39px!important}
+ .nova-footer{display:flex!important;flex-wrap:wrap!important;gap:14px!important;font-size:9px!important;line-height:1.6!important}
+}
+@media(prefers-reduced-motion:reduce){.nova-hero-image{animation:none!important}}

@@ -78,7 +78,7 @@ if (header) {
       <input id="novaSearch" type="search" placeholder="Search..." aria-label="Search SpaceOva" autocomplete="off">
       <div class="nova-search-results" id="novaSearchResults"></div>
     </div>
-  </div></div>
+    </div>
     <p class="nova-side-label">${label("EXPLORE")}</p>
     <nav class="nova-side-links">${items.map(([url,en,ico])=>`<a href="./${url}" class="${current===url?"active":""}"${current===url?` aria-current="page"`:""}><span class="nova-nav-icon" aria-hidden="true">${ico}</span><span>${label(en)}</span><b aria-hidden="true">›</b></a>`).join("")}</nav>
     <div class="nova-side-settings"><p class="nova-side-label">PREFERENCES</p><div class="nova-theme-row"><span class="nova-theme-label">Appearance</span><label class="so-theme-switch" title="Toggle light and dark mode" aria-label="Toggle light and dark mode">
