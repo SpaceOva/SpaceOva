@@ -1813,3 +1813,82 @@ body.light .nova-toast{background:rgba(255,255,255,.97)!important;color:#17243a!
 body.light .site-footer,body.light .so-global-footer{color:#52627b}
 body.light :is(.btn-secondary,.secondary-button,.text-link){color:#244b85!important}
 body.light :is(.btn-primary,.primary-button){color:#fff!important}
+
+
+/* SpaceOva identity system — unified blue / violet / ink / white with a restrained red accent. */
+:root{
+  color-scheme:dark;
+  --bg:#050812;
+  --surface:rgba(11,18,34,.78);
+  --surface2:rgba(18,29,52,.72);
+  --text:#f5f7ff;
+  --muted:#9ba8c5;
+  --line:rgba(145,174,235,.19);
+  --accent:#2778ff;
+  --purple:#8b5cf6;
+  --lav:#b8a4ff;
+  --red:#ff3b55;
+  --shadow:0 22px 70px rgba(0,0,0,.36);
+  --glass:rgba(10,18,35,.68);
+  --space-cyan:#6da6ff;
+  --so-focus:rgba(39,120,255,.32);
+}
+body.light{
+  color-scheme:light;
+  --bg:#f3f6ff;
+  --surface:rgba(255,255,255,.82);
+  --surface2:rgba(231,238,252,.82);
+  --text:#17223a;
+  --muted:#596985;
+  --line:rgba(55,86,145,.18);
+  --accent:#2468dc;
+  --purple:#7650d8;
+  --lav:#6849c4;
+  --red:#d92f4b;
+  --shadow:0 18px 52px rgba(42,66,115,.13);
+  --glass:rgba(255,255,255,.72);
+  --space-cyan:#397bdc;
+  --so-focus:rgba(36,104,220,.2);
+}
+html{background:var(--bg);color-scheme:inherit}
+body{color:var(--text)}
+body:not(.light){
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(39,120,255,.14),transparent 38%),
+    radial-gradient(ellipse at 86% 18%,rgba(139,92,246,.13),transparent 40%),
+    radial-gradient(ellipse at 58% 92%,rgba(255,59,85,.045),transparent 36%),
+    var(--bg)!important;
+}
+body.light{
+  color:var(--text)!important;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(39,120,255,.075),transparent 38%),
+    radial-gradient(ellipse at 86% 18%,rgba(139,92,246,.065),transparent 40%),
+    var(--bg)!important;
+}
+:is(.nova-header,.nova-sidebar,.nova-search,.nova-search-results,.nova-toast,.nova-modal,.nova-dialog,.nova-card,.platform-card,.workspace-card,.project-card,.community-card,.profile-card,.auth-card,.settings-card,.tool-panel){
+  border-color:var(--line);
+}
+:is(.nova-header,.nova-sidebar,.nova-search,.nova-search-results,.nova-modal,.nova-dialog,.nova-card,.platform-card,.workspace-card,.project-card,.community-card,.profile-card,.auth-card,.settings-card,.tool-panel){
+  background-color:var(--glass);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.07);
+  -webkit-backdrop-filter:blur(22px) saturate(135%);
+  backdrop-filter:blur(22px) saturate(135%);
+}
+:is(.nova-button-bright,.nova-primary,.btn-primary,.button-primary,.header-cta,.primary-button){
+  color:#fff!important;
+  background:linear-gradient(112deg,#246df0 0%,#7650d8 72%,#8b5cf6 100%);
+  border-color:rgba(155,183,255,.35);
+  box-shadow:0 10px 30px rgba(39,120,255,.22),0 0 24px rgba(139,92,246,.13);
+}
+:is(.nova-button-bright,.nova-primary,.btn-primary,.button-primary,.header-cta,.primary-button):hover{
+  box-shadow:0 13px 36px rgba(39,120,255,.3),0 0 28px rgba(139,92,246,.2);
+}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:rgba(39,120,255,.28);color:var(--text)}
+body.light .nova-sidebar{background:rgba(245,248,255,.94)!important}
+body.light :is(.nova-search,.nova-search-results,.nova-toast){background:rgba(255,255,255,.96)!important}
+body.light :is(.nova-side-links a.active,.nova-side-links a:hover){background:rgba(39,120,255,.10)!important}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
