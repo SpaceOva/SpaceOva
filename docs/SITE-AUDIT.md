@@ -19,6 +19,7 @@ This is a staged static-code audit. A green static workflow is not a substitute 
 - [x] Add cache-busting to the shared navigation/preferences module on public pages.
 - [x] Rework profile page text and card colors to use readable theme-specific colors in both Light and Dark modes.
 - [ ] Validate the profile, authentication, dashboard, workspace, community, and messages pages on a real phone and desktop after deployment.
+- [x] Add a final high-specificity Light-theme contrast contract for platform headings, muted copy, form labels, inputs, community controls, and message bubbles after identifying legacy dark text overrides in `css/platform.css`.
 - [ ] Consolidate the repeated CSS overrides. Current sizes: `css/navigation.css` ~132 KB and `css/styles.css` ~40 KB. Static inspection found repeated selectors including `.nova-sidebar` (20 occurrences), `.nova-header` (17), and `.nova-tile` (14). This is a major source of cascade conflicts and makes future changes hard to verify.
 
 ## Priority 1 — Authentication and member data
@@ -58,4 +59,4 @@ Previously observed Supabase advisor findings need a fresh re-check before any d
 
 ## Current repair status
 
-The first repair batch is committed. The static quality workflow passed required-file checks, local HTML reference checks, TypeScript build, JavaScript syntax checks, and technology-lab starter validation. Live Pages deployment and end-to-end Supabase/browser testing remain outstanding.
+The first repair batch and a second platform Light-theme contrast repair are committed. The static quality workflow passed required-file checks, local HTML reference checks, TypeScript build, JavaScript syntax checks, and technology-lab starter validation. The latest Light-theme CSS change still requires its own workflow/deployment confirmation and visual browser testing. End-to-end Supabase/browser testing remains outstanding.
