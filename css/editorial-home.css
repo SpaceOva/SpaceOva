@@ -38,3 +38,40 @@ html{scroll-behavior:smooth}
 .so-home-art img{width:min(78%,430px);height:520px;object-fit:contain;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(108,40,230,.06));border-radius:48% 48% 22px 22px}
 .so-home-signature{font-size:9px;font-weight:500;letter-spacing:.09em;text-transform:none;color:#8793a8}
 @media(max-width:680px){.so-nav-toggle{display:grid}.so-main-nav{display:none;position:absolute;top:calc(100% + 8px);right:0;left:0;flex-direction:column;align-items:stretch;gap:0;padding:8px;border:1px solid #fff;border-radius:15px;background:rgba(255,255,255,.96);box-shadow:0 16px 35px rgba(48,91,151,.16)}.so-main-nav.is-open{display:flex}.so-main-nav a{padding:13px 14px;border-radius:9px}.so-main-nav a:hover{background:#f0edff}.so-home-art img{height:auto;max-height:300px}.so-home-bottom{justify-content:center}.so-home-signature{text-align:center;letter-spacing:.04em}}
+
+
+/* Portfolio audit — accessible structure, responsive sections and overflow safety */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+.so-home-page{min-height:100%;overflow-x:hidden}
+.so-home-frame{min-height:min(710px,calc(100dvh - 138px))}
+.role-subtitle{display:block}
+.so-home-social a{transition:color .25s ease,background .25s ease,transform .25s ease,box-shadow .25s ease}
+.so-home-social a svg{width:18px;height:18px;display:block;fill:currentColor}
+.so-home-social a:focus-visible,.so-main-nav a:focus-visible,.so-home-actions a:focus-visible{outline:3px solid rgba(108,40,230,.42);outline-offset:4px}
+.so-content-section{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:clamp(64px,9vw,112px) 0;scroll-margin-top:30px}
+.so-section-kicker{margin:0 0 14px;color:#7183a4;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.so-content-section h2{margin:0;color:#22252a;font-size:clamp(32px,5vw,54px);line-height:1.12;letter-spacing:-.055em}
+.so-content-section h2 span{color:#6c28e6}
+.so-content-section>p:not(.so-section-kicker){max-width:680px;color:#68707d;font-size:15px;line-height:1.85}
+.so-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.so-project-card{min-width:0;padding:26px;border:1px solid rgba(255,255,255,.9);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(231,239,255,.52));box-shadow:0 14px 38px rgba(48,91,151,.08);backdrop-filter:blur(16px)}
+.so-project-card>span:first-child{color:#8794b3;font-size:10px;font-weight:700;letter-spacing:.12em}
+.so-project-card h3{margin:18px 0 10px;color:#282a35;font-size:22px;letter-spacing:-.035em}
+.so-project-card p{margin:0;color:#68707d;font-size:13px;line-height:1.75}
+.so-project-card .so-project-status{display:inline-flex;margin-top:22px;padding:7px 10px;border-radius:99px;background:rgba(108,40,230,.08);color:#6c28e6;font-size:10px;font-weight:700}
+.so-contact-section{padding-bottom:clamp(70px,10vw,120px)}
+.so-contact-section .so-home-primary{margin-top:16px}
+.so-contact-address a{color:#59677e;text-decoration:none;font-size:13px}
+.so-contact-address a:hover{color:#6c28e6}
+.so-portfolio-footer{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:24px 0 34px;border-top:1px solid rgba(113,131,164,.2);color:#8290a9;text-align:center;font-size:11px;letter-spacing:.04em}
+@media(max-width:900px){.so-home-frame{min-height:min(680px,calc(100dvh - 120px))}.so-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+  .so-home-frame{min-height:0}
+  .so-home-copy{padding-bottom:16px}
+  .so-project-grid{grid-template-columns:1fr;gap:13px}
+  .so-project-card{padding:22px}
+  .so-content-section{width:calc(100% - 42px);padding:64px 0}
+  .so-portfolio-footer{width:calc(100% - 42px);line-height:1.7}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.so-home-social a{transition:none}}
