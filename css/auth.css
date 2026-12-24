@@ -115,4 +115,57 @@ body.light #authForm input::placeholder{color:#718096!important;opacity:1}
 body.light .forgot-button,body.light .auth-status{color:#315f9f!important}
 body.light .google-button{color:#17243a!important;background:#fff!important;border-color:#c5d0df!important}
 body.light .auth-submit{color:#fff!important}
-\n\n/* Apple sign-in — restrained, accessible companion to Google */\n.apple-button{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;padding:0 16px;border:1px solid rgba(177,201,255,.22);border-radius:12px;background:#08090d;color:#fff;font:600 14px inherit;cursor:pointer;transition:transform .2s ease,border-color .2s ease,opacity .2s ease}\n.apple-button svg{width:17px;height:20px;flex:0 0 auto}\n.apple-button:hover{transform:translateY(-1px);border-color:rgba(177,201,255,.55)}\n.apple-button:disabled{opacity:.6;cursor:wait}\nbody.light .apple-button{background:#111318;color:#fff;border-color:#111318}\n@media(prefers-reduced-motion:reduce){.apple-button{transition:none}}\n
+
+
+/* SpaceOva sign-in — inspired by the supplied Orbis split-panel reference */
+body.so-auth-page{min-height:100vh;background:radial-gradient(circle at 18% 18%,#2468e6 0%,#1654c8 38%,#1043a8 100%)!important;color:#182230!important;display:grid;place-items:center;padding:24px;overflow-x:hidden}
+.so-auth-shell{width:min(100%,1120px);margin:auto}
+.so-auth-card{min-height:640px;display:grid;grid-template-columns:47% 53%;position:relative;overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 30px 80px rgba(7,29,73,.34)}
+.so-auth-welcome{position:relative;isolation:isolate;overflow:hidden;padding:44px 48px;color:#fff;background:linear-gradient(155deg,#2367e5,#144ec0 60%,#1042a8);border-radius:0 48% 48% 0 / 0 52% 52% 0}
+.so-auth-brand{position:relative;z-index:3;display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:19px;font-weight:750;letter-spacing:-.4px}
+.so-auth-brand>span:last-child>span{color:#dceaff}
+.so-auth-brand-mark{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#9ec2ff 55%,#4d88f7);color:#1649a9;font-size:15px;font-weight:800;box-shadow:0 4px 12px #061b4c55}
+.so-auth-welcome-copy{position:relative;z-index:3;margin-top:100px;max-width:370px}
+.so-auth-eyebrow{margin:0 0 15px;color:#c4dcff;font-size:10px;font-weight:700;letter-spacing:2px}
+.so-auth-welcome-copy h1{margin:0 0 16px;color:#fff;font-size:clamp(34px,4vw,47px);font-weight:800;line-height:1.08;letter-spacing:.015em}
+.so-auth-welcome-copy h1 span{color:#dceaff}
+.so-auth-welcome-copy h2{margin:0 0 16px;color:#d6e5ff;font-size:11px;letter-spacing:1.1px;line-height:1.5}
+.so-auth-welcome-copy>p:last-child{max-width:305px;color:#c4d9ff;font-size:13px;line-height:1.7}
+.so-auth-welcome-foot{position:absolute;z-index:3;left:48px;bottom:28px;color:#d6e5ff99;font-size:9px;font-weight:700;letter-spacing:1.8px}
+.so-auth-sphere{position:absolute;z-index:2;border-radius:50%;background:radial-gradient(circle at 32% 28%,#8dbaff 0%,#397be5 48%,#0e388c 88%,#092868 100%);box-shadow:inset -12px -12px 28px #061842a6,inset 8px 8px 20px #91beff73,0 25px 45px #081c4a73;pointer-events:none}
+.so-auth-sphere:before,.so-auth-sphere:after{content:"";position:absolute;inset:-15%;border:1px solid #ffffff2c;border-radius:50%}
+.so-auth-sphere:before{transform:rotate(-28deg) scaleX(.45)}.so-auth-sphere:after{transform:rotate(35deg) scaleY(.42)}
+.so-auth-sphere-mid{width:190px;height:190px;right:14px;bottom:66px}
+.so-auth-sphere-large{width:245px;height:245px;left:-82px;bottom:-108px}
+.so-auth-sphere-small{width:78px;height:78px;right:-28px;bottom:-25px}
+.so-auth-form-side{display:flex;align-items:center;justify-content:center;padding:52px 60px;background:#fff;min-width:0}
+.so-auth-form-side .auth-panel{width:100%;max-width:390px;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;color:#182230!important}
+.so-auth-form-side .form-header h2{margin:0 0 8px;color:#182230;font-size:32px;font-weight:750;letter-spacing:-.7px}
+.so-auth-form-side .form-header p:not(.so-auth-form-kicker){margin:0 0 25px;color:#6b778c;font-size:13px}
+.so-auth-form-kicker{margin:0 0 8px;color:#1b59d1;font-size:9px;font-weight:800;letter-spacing:1.8px}
+.so-auth-form-side .auth-tabs{margin-bottom:16px;background:#f2f5fa;border-color:#e5eaf2}
+.so-auth-form-side .auth-tabs button{color:#68758a}
+.so-auth-form-side .auth-tabs button.active{background:#fff;color:#1b59d1;box-shadow:0 2px 8px #15294b12}
+.so-auth-form-side .google-button,.so-auth-form-side .github-button{width:100%;min-height:46px;margin:0 0 10px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #e0e6ef;border-radius:10px;background:#fff;color:#202b3b;font-size:13px;font-weight:650}
+.so-auth-form-side .google-button svg,.so-auth-form-side .github-button svg{width:18px;height:18px}
+.so-auth-form-side .github-button:hover,.so-auth-form-side .google-button:hover{border-color:#9bb7e9;background:#f8faff}
+.so-auth-form-side .auth-divider{margin:12px 0 18px;color:#8c98ad;font-size:11px}
+.so-auth-form-side #authForm{display:grid;gap:14px}
+.so-auth-form-side .so-auth-field{margin:0}
+.so-auth-form-side .so-uiverse-inputForm{height:59px;padding:0 14px;border:1px solid #e3e8f0;border-radius:10px;background:#f4f6fa;box-shadow:none!important}
+.so-auth-form-side .so-uiverse-inputForm:focus-within{border-color:#1b59d1;background:#fff;box-shadow:0 0 0 4px #1b59d11a!important}
+.so-auth-form-side .so-uiverse-inputForm input{padding:17px 0 5px;color:#182230;font-size:14px}
+.so-auth-form-side .so-uiverse-input label{top:22px;left:43px;color:#6b778c;font-size:13px}
+.so-auth-form-side .so-uiverse-input label span{color:#6b778c;font-size:13px}
+.so-auth-form-side .so-uiverse-input input:focus+label span,.so-auth-form-side .so-uiverse-input input:valid+label span{color:#1b59d1;transform:translateY(-21px)}
+.so-auth-field-icon{flex:0 0 18px;color:#8290a5;font-size:17px;text-align:center}
+.so-auth-show{position:relative;z-index:2;padding:5px 2px;border:0;background:transparent;color:#4a5b76;font-size:10px;font-weight:800;cursor:pointer}
+.so-auth-form-side .auth-submit{min-height:50px;margin-top:4px;border:0;border-radius:10px;background:#1b59d1!important;color:#fff!important;box-shadow:0 8px 20px #1b59d140!important;font-size:14px}
+.so-auth-form-side .auth-submit:hover{background:#1548ad!important}
+.so-auth-form-side .forgot-button{margin:14px auto 0;color:#1b59d1;font-size:12px}
+.so-auth-form-side .auth-status{color:#1b59d1;font-size:12px}
+.so-auth-form-side .auth-legal{color:#98a2b3;font-size:10px}
+.so-auth-page .site-header{display:none}
+@media(max-width:920px){body.so-auth-page{padding:18px}.so-auth-card{max-width:540px;margin:auto;grid-template-columns:1fr;min-height:0}.so-auth-welcome{min-height:250px;padding:30px 32px 44px;border-radius:0 0 45% 0 / 0 0 28% 0}.so-auth-welcome-copy{margin-top:34px;max-width:340px}.so-auth-welcome-copy h1{font-size:32px}.so-auth-welcome-copy h2{font-size:9px}.so-auth-welcome-copy>p:last-child{max-width:270px;font-size:12px}.so-auth-welcome-foot{display:none}.so-auth-sphere-mid{width:125px;height:125px;right:22px;bottom:-35px}.so-auth-sphere-large{display:none}.so-auth-sphere-small{width:60px;height:60px}.so-auth-form-side{padding:34px 30px 38px}}
+@media(max-width:480px){body.so-auth-page{padding:10px}.so-auth-card{border-radius:16px}.so-auth-welcome{min-height:215px;padding:24px 24px 38px}.so-auth-welcome-copy{margin-top:25px}.so-auth-welcome-copy h1{font-size:28px}.so-auth-welcome-copy>p:last-child{max-width:225px;font-size:11px}.so-auth-sphere-mid{width:100px;height:100px;right:12px;bottom:-30px}.so-auth-form-side{padding:28px 22px}.so-auth-form-side .form-header h2{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.so-auth-sphere{animation:none!important}}
