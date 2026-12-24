@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#e7efff">
   <meta name="description" content="Welcome to Aban Ahmed’s digital space. Full-Stack Developer building thoughtful digital experiences, exploring ideas and creating useful products.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Space Ova | Aban Ahmed — Full-Stack Developer">
+  <meta property="og:title" content="SpaceOva | Aban Ahmed — Full-Stack Developer">
   <meta property="og:description" content="Explore Aban Ahmed’s digital space — thoughtful digital experiences, ideas and useful products.">
   <meta property="og:url" content="https://spaceova.github.io/SpaceOva/">
   <meta property="og:image" content="https://spaceova.github.io/SpaceOva/assets/spaceova-hero.jpg">
   <link rel="icon" type="image/svg+xml" href="./assets/spaceova-mark.svg">
-  <title>Space Ova | Aban Ahmed</title>
+  <title>SpaceOva | Aban Ahmed</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
 </head>
 <body class="so-home-page" id="top">
   <header class="site-header so-portfolio-nav">
-    <a class="so-nav-brand" href="#home">Space <span>Ova</span></a>
+    <a class="so-nav-brand" href="#home" aria-label="SpaceOva home">SpaceOva</a>
     <button class="so-nav-toggle" type="button" aria-expanded="false" aria-controls="soMainNav" aria-label="Open navigation">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -69,6 +69,7 @@
       <p class="so-section-kicker">A LITTLE ABOUT ME</p>
       <h2 id="aboutTitle">Curiosity into creation<span>.</span></h2>
       <p>I'm Aban Ahmed, a Full-Stack Developer and the creator of SpaceOva. I started exploring programming at the age of 10, and I enjoy learning how ideas become useful digital experiences.</p>
+      <div class="so-tech-stack" aria-label="Technologies"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>Git</span></div>
     </section>
 
     <section class="so-content-section" id="projects" aria-labelledby="projectsTitle">
@@ -76,7 +77,7 @@
       <h2 id="projectsTitle">Things I'm building<span>.</span></h2>
       <div class="so-project-grid">
         <article class="so-project-card"><span>01 / PLATFORM</span><h3>SpaceOva</h3><p>A growing digital platform bringing personal workspaces, creative tools, and community into one place.</p><span class="so-project-status">In development</span></article>
-        <article class="so-project-card"><span>02 / PORTFOLIO</span><h3>Personal Portfolio</h3><p>This portfolio: a home for my work, ideas, and ongoing journey as a Full-Stack Developer.</p><span class="so-project-status">Live</span></article>
+        <article class="so-project-card"><span>02 / PORTFOLIO</span><h3>Personal Portfolio</h3><p>This portfolio: a home for my work, ideas, and ongoing journey as a Full-Stack Developer.</p><span class="so-project-status">Live</span><div class="so-project-links"><a href="https://github.com/SpaceOva/SpaceOva" target="_blank" rel="noopener noreferrer">View Code ↗</a><a href="https://spaceova.github.io/SpaceOva/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a></div></article>
         <article class="so-project-card"><span>03 / NEXT UP</span><h3>More experiments</h3><p>New ideas and small experiments will appear here as they become ready to share.</p><span class="so-project-status">Coming soon</span></article>
       </div>
     </section>
@@ -86,31 +87,68 @@
       <h2 id="contactTitle">Have an idea in mind<span>?</span></h2>
       <p>For questions, collaborations, or opportunities, send me an email and let's start a conversation.</p>
       <a class="so-home-primary" href="mailto:Eng.aban.a.m@gmail.com">Email me <span aria-hidden="true">↗</span></a>
-      <p class="so-contact-address"><a href="mailto:Eng.aban.a.m@gmail.com">Eng.aban.a.m@gmail.com</a></p>
+      <div class="so-contact-address"><a href="mailto:Eng.aban.a.m@gmail.com">Eng.aban.a.m@gmail.com</a><button class="so-copy-email" type="button" data-copy-email="Eng.aban.a.m@gmail.com" aria-label="Copy email address">Copy Email</button><span class="so-copy-feedback" role="status" aria-live="polite"></span></div>
     </section>
   </main>
 
-  <footer class="so-portfolio-footer">© 2026 Space Ova — Aban Ahmed. All rights reserved.</footer>
+  <footer class="so-portfolio-footer">© 2026 SpaceOva — Aban Ahmed. All rights reserved.</footer>
 
   <script type="module" src="./js/navigation.js?v=20261224-aban-home"></script>
   <script>
     (() => {
       const button = document.querySelector(".so-nav-toggle");
       const nav = document.querySelector("#soMainNav");
-      if (!button || !nav) return;
-      button.addEventListener("click", () => {
-        const isOpen = button.getAttribute("aria-expanded") === "true";
-        button.setAttribute("aria-expanded", String(!isOpen));
-        button.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-        nav.classList.toggle("is-open", !isOpen);
+      if (button && nav) {
+        button.addEventListener("click", () => {
+          const open = button.getAttribute("aria-expanded") === "true";
+          button.setAttribute("aria-expanded", String(!open));
+          button.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
+          nav.classList.toggle("is-open", !open);
+        });
+        nav.addEventListener("click", event => {
+          if (!event.target.closest("a")) return;
+          button.setAttribute("aria-expanded", "false");
+          button.setAttribute("aria-label", "Open navigation");
+          nav.classList.remove("is-open");
+        });
+      }
+      const copyButton = document.querySelector(".so-copy-email");
+      const feedback = document.querySelector(".so-copy-feedback");
+      if (copyButton && feedback) copyButton.addEventListener("click", async () => {
+        const email = copyButton.dataset.copyEmail;
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(email);
+          else {
+            const field = document.createElement("textarea"); field.value = email; field.setAttribute("readonly", "");
+            field.style.position = "absolute"; field.style.left = "-9999px"; document.body.appendChild(field); field.select();
+            const copied = document.execCommand("copy"); field.remove(); if (!copied) throw new Error("Copy failed");
+          }
+          feedback.textContent = "Copied!";
+        } catch { feedback.textContent = "Copy unavailable"; }
+        window.setTimeout(() => { feedback.textContent = ""; }, 1800);
       });
-      nav.addEventListener("click", (event) => {
-        if (!event.target.closest("a")) return;
-        button.setAttribute("aria-expanded", "false");
-        button.setAttribute("aria-label", "Open navigation");
-        nav.classList.remove("is-open");
-      });
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reveal = document.querySelectorAll(".so-home-frame, .so-content-section, .so-portfolio-footer");
+      if (!reduced && "IntersectionObserver" in window) {
+        reveal.forEach(el => el.classList.add("so-reveal"));
+        const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+        }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        reveal.forEach(el => observer.observe(el));
+      }
+      const links = [...document.querySelectorAll(".so-main-nav a[href^=\"#\"]")];
+      const targets = links.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && links.length && targets.length) {
+        const activeObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          links.forEach(link => {
+            if (link.getAttribute("href") === "#" + entry.target.id) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+        }), { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+        targets.forEach(target => activeObserver.observe(target));
+      }
     })();
-  </script>
+  </script>>
 </body>
 </html>
