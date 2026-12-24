@@ -5,7 +5,7 @@
 - Public waitlist inserts are revoked from `anon` and `authenticated`.
 - Waitlist writes now go through the `waitlist-submit` Supabase Edge Function.
 - The function enforces the SpaceOva origin, validates input, applies an IP-based 5 requests / 15 minutes limit using an HMAC IP hash, and keeps rate-limit rows private.
-- Turnstile server verification is supported and becomes mandatory as soon as `TURNSTILE_SECRET_KEY` is configured.
+- A managed Turnstile widget has been created for `spaceova.github.io`, and its public site key is configured in the form. Server verification fails closed until `TURNSTILE_SECRET_KEY` is added to Supabase Edge Function secrets.
 - The browser loads Supabase only when the waitlist is submitted.
 - The email is assembled only on user interaction. This is obfuscation, not encryption.
 - Native `<dialog>` handles Escape and focus containment; focus returns to the opening button.
@@ -13,17 +13,17 @@
 
 ## Required one-time Turnstile configuration
 
-1. Create a Turnstile widget for hostname `spaceova.github.io` in Cloudflare.
-2. Copy its **site key** (public) and **secret key** (private).
+1. The Turnstile widget for hostname `spaceova.github.io` already exists. Its public site key is configured in `index.html`.
+2. In Cloudflare, open Turnstile → SpaceOva Waitlist and copy the **secret key** (private). Never put it in GitHub or frontend code.
 3. In Supabase Dashboard → Project Settings → Edge Functions → Secrets, add:
    - `TURNSTILE_SECRET_KEY` = the private Turnstile secret
    - `TURNSTILE_EXPECTED_HOSTNAME` = `spaceova.github.io`
    - `SITE_ORIGIN` = `https://spaceova.github.io`
    - Optional: `RATE_LIMIT_HMAC_SECRET` = a random secret of at least 32 bytes
-4. In `index.html`, set `data-turnstile-sitekey` on `#so-waitlist-form` to the public site key.
-5. Redeploy is not required for Edge Function secrets; they are available to the function runtime. Reload the site after the public key change.
+4. `SITE_ORIGIN` and `TURNSTILE_EXPECTED_HOSTNAME` should match the values shown above. Add `RATE_LIMIT_HMAC_SECRET` as a random secret of at least 32 bytes if you want an independent HMAC key.
+5. Save the secrets. Supabase Edge Functions will receive them at runtime. Reload the site and complete one real test registration with an address you control.
 
-Until the secret and public key are configured, the function still enforces server-side rate limiting and validation, but Turnstile challenge verification is not active. Do not advertise this as full CAPTCHA protection until both keys are configured.
+Until `TURNSTILE_SECRET_KEY` is configured, the function rejects all non-honeypot waitlist submissions (fail-closed). Rate limiting and input validation remain active. The widget is already configured on the frontend.
 
 ## Privacy-friendly analytics (GoatCounter)
 
