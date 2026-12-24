@@ -254,3 +254,29 @@
     display: none !important;
   }
 }
+
+
+/* Keyboard-first navigation and a clear skip target */
+.so-skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 3000;
+  transform: translateY(-160%);
+  padding: 12px 16px;
+  border: 1px solid rgba(145,122,255,.45);
+  border-radius: 12px;
+  background: #101a30;
+  color: #f5f7ff;
+  font: 600 13px/1.2 "Inter", sans-serif;
+  box-shadow: 0 12px 32px rgba(0,0,0,.32);
+}
+.so-skip-link:focus {
+  transform: translateY(0);
+}
+#main-content {
+  scroll-margin-top: 24px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .so-skip-link { transition: none !important; }
+}
