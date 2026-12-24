@@ -6,6 +6,8 @@ const status = $("authStatus");
 const signInTab = $("signInTab");
 const signUpTab = $("signUpTab");
 const googleButton = $("googleSignIn");
+const githubButton = $("githubSignIn");
+const togglePassword = $("togglePassword");
 const appleButton = $("appleSignIn");
 const redirectTo = new URL("./auth.html", location.href).href;
 const recoveryRedirectTo = new URL("./auth.html?mode=recovery", location.href).href;
@@ -191,4 +193,30 @@ setMode("signin");
 handleCallbackAndSession().catch((error) => {
   processingCallback = false;
   message(error.message || "We couldn't complete sign-in. Please try again.", true);
+});
+
+
+const githubButton = $("githubSignIn");
+githubButton?.addEventListener("click", async () => {
+  githubButton.disabled = true;
+  message("Connecting to GitHub…");
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "github",
+      options: { redirectTo, scopes: "read:user user:email" }
+    });
+    if (error) throw error;
+  } catch (error) {
+    message(error.message || "GitHub sign-in could not be started. Check that GitHub is enabled in Supabase Auth.", true);
+    githubButton.disabled = false;
+  }
+});
+
+const togglePassword = $("togglePassword");
+togglePassword?.addEventListener("click", () => {
+  const field = $("authPassword");
+  const reveal = field.type === "password";
+  field.type = reveal ? "text" : "password";
+  togglePassword.textContent = reveal ? "Hide" : "Show";
+  togglePassword.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
 });
