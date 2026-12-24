@@ -19,7 +19,12 @@
 }
 .so-home-page::before{
   content:"";position:fixed;inset:-12%;z-index:0;pointer-events:none;
-  background:radial-gradient(ellipse at 18% 20%,rgba(83,155,255,.12),transparent 35%),radial-gradient(ellipse at 78% 28%,rgba(139,112,255,.12),transparent 38%);
+  background:
+    radial-gradient(1px 1px at 14% 24%,rgba(255,255,255,.52) 50%,transparent 100%),
+    radial-gradient(1px 1px at 78% 17%,rgba(130,180,255,.55) 50%,transparent 100%),
+    radial-gradient(2px 2px at 89% 73%,rgba(180,155,255,.4) 50%,transparent 100%),
+    radial-gradient(ellipse at 18% 20%,rgba(83,155,255,.12),transparent 35%),
+    radial-gradient(ellipse at 78% 28%,rgba(139,112,255,.12),transparent 38%);
   filter:blur(34px);animation:so-ambient-drift 34s ease-in-out infinite alternate;
 }
 @keyframes so-ambient-drift{to{transform:translate3d(1.2%,-.8%,0) scale(1.04)}}
