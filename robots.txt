@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spaceova.github.io/SpaceOva/sitemap.xml
