@@ -3,6 +3,7 @@ import { initPreferences } from "./preferences.js?v=20261223-preserve-theme";
 if(!document.querySelector("#spaceova-design-system")){const l=document.createElement("link");l.id="spaceova-design-system";l.rel="stylesheet";l.href="./css/design-system.css?v=20261223-rebuild1";document.head.append(l)}
 
 const current = location.pathname.split("/").pop() || "index.html";
+const isPortfolio = current === "index.html" && document.body.classList.contains("so-home-page");
 const primaryItems = [
   ["index.html","Home","⌂"],
   ["workspace.html","Workspace","▣"],
@@ -22,7 +23,7 @@ const secondaryItems = [
 const items = [...primaryItems, ...secondaryItems];
 const secondaryIsActive = secondaryItems.some(([url]) => current === url);
 const header = document.querySelector(".site-header");
-if (header) {
+if (header && !isPortfolio) {
   const label = (en) => en;
   header.className = "site-header nova-header";
   header.innerHTML = `
@@ -106,6 +107,39 @@ if (header) {
   search.addEventListener("keydown",e=>{if(e.key==="Enter"){const first=results.querySelector("a");if(first)location.href=first.href;else if(search.value.trim())location.href="./about.html"}});
   document.addEventListener("click",e=>{if(!e.target.closest(".nova-side-search"))results.classList.remove("visible")});
   initPreferences({ supabase, themeToggle: document.querySelector("#themeToggle"), languageSelect: document.querySelector("#spaceovaLanguage") });
+}
+
+
+
+if (isPortfolio) {
+  const menu = document.querySelector(".so-nav-toggle");
+  const drawer = document.createElement("div");
+  drawer.className = "so-portfolio-drawer-backdrop";
+  drawer.id = "soPortfolioDrawer";
+  drawer.innerHTML = `
+    <aside class="so-portfolio-drawer" aria-label="Portfolio navigation">
+      <div class="so-portfolio-drawer-head">
+        <a class="so-portfolio-drawer-brand" href="#home">SPACEOVA</a>
+        <button class="so-portfolio-drawer-close" type="button" aria-label="Close menu">×</button>
+      </div>
+      <nav aria-label="Portfolio sections">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </nav>
+    </aside>`;
+  document.body.append(drawer);
+  const close = drawer.querySelector(".so-portfolio-drawer-close");
+  const setOpen = open => {
+    drawer.classList.toggle("is-open", open);
+    menu?.setAttribute("aria-expanded", String(open));
+    menu?.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    document.body.classList.toggle("so-portfolio-menu-open", open);
+  };
+  menu?.addEventListener("click", () => setOpen(!drawer.classList.contains("is-open")));
+  close.addEventListener("click", () => setOpen(false));
+  drawer.addEventListener("click", event => {
+    if (event.target === drawer || event.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") setOpen(false); });
 }
 
 
@@ -250,8 +284,8 @@ if (soCreatorLike) {
 }
 
 
-/* Consistent 2027 footer across public pages. */
-(()=>{
+/* Shared platform footer; the portfolio owns its single dedicated footer. */
+if (!isPortfolio) (()=>{
  const main=document.querySelector("main");
  let footer=document.querySelector("footer.site-footer");
  if(!footer){footer=document.createElement("footer");footer.className="site-footer so-global-footer";if(main)main.insertAdjacentElement("afterend",footer);else document.body.append(footer);}
