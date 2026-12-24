@@ -237,8 +237,8 @@
         <button class="so-copy-email" type="button" data-copy-email>Copy Email</button>
         <button class="so-reveal-email" type="button" data-reveal-email>Reveal email address</button>
       </div>
-      <p class="so-email-output" id="so-email-output" aria-live="polite"></p>
-      <div class="so-contact-socials">
+      <p class="so-email-output" id="so-email-output" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="so-contact-socials" aria-label="Social profiles">
         <a href="https://github.com/SpaceOva" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://t.me/AXBXAXN" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
         <a href="https://www.behance.net/abanxx" target="_blank" rel="noopener noreferrer">Behance ↗</a>
@@ -252,21 +252,22 @@
 
   <footer class="so-portfolio-footer">© 2026 SpaceOva — Aban Ahmed. All rights reserved.</footer>
 
-  <dialog class="so-waitlist-modal" id="so-waitlist-modal" aria-labelledby="so-waitlist-title">
+  <dialog class="so-waitlist-modal" id="so-waitlist-modal" aria-labelledby="so-waitlist-title" aria-describedby="so-waitlist-description">
     <div class="so-modal-content">
       <button class="so-modal-close" type="button" data-close-waitlist aria-label="Close dialog">×</button>
       <span class="so-section-kicker">BE PART OF THE JOURNEY</span>
       <h2 id="so-waitlist-title">Something new is taking shape.</h2>
-      <p>Join the SpaceOva waitlist and be among the first to hear about the launch.</p>
-      <form id="so-waitlist-form">
+      <p id="so-waitlist-description">Join the SpaceOva waitlist and be among the first to hear about the launch.</p>
+      <form id="so-waitlist-form" data-turnstile-sitekey="">
         <label for="so-waitlist-name">Your name</label>
-        <input id="so-waitlist-name" name="name" type="text" maxlength="80" autocomplete="name" required placeholder="Enter your name">
+        <input id="so-waitlist-name" name="name" type="text" maxlength="80" autocomplete="name" required autofocus placeholder="Enter your name">
         <label for="so-waitlist-email">Email address</label>
         <input id="so-waitlist-email" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com">
         <div class="so-honeypot" aria-hidden="true">
           <label for="so-waitlist-website">Leave this field empty</label>
           <input id="so-waitlist-website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
+        <div id="so-turnstile-widget" class="so-turnstile-widget" aria-label="Security verification"></div>
         <label class="so-consent"><input type="checkbox" name="consent" required><span>I agree to receive SpaceOva launch updates. My email will only be used for platform updates.</span></label>
         <button class="so-waitlist-submit" id="so-waitlist-submit" type="submit">Join the Waitlist</button>
         <p class="so-form-message" id="so-waitlist-message" role="status" aria-live="polite"></p>
