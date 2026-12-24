@@ -196,7 +196,6 @@ handleCallbackAndSession().catch((error) => {
 });
 
 
-const githubButton = $("githubSignIn");
 githubButton?.addEventListener("click", async () => {
   githubButton.disabled = true;
   message("Connecting to GitHub…");
@@ -212,7 +211,6 @@ githubButton?.addEventListener("click", async () => {
   }
 });
 
-const togglePassword = $("togglePassword");
 togglePassword?.addEventListener("click", () => {
   const field = $("authPassword");
   const reveal = field.type === "password";
