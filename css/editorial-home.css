@@ -75,3 +75,23 @@ html{scroll-behavior:smooth;scroll-padding-top:28px}
   .so-portfolio-footer{width:calc(100% - 42px);line-height:1.7}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.so-home-social a{transition:none}}
+
+/* Final portfolio polish */
+.so-nav-brand{white-space:nowrap}
+.so-tech-stack{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.so-tech-stack span{padding:8px 12px;border:1px solid rgba(108,40,230,.13);border-radius:999px;background:rgba(255,255,255,.58);color:#59677e;font-size:11px;font-weight:600;box-shadow:0 4px 12px rgba(48,91,151,.04)}
+.so-project-card{position:relative;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.so-project-card:hover{transform:translateY(-6px);border-color:rgba(108,40,230,.35);box-shadow:0 20px 48px rgba(83,65,160,.14),0 0 0 1px rgba(108,40,230,.06)}
+.so-project-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+.so-project-links a{color:#6c28e6;font-size:12px;font-weight:700;text-decoration:none;transition:color .2s ease,transform .2s ease}
+.so-project-links a:hover{color:#4d18b5;transform:translateY(-2px)}
+.so-contact-address{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px}
+.so-contact-address a{color:#59677e;text-decoration:none;font-size:13px}
+.so-copy-email{padding:7px 11px;border:1px solid rgba(108,40,230,.18);border-radius:999px;background:rgba(255,255,255,.6);color:#6c28e6;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.so-copy-feedback{min-width:52px;color:#6c28e6;font-size:11px;font-weight:700}
+.so-main-nav a[aria-current="location"]{color:#6c28e6}
+.so-main-nav a[aria-current="location"]:after{content:"";display:block;height:2px;margin-top:5px;border-radius:2px;background:linear-gradient(90deg,#3484d8,#8565e5)}
+.so-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.so-reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:680px){.so-tech-stack{gap:7px}.so-tech-stack span{padding:7px 10px;font-size:10px}.so-project-card:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.so-project-card,.so-project-links a,.so-reveal{transition:none}.so-project-card:hover,.so-project-links a:hover{transform:none}.so-reveal{opacity:1;transform:none}}
