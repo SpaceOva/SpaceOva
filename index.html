@@ -61,7 +61,37 @@
 
       <div class="so-home-art" aria-label="SpaceOva visual identity">
         <div class="so-home-art-glow"></div><div class="so-home-circle"></div>
-        <img src="./assets/spaceova-orbit-portrait.png" alt="SpaceOva orbital artwork" width="480" height="520" decoding="async" fetchpriority="high">
+        <svg class="so-avatar-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340" role="img" aria-labelledby="avatarTitle avatarDesc" width="340" height="340">
+          <title id="avatarTitle">Aban Ahmed — SpaceOva avatar</title>
+          <desc id="avatarDesc">A stylized character wearing a white cap and charcoal shirt, surrounded by orbital rings.</desc>
+          <defs>
+            <linearGradient id="avatarDisc" x1="38" y1="25" x2="300" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#9b83ff"/><stop offset=".52" stop-color="#673be0"/><stop offset="1" stop-color="#342078"/></linearGradient>
+            <linearGradient id="avatarOrbit" x1="22" y1="70" x2="315" y2="282" gradientUnits="userSpaceOnUse"><stop stop-color="#9ccaff"/><stop offset=".55" stop-color="#9478ff"/><stop offset="1" stop-color="#d5c8ff"/></linearGradient>
+            <linearGradient id="avatarShirt" x1="112" y1="210" x2="234" y2="335" gradientUnits="userSpaceOnUse"><stop stop-color="#303849"/><stop offset="1" stop-color="#111827"/></linearGradient>
+            <linearGradient id="avatarSkin" x1="130" y1="119" x2="214" y2="219" gradientUnits="userSpaceOnUse"><stop stop-color="#f2c6a5"/><stop offset="1" stop-color="#d99d7d"/></linearGradient>
+            <filter id="avatarShadow" x="55" y="45" width="230" height="290" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="10"/></filter>
+          </defs>
+          <ellipse cx="170" cy="310" rx="91" ry="13" fill="#30216f" opacity=".18" filter="url(#avatarShadow)"/>
+          <circle cx="170" cy="170" r="133" fill="url(#avatarDisc)" opacity=".96"/>
+          <circle cx="170" cy="170" r="142" fill="none" stroke="url(#avatarOrbit)" stroke-width="1.5" opacity=".8"/>
+          <ellipse cx="170" cy="170" rx="157" ry="62" fill="none" stroke="url(#avatarOrbit)" stroke-width="2" opacity=".9" transform="rotate(-24 170 170)"/>
+          <ellipse cx="170" cy="170" rx="151" ry="54" fill="none" stroke="#d9d0ff" stroke-width="1" opacity=".42" transform="rotate(52 170 170)"/>
+          <circle cx="25" cy="105" r="5" fill="#d8eaff"/><circle cx="302" cy="235" r="4" fill="#c7b8ff"/><circle cx="267" cy="47" r="3" fill="#fff" opacity=".9"/>
+          <path d="M91 340c4-55 30-92 79-101 49 9 75 46 79 101H91Z" fill="url(#avatarShirt)"/>
+          <path d="M145 220h50l13 31-38 28-38-28 13-31Z" fill="#c88d70"/>
+          <path d="M126 153c0-42 18-69 45-69s45 27 45 69v28c0 35-20 58-45 58s-45-23-45-58v-28Z" fill="url(#avatarSkin)"/>
+          <path d="M127 160c-5-39 12-76 47-76 31 0 50 28 46 72-9-3-18-12-23-24-17 15-40 22-70 21Z" fill="#202638"/>
+          <path d="M117 115c5-36 26-56 57-56 29 0 50 18 55 52-31 12-78 14-112 4Z" fill="#f7f9ff" stroke="#d8e1f2" stroke-width="3"/>
+          <path d="M108 113c30 9 83 9 129-3 3 7 2 14-3 19-37 14-91 15-125 3-5-5-5-12-1-19Z" fill="#e9eef9" stroke="#c9d5e9" stroke-width="2"/>
+          <path d="M143 167c5-4 11-4 16 0M183 167c5-4 11-4 16 0" fill="none" stroke="#46312f" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M169 175l-4 17 9 2" fill="none" stroke="#bd8068" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M155 204c9 7 21 7 30 0" fill="none" stroke="#8f4f4a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M133 238c12 11 24 17 37 17s26-6 37-17l22 17 20 85H91l20-85 22-17Z" fill="url(#avatarShirt)"/>
+          <path d="m146 245 24 18 24-18-8 42h-32l-8-42Z" fill="#f4f6fc" opacity=".94"/>
+          <path d="M162 263h16l7 57h-30l7-57Z" fill="#273247"/>
+          <path d="M111 269c-8 17-13 35-16 53M229 269c8 17 13 35 16 53" fill="none" stroke="#4d5a70" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+          <path d="M150 112c16 5 39 4 57-2" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        </svg>
       </div>
     </section>
 
