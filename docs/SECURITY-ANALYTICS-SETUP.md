@@ -19,9 +19,8 @@
    - `TURNSTILE_SECRET_KEY` = the private Turnstile secret
    - `TURNSTILE_EXPECTED_HOSTNAME` = `spaceova.github.io`
    - `SITE_ORIGIN` = `https://spaceova.github.io`
-   - Optional: `RATE_LIMIT_HMAC_SECRET` = a random secret of at least 32 bytes
-4. `SITE_ORIGIN` and `TURNSTILE_EXPECTED_HOSTNAME` should match the values shown above. Add `RATE_LIMIT_HMAC_SECRET` as a random secret of at least 32 bytes if you want an independent HMAC key.
-5. Save the secrets. Supabase Edge Functions will receive them at runtime. Reload the site and complete one real test registration with an address you control.
+   - `RATE_LIMIT_HMAC_SECRET` = a random secret of at least 32 bytes (recommended)
+4. Save the secrets. Supabase Edge Functions will receive them at runtime. Reload the site and complete one real test registration with an address you control.
 
 Until `TURNSTILE_SECRET_KEY` is configured, the function rejects all non-honeypot waitlist submissions (fail-closed). Rate limiting and input validation remain active. The widget is already configured on the frontend.
 
