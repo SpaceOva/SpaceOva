@@ -206,3 +206,46 @@
   .so-home-page *, .so-home-page *::before,.so-home-page *::after{scroll-behavior:auto!important;transition:none!important}
   .so-project-card:hover,.so-home-primary:hover,.so-waitlist-trigger:hover{transform:none}
 }
+
+
+/* Accessibility and subtle SpaceOva pointer lighting */
+.so-home-page {
+  --spot-x: 50%;
+  --spot-y: 50%;
+}
+
+.so-home-page :where(a, button, input, textarea, select):focus-visible {
+  outline: 3px solid #a995ff;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 5px rgba(139,112,255,.16);
+}
+
+.so-home-page :where(button, a, input[type="checkbox"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.so-turnstile-widget:empty {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .so-home-page::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      340px circle at var(--spot-x) var(--spot-y),
+      rgba(98,168,255,.075),
+      transparent 72%
+    );
+    contain: strict;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .so-home-page::after {
+    display: none !important;
+  }
+}
