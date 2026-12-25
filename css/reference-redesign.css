@@ -101,3 +101,16 @@ body.so-home-page .so-project-grid-single .so-project-preview { max-height:360px
   body.so-home-page .so-project-grid-single .so-project-card { max-width:none; }
   body.so-home-page .so-project-grid-single .so-project-preview { aspect-ratio:16/9; }
 }
+
+/* Keep header controls legible in the light canvas while preserving the reference's dark glass bar. */
+body.so-home-page.light .site-header.so-portfolio-nav {
+  background:rgba(33,42,61,.76)!important;
+  border-color:rgba(255,255,255,.2)!important;
+}
+body.so-home-page.light .so-glass-control,
+body.so-home-page.light .so-login-link {
+  color:#fff!important;
+  border-color:rgba(255,255,255,.26)!important;
+  background:rgba(255,255,255,.12)!important;
+}
+body.so-home-page .so-project-grid-single>.so-project-card { grid-column:1!important; }
