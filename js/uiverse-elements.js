@@ -12,3 +12,28 @@ feedbackForm?.addEventListener("submit", (event) => {
   feedbackStatus.textContent = "Your email app will open so you can send the feedback.";
   window.location.href = "mailto:" + String.fromCharCode(69,110,103,46,97,98,97,110,46,97,46,109) + "@" + String.fromCharCode(103,109,97,105,108,46,99,111,109) + "?subject=" + subject + "&body=" + body;
 });
+
+
+// Uiverse clock card: show the visitor's real local time and date.
+const liveTime = document.querySelector("#soLiveTime");
+const livePeriod = document.querySelector("#soLivePeriod");
+const liveDate = document.querySelector("#soLiveDate");
+if (liveTime && livePeriod && liveDate) {
+  const timeFormatter = new Intl.DateTimeFormat(undefined, {
+    hour: "2-digit", minute: "2-digit", hour12: true
+  });
+  const dateFormatter = new Intl.DateTimeFormat(undefined, {
+    weekday: "long", month: "long", day: "numeric"
+  });
+  const updateLocalClock = () => {
+    const now = new Date();
+    const parts = timeFormatter.formatToParts(now);
+    liveTime.textContent = parts
+      .filter(part => part.type === "hour" || part.type === "minute" || part.type === "literal")
+      .map(part => part.value).join("").trim();
+    livePeriod.textContent = parts.find(part => part.type === "dayPeriod")?.value || "";
+    liveDate.textContent = dateFormatter.format(now);
+  };
+  updateLocalClock();
+  window.setInterval(updateLocalClock, 15000);
+}
