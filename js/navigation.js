@@ -125,6 +125,10 @@ if (isPortfolio) {
       <nav aria-label="Portfolio sections">
         <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
       </nav>
+      <div class="so-drawer-tools">
+        <button class="so-drawer-theme" type="button" data-theme-toggle><span aria-hidden="true">☼</span> Toggle light / dark</button>
+        <a class="so-drawer-login" href="./auth.html" id="soDrawerAccount">Log in / Create account</a>
+      </div>
     </aside>`;
   document.body.append(drawer);
   const close = drawer.querySelector(".so-portfolio-drawer-close");
@@ -136,6 +140,46 @@ if (isPortfolio) {
   };
   menu?.addEventListener("click", () => setOpen(!drawer.classList.contains("is-open")));
   close.addEventListener("click", () => setOpen(false));
+
+  // Theme controls use the shared preferences system so the choice persists across sign-in.
+  const themeButtons = [...document.querySelectorAll("[data-theme-toggle]")];
+  const syncThemeButtons = () => themeButtons.forEach(button => {
+    const light = document.body.classList.contains("light");
+    button.setAttribute("aria-pressed", String(light));
+    const label = light ? "Switch to dark mode" : "Switch to light mode";
+    button.setAttribute("aria-label", label);
+    const labelNode = button.querySelector("[data-theme-label]");
+    if (labelNode) labelNode.textContent = label;
+    else if (button.classList.contains("so-drawer-theme")) button.lastChild.textContent = " " + label;
+    else button.title = label;
+  });
+  themeButtons.forEach(button => button.addEventListener("click", () => {
+    const next = document.body.classList.contains("light") ? "dark" : "light";
+    document.dispatchEvent(new CustomEvent("spaceova:preferences-change", { detail: { theme: next } }));
+    syncThemeButtons();
+  }));
+  const themeObserver = new MutationObserver(syncThemeButtons);
+  themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  syncThemeButtons();
+
+  const headerAccount = document.querySelector("#soHeaderAccount");
+  const drawerAccount = document.querySelector("#soDrawerAccount");
+  const paintAccount = user => {
+    const label = user ? (user.user_metadata?.display_name || user.user_metadata?.full_name || user.email?.split("@")[0] || "My account") : "Log in";
+    if (headerAccount) {
+      headerAccount.href = user ? "./profile.html" : "./auth.html";
+      const textNode = headerAccount.querySelector("#soHeaderAccountLabel");
+      if (textNode) textNode.textContent = label;
+      const avatar = headerAccount.querySelector(".so-login-avatar");
+      if (avatar) avatar.textContent = user ? label.trim().slice(0,1).toUpperCase() : "↗";
+    }
+    if (drawerAccount) {
+      drawerAccount.href = user ? "./profile.html" : "./auth.html";
+      drawerAccount.textContent = user ? "My account · " + label : "Log in / Create account";
+    }
+  };
+  supabase.auth.getSession().then(({data,error}) => { if (!error) paintAccount(data.session?.user || null); });
+  supabase.auth.onAuthStateChange((_event,session) => paintAccount(session?.user || null));
   drawer.addEventListener("click", event => {
     if (event.target === drawer || event.target.closest("a")) setOpen(false);
   });

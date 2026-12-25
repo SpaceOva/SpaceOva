@@ -275,3 +275,23 @@ body.so-home-page .so-portfolio-footer { color:rgba(255,255,255,.65) !important;
  body.so-home-page .so-stack-grid,body.so-home-page .so-project-grid { grid-template-columns:1fr !important; }
 }
 @media(prefers-reduced-motion:reduce){body.so-home-page *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+
+/* Header + sidebar: 70% transparent glass, deep blur, readable controls. */
+body.so-home-page .site-header.so-portfolio-nav { background:rgba(33,42,61,.30)!important; backdrop-filter:blur(70px) saturate(155%)!important; -webkit-backdrop-filter:blur(70px) saturate(155%)!important; border:1px solid rgba(255,255,255,.24)!important; box-shadow:0 12px 38px rgba(0,0,0,.12)!important; }
+body.so-home-page.light .site-header.so-portfolio-nav { background:rgba(244,247,255,.30)!important; border-color:rgba(255,255,255,.65)!important; }
+.so-header-tools{display:flex;align-items:center;gap:10px;margin-inline-start:12px;flex-shrink:0}
+.so-glass-control,.so-login-link,.so-drawer-theme,.so-drawer-login{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 14px;border:1px solid rgba(255,255,255,.26);border-radius:12px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font:600 12px/1.2 Montserrat,Arial,sans-serif;backdrop-filter:blur(70px) saturate(155%);-webkit-backdrop-filter:blur(70px) saturate(155%);cursor:pointer}
+.so-glass-control{width:40px;padding:0;font-size:20px}.so-login-avatar{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.2);font-weight:800}
+body.so-home-page.light .so-glass-control,body.so-home-page.light .so-login-link{color:#28344a;border-color:rgba(42,57,82,.2);background:rgba(255,255,255,.3)}
+.so-portfolio-drawer{background:rgba(24,34,53,.30)!important;backdrop-filter:blur(70px) saturate(160%)!important;-webkit-backdrop-filter:blur(70px) saturate(160%)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 18px 55px rgba(0,0,0,.24)!important}
+.so-portfolio-drawer-backdrop{background:rgba(5,10,22,.30)!important;backdrop-filter:blur(70px)!important;-webkit-backdrop-filter:blur(70px)!important}
+body.so-home-page.light .so-portfolio-drawer{background:rgba(239,245,255,.30)!important;color:#23314a!important;border-color:rgba(255,255,255,.65)!important}
+body.so-home-page.light .so-portfolio-drawer nav a,body.so-home-page.light .so-portfolio-drawer-brand{color:#24334c!important}
+.so-drawer-tools{display:grid;gap:10px;margin-top:auto;padding:18px 0 4px;border-top:1px solid rgba(255,255,255,.18)}
+.so-drawer-theme,.so-drawer-login{width:100%;justify-content:flex-start;min-height:44px}
+body.so-home-page.light .so-drawer-theme,body.so-home-page.light .so-drawer-login{color:#24334c;border-color:rgba(35,49,74,.18);background:rgba(255,255,255,.32)}
+.so-project-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.so-project-open,.so-project-source{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:700}
+.so-project-open{background:#252c40;color:#fff!important;border:1px solid #252c40}.so-project-source{background:transparent;color:#252c40!important;border:1px solid #d9dee8}
+@media(max-width:760px){.so-header-tools{gap:6px;margin-inline-start:auto}.so-glass-control{width:36px;min-height:36px}.so-login-link{min-height:36px;padding:0 9px;font-size:10px}.so-portfolio-drawer{backdrop-filter:blur(70px) saturate(160%)!important;-webkit-backdrop-filter:blur(70px) saturate(160%)!important}}
