@@ -161,6 +161,13 @@ function applyTheme(theme) {
   const selected = theme === "dark" ? "dark" : "light";
   document.body.classList.toggle("light", selected === "light");
   document.documentElement.dataset.theme = selected;
+  document.body.dataset.theme = selected;
+  document.querySelectorAll("[data-theme-toggle]").forEach(button => {
+    button.setAttribute("aria-pressed", String(selected === "light"));
+    const label = selected === "light" ? "Switch to dark mode" : "Switch to light mode";
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  });
   const toggle = document.getElementById("themeToggle");
   if (toggle) {
     toggle.checked = selected === "light";
