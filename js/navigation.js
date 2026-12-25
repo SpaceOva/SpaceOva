@@ -268,18 +268,7 @@ soPageLoader.id = "soPageLoader";
 soPageLoader.setAttribute("role", "status");
 soPageLoader.setAttribute("aria-label", "Loading SpaceOva");
 soPageLoader.innerHTML = `
-  <div class="so-scrolling-loader" aria-hidden="true">
-    <div class="so-loader-text"><span>Loading</span></div>
-    <div class="so-loader-text"><span>Loading</span></div>
-    <div class="so-loader-text"><span>Loading</span></div>
-    <div class="so-loader-text"><span>Loading</span></div>
-    <div class="so-loader-text"><span>Loading</span></div>
-    <div class="so-loader-text"><span>Loading</span></div>
-    <div class="so-loader-text"><span>Loading</span></div>
-    <div class="so-loader-text"><span>Loading</span></div>
-    <div class="so-loader-text"><span>Loading</span></div>
-    <div class="so-loader-line"></div>
-  </div>`;
+  <div class="so-loader-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>`;
 document.body.append(soPageLoader);
 let soLoaderActive = true;
 const hideSoPageLoader = () => {
