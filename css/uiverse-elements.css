@@ -96,3 +96,48 @@ body.so-home-page.light .so-uiverse-switch[aria-pressed=true]{background:#183153
 body.so-home-page.light .so-time-card{box-shadow:0 14px 36px rgba(45,57,91,.16),0 0 28px rgba(105,125,255,.08)}
 @media(max-width:800px){.so-home-page .so-time-card{width:min(260px,100%);margin:22px auto 0}.so-home-page .so-project-grid-single{grid-template-columns:minmax(0,1fr)}.so-home-page .so-project-grid-single>.so-project-card{grid-column:1}}
 @media(prefers-reduced-motion:reduce){.so-home-page .so-time-card,.so-home-page .so-time-moon{transition:none!important}}
+
+
+/* From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/thin-lionfish-5
+MIT License, Copyright (c) adamgiebl (Adam Giebl) */
+/* Adapted for SpaceOva's initial page loader; all selectors and keyframes are scoped. */
+.so-page-loader{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:#070b18;opacity:1;visibility:visible;transition:opacity .38s ease,visibility .38s ease}
+.so-page-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.so-loader-dots{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:100%}
+.so-loader-dots span{width:14px;height:14px;border-radius:50%;background:#b3d4fc;animation:so-loader-pulse 1.5s infinite ease-in-out}
+.so-loader-dots span:nth-child(1){animation-delay:-.3s}
+.so-loader-dots span:nth-child(2){animation-delay:-.1s}
+.so-loader-dots span:nth-child(3){animation-delay:.1s}
+@keyframes so-loader-pulse{0%{transform:scale(.8);background:#b3d4fc;box-shadow:0 0 0 0 rgba(178,212,252,.7)}50%{transform:scale(1.2);background:#6793fb;box-shadow:0 0 0 10px rgba(178,212,252,0)}100%{transform:scale(.8);background:#b3d4fc;box-shadow:0 0 0 0 rgba(178,212,252,.7)}}
+
+/* Breadcrumb trail for the single-page portfolio. */
+.so-breadcrumbs{width:min(1120px,calc(100% - 40px));margin:10px auto 0;padding:0 2px}
+.so-breadcrumbs ol{display:flex;align-items:center;gap:9px;margin:0;padding:0;list-style:none;color:var(--portfolio-muted,#9ba8c5);font-size:10px;font-weight:600;letter-spacing:.04em}
+.so-breadcrumbs li+li:before{content:"/";margin-inline-end:9px;color:rgba(145,174,235,.48)}
+.so-breadcrumbs a{color:inherit;text-decoration:none;transition:color .2s ease}
+.so-breadcrumbs a:hover{color:#8b9dff}
+.so-breadcrumbs [aria-current=page]{color:var(--portfolio-text,#f5f7ff)}
+.so-breadcrumbs [aria-current=page] span{display:inline-block;max-width:min(48vw,260px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+
+/* Uiverse notification/toast styling adapted to the existing live-region component. */
+.so-global-toast{position:fixed;z-index:2500;left:50%;bottom:24px;display:flex;align-items:center;gap:11px;width:max-content;max-width:calc(100vw - 28px);padding:13px 17px;border:1px solid rgba(139,112,255,.28);border-radius:14px;background:linear-gradient(135deg,rgba(13,22,43,.96),rgba(25,28,57,.96));color:#f5f7ff;box-shadow:0 14px 42px rgba(0,0,0,.3),0 0 24px rgba(139,112,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:12px;line-height:1.5;text-align:center;opacity:0;visibility:hidden;transform:translate(-50%,14px);transition:opacity .22s ease,transform .22s ease,visibility .22s ease;pointer-events:none}
+.so-global-toast:before{content:"";flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#8eaaff;box-shadow:0 0 12px rgba(142,170,255,.8)}
+.so-global-toast.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+body.so-home-page.light .so-global-toast{background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(239,242,255,.97));color:#1b2540;border-color:rgba(91,107,150,.22);box-shadow:0 14px 42px rgba(45,57,91,.16),0 0 24px rgba(139,112,255,.1)}
+body.so-home-page.light .so-global-toast:before{background:#557fe0;box-shadow:0 0 10px rgba(85,127,224,.45)}
+
+/* From Uiverse.io by Jerome-W-90 - https://uiverse.io/Jerome-W-90/shy-jellyfish-2
+MIT License, Copyright (c) havardob - https://codepen.io/havardob/pen/mdPoYmY, Jerome-W-90 (Jérôme) */
+/* Reserved, scoped modal/upload component styles. The live waitlist keeps its accessible native dialog. */
+.so-uiverse-upload-modal{width:min(90%,500px);margin:auto;border:1px solid rgba(145,174,235,.22);border-radius:18px;background:linear-gradient(145deg,rgba(14,23,44,.98),rgba(24,23,49,.98));color:#f5f7ff;box-shadow:0 24px 80px rgba(0,0,0,.38);backdrop-filter:blur(22px)}
+.so-uiverse-upload-modal .so-upload-modal-header,.so-uiverse-upload-modal .so-upload-modal-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px}
+.so-uiverse-upload-modal .so-upload-modal-body{padding:10px 22px 20px}
+.so-uiverse-upload-modal .so-upload-area{width:100%;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;border:1px dashed rgba(145,174,235,.5);border-radius:14px;background:rgba(255,255,255,.035);color:#dce6ff;text-align:center;cursor:pointer;transition:border-color .25s,background .25s}
+.so-uiverse-upload-modal .so-upload-area:hover,.so-uiverse-upload-modal .so-upload-area:focus-visible{border-color:#8b7cff;background:rgba(139,124,255,.08)}
+.so-uiverse-upload-modal .so-upload-area:focus-visible{outline:3px solid rgba(139,124,255,.45);outline-offset:3px}
+.so-uiverse-upload-modal .so-upload-modal-footer button{min-height:38px;padding:8px 14px;border:1px solid rgba(145,174,235,.24);border-radius:10px;background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer}
+.so-uiverse-upload-modal .so-upload-modal-footer .so-upload-primary{border-color:#765fe8;background:#765fe8;color:#fff}
+body.so-home-page.light .so-uiverse-upload-modal{background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(239,242,255,.99));color:#1b2540;border-color:rgba(91,107,150,.2)}
+body.so-home-page.light .so-uiverse-upload-modal .so-upload-area{color:#45516c;background:rgba(68,85,130,.035);border-color:rgba(68,85,130,.3)}
+@media(max-width:520px){.so-breadcrumbs{width:calc(100% - 42px);margin-top:8px}.so-global-toast{bottom:16px;padding:11px 14px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.so-page-loader,.so-loader-dots span,.so-global-toast{transition:none!important;animation:none!important}}
