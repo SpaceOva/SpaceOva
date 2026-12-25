@@ -49,3 +49,50 @@ body.so-home-page.light #soFeedbackComment{background:rgba(255,255,255,.75);colo
 @keyframes so-face-shake{30%{transform:rotateX(-14deg) rotateY(10deg) translateZ(8px)}60%{transform:rotateX(10deg) rotateY(-8deg) translateZ(8px)}100%{transform:none}}
 @media(max-width:520px){.so-uiverse-project-visual{height:122px}.so-uiverse-glass{width:96px;height:104px;margin-inline:-23px}.so-feedback-form{padding:18px 12px}.so-feedback-fieldset{gap:clamp(5px,2.4vw,12px)}.so-feedback-face small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.so-uiverse-project-visual *,.so-uiverse-switch *,.so-feedback-face *{animation:none!important;transition:none!important}}
+
+
+/* From Uiverse.io by akshat-patel28 - https://uiverse.io/akshat-patel28/light-otter-66
+MIT License, Copyright (c) akshat-patel28 (Akshat Patel) */
+/* Adapted as a live local clock; all selectors are SpaceOva-scoped. */
+.so-home-page .so-time-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;width:min(280px,100%);min-height:112px;margin-top:24px;padding:16px 18px;overflow:hidden;border:1px solid rgba(177,190,255,.18);border-radius:15px;background:linear-gradient(115deg,rgba(20,30,48,.96),rgba(36,59,85,.92));color:#fff;box-shadow:0 14px 36px rgba(0,0,0,.22),0 0 28px rgba(105,125,255,.10);transition:transform .3s ease,box-shadow .3s ease}
+.so-home-page .so-time-card:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(0,0,0,.28),0 0 34px rgba(139,112,255,.16)}
+.so-home-page .so-time-card-label{color:#b8b0ff;font-size:9px;font-weight:800;letter-spacing:.16em}
+.so-home-page .so-time-value{display:flex;align-items:baseline;gap:7px;margin:6px 0 0;color:#fff;font:700 34px/1.05 "Space Grotesk",sans-serif;letter-spacing:-.05em}
+.so-home-page .so-time-value span{color:#b8c8e8;font:600 11px/1 Inter,sans-serif;letter-spacing:.06em}
+.so-home-page .so-time-date{margin:7px 0 0;color:rgba(238,243,255,.72);font-size:10px}
+.so-home-page .so-time-moon{position:absolute;top:14px;right:15px;width:19px;height:19px;fill:#c4b7ff;transition:transform .3s ease}
+.so-home-page .so-time-card:hover .so-time-moon{transform:rotate(-18deg) scale(1.12)}
+.so-home-page .so-project-grid-single{grid-template-columns:repeat(3,minmax(0,1fr))}
+.so-home-page .so-project-grid-single>.so-project-card{grid-column:2;width:100%;min-width:0}
+.so-home-page .so-project-details{margin-top:18px;border-top:1px solid var(--portfolio-line);padding-top:13px}
+.so-home-page .so-project-details summary{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--portfolio-blue);font-size:12px;font-weight:700;cursor:pointer;list-style:none}
+.so-home-page .so-project-details summary::-webkit-details-marker{display:none}
+.so-home-page .so-project-details-body{padding-top:8px}
+.so-home-page .so-project-details-body p{margin:8px 0;color:var(--portfolio-muted);font-size:12px;line-height:1.8}
+
+/* One theme source: the shared preferences module sets body.light and html[data-theme]. */
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+body.so-home-page.light{--portfolio-bg:#eef2fb;--portfolio-surface:rgba(255,255,255,.82);--portfolio-surface-strong:#fff;--portfolio-text:#1b2540;--portfolio-muted:#596783;--portfolio-line:rgba(68,85,130,.18);--portfolio-shadow:0 24px 70px rgba(45,57,91,.12);color-scheme:light;color:var(--portfolio-text);background:radial-gradient(ellipse at 82% 7%,rgba(104,125,210,.18),transparent 32%),radial-gradient(ellipse at 12% 62%,rgba(105,79,190,.10),transparent 35%),var(--portfolio-bg)}
+body.so-home-page.light::before{opacity:.62}
+body.so-home-page.light .site-header{background:rgba(255,255,255,.72);border-color:rgba(91,107,150,.18);box-shadow:0 12px 38px rgba(45,57,91,.10)}
+body.so-home-page.light .so-nav-brand span{color:#1b2540}
+body.so-home-page.light .so-main-nav a{color:#45516c}
+body.so-home-page.light .so-home-frame{background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(235,240,252,.92) 58%,rgba(240,235,255,.9));border-color:rgba(91,107,150,.2)}
+body.so-home-page.light .so-home-frame::before{background:radial-gradient(circle at 82% 50%,rgba(139,112,255,.10),transparent 32%),radial-gradient(circle at 8% 4%,rgba(98,168,255,.13),transparent 30%)}
+body.so-home-page.light .so-home-copy h1,body.so-home-page.light .so-content-section h2{color:#1b2540}
+body.so-home-page.light .so-home-role{color:#354361}
+body.so-home-page.light .so-home-description,body.so-home-page.light .so-section-intro,body.so-home-page.light .so-about-copy,body.so-home-page.light .so-project-card p,body.so-home-page.light .so-project-card li{color:#596783}
+body.so-home-page.light .so-home-secondary{color:#43516f!important}
+body.so-home-page.light .so-home-social :is(a,button){color:#45516c;background:rgba(255,255,255,.62);border-color:rgba(91,107,150,.2)}
+body.so-home-page.light .so-content-section{background:rgba(255,255,255,.72);border-color:rgba(91,107,150,.14)}
+body.so-home-page.light .so-stack-card,body.so-home-page.light .so-project-card{background:rgba(255,255,255,.86);border-color:rgba(91,107,150,.18);box-shadow:0 12px 30px rgba(45,57,91,.07);color:#45516c}
+body.so-home-page.light .so-stack-card h3,body.so-home-page.light .so-project-card h3,body.so-home-page.light .so-project-card h4{color:#1b2540}
+body.so-home-page.light .so-project-details{border-color:rgba(68,85,130,.18)}
+body.so-home-page.light .so-project-details-body p{color:#596783}
+body.so-home-page.light .so-portfolio-footer{color:#64708a}
+body.so-home-page.light .so-uiverse-switch{background:#73c0fc!important}
+body.so-home-page.light .so-uiverse-switch[aria-pressed=true]{background:#183153!important}
+body.so-home-page.light .so-time-card{box-shadow:0 14px 36px rgba(45,57,91,.16),0 0 28px rgba(105,125,255,.08)}
+@media(max-width:800px){.so-home-page .so-time-card{width:min(260px,100%);margin:22px auto 0}.so-home-page .so-project-grid-single{grid-template-columns:minmax(0,1fr)}.so-home-page .so-project-grid-single>.so-project-card{grid-column:1}}
+@media(prefers-reduced-motion:reduce){.so-home-page .so-time-card,.so-home-page .so-time-moon{transition:none!important}}
