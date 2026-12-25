@@ -307,3 +307,83 @@ if (canUseSpotlight) {
     });
   }, { passive: true });
 }
+
+
+// SpaceOva progressive interactions: reading progress, subtle parallax, swipe-ready cards and back-to-top.
+(() => {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Reading progress is generated once and updates in a single animation frame.
+  if (!document.querySelector(".so-reading-progress")) {
+    const progress = document.createElement("div");
+    progress.className = "so-reading-progress";
+    progress.setAttribute("role", "progressbar");
+    progress.setAttribute("aria-label", "Page reading progress");
+    progress.setAttribute("aria-valuemin", "0");
+    progress.setAttribute("aria-valuemax", "100");
+    progress.setAttribute("aria-valuenow", "0");
+    progress.innerHTML = "<span></span>";
+    document.body.prepend(progress);
+    const fill = progress.firstElementChild;
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const value = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+      fill.style.transform = "scaleX(" + value / 100 + ")";
+      progress.setAttribute("aria-valuenow", String(Math.round(value)));
+    };
+    window.addEventListener("scroll", () => {
+      if (!queued) { queued = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+  }
+
+  // Gentle scroll parallax on the hero frame only; never runs with reduced motion.
+  const hero = document.querySelector(".so-home-frame");
+  if (hero && !reducedMotion) {
+    let queued = false;
+    const updateParallax = () => {
+      queued = false;
+      const rect = hero.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < window.innerHeight) {
+        const shift = Math.max(-24, Math.min(24, -rect.top * 0.035));
+        hero.style.setProperty("--so-parallax-y", shift + "px");
+      }
+    };
+    window.addEventListener("scroll", () => {
+      if (!queued) { queued = true; window.requestAnimationFrame(updateParallax); }
+    }, { passive: true });
+    updateParallax();
+  }
+
+  // Keep cards as a grid until there are multiple real cards; then enable touch swipe on phones.
+  document.querySelectorAll(".so-project-grid").forEach((grid) => {
+    if (grid.children.length > 1) {
+      grid.classList.add("so-swipe-ready");
+      grid.setAttribute("aria-label", "Swipeable project cards");
+    }
+  });
+
+  // A compact back-to-top control is created only if the page has no existing one.
+  if (!document.querySelector("[data-so-back-to-top]")) {
+    const top = document.createElement("button");
+    top.type = "button";
+    top.className = "so-back-to-top";
+    top.setAttribute("data-so-back-to-top", "");
+    top.setAttribute("aria-label", "Back to top");
+    top.title = "Back to top";
+    top.textContent = "↑";
+    top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }));
+    document.body.append(top);
+    const sync = () => top.classList.toggle("is-visible", window.scrollY > 360);
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
+  }
+
+  // Existing title attributes provide lightweight native tooltips; ensure icon-only controls have labels.
+  document.querySelectorAll(".so-home-page button[title], .so-home-page a[title]").forEach((el) => {
+    if (!el.getAttribute("aria-label") && !el.textContent.trim()) el.setAttribute("aria-label", el.title);
+  });
+})();
