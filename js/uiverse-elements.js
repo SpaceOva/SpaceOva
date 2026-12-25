@@ -37,3 +37,35 @@ if (liveTime && livePeriod && liveDate) {
   updateLocalClock();
   window.setInterval(updateLocalClock, 15000);
 }
+
+
+// Uiverse loader: reveal the page as soon as the document is ready.
+const pageLoader = document.querySelector("#soPageLoader");
+if (pageLoader) {
+  const hidePageLoader = () => {
+    pageLoader.classList.add("is-hidden");
+    window.setTimeout(() => pageLoader.remove(), 450);
+  };
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    window.requestAnimationFrame(hidePageLoader);
+  } else {
+    document.addEventListener("DOMContentLoaded", hidePageLoader, { once: true });
+  }
+}
+
+// Keep the breadcrumb's current item in sync with the visible portfolio section.
+const breadcrumbCurrent = document.querySelector("#soBreadcrumbCurrent");
+const breadcrumbSections = [...document.querySelectorAll(".so-home-main > section[id]")];
+if (breadcrumbCurrent && "IntersectionObserver" in window) {
+  const breadcrumbNames = {
+    home: "Home", about: "About", stack: "Tech Stack",
+    achievements: "Achievements", projects: "Projects",
+    "site-feedback": "Feedback", contact: "Contact"
+  };
+  const breadcrumbObserver = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting)
+      .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (visible) breadcrumbCurrent.textContent = breadcrumbNames[visible.target.id] || "Home";
+  }, { rootMargin: "-25% 0px -60% 0px", threshold: [0, .15, .35, .6] });
+  breadcrumbSections.forEach(section => breadcrumbObserver.observe(section));
+}
