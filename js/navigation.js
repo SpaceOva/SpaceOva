@@ -1,5 +1,5 @@
 import { supabase } from "./supabase-client.js";
-import { initPreferences } from "./preferences.js?v=20261223-preserve-theme";
+import { initPreferences } from "./preferences.js?v=20261225-theme-sync";
 if(!document.querySelector("#spaceova-design-system")){const l=document.createElement("link");l.id="spaceova-design-system";l.rel="stylesheet";l.href="./css/design-system.css?v=20261223-rebuild1";document.head.append(l)}
 
 const current = location.pathname.split("/").pop() || "index.html";
