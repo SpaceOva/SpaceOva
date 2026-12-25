@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="./css/editorial-home.css?v=20261224-achievements">
   <link rel="stylesheet" href="./css/portfolio-launch.css?v=20261224-achievements">
   <link rel="stylesheet" href="./css/reference-redesign.css?v=20261225-v1">
+  <link rel="stylesheet" href="./css/uiverse-elements.css?v=20261225-v1">
 
   <script type="application/ld+json">
   {
@@ -91,7 +92,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="so-header-tools">
-      <button class="so-glass-control" type="button" data-theme-toggle aria-label="Toggle light and dark mode" title="Toggle theme"><span aria-hidden="true">☼</span></button>
+      <button class="so-glass-control so-uiverse-switch" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Toggle theme"><span class="so-switch-sun" aria-hidden="true">☀</span><span class="so-switch-moon" aria-hidden="true">☾</span><span class="so-switch-knob" aria-hidden="true"></span></button>
       <a class="so-login-link" href="./auth.html" id="soHeaderAccount"><span class="so-login-avatar" aria-hidden="true">↗</span><span id="soHeaderAccountLabel">Log in</span></a>
     </div>
   </header>
@@ -203,6 +204,11 @@
       <div class="so-project-grid">
         <article class="so-project-card so-project-featured">
           <div class="so-project-topline"><span>01 / FIRST COMPLETED PROJECT</span><span class="so-project-status">Built</span></div>
+          <div class="so-uiverse-project-visual" aria-hidden="true">
+  <div class="so-uiverse-glass" data-text="Github" style="--r:-15deg"><svg viewBox="0 0 24 24"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.64-1.24-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.62 1.22 3.26.93.1-.72.4-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.29-2.62 5.24-5.11 5.51.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg></div>
+  <div class="so-uiverse-glass" data-text="Code" style="--r:5deg"><svg viewBox="0 0 24 24"><path d="m8.5 5-7 7 7 7M15.5 5l7 7-7 7M14 3l-4 18"/></svg></div>
+  <div class="so-uiverse-glass" data-text="Explore" style="--r:25deg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.4 5.2-5.2 2.4 2.4-5.2 5.2-2.4Z"/></svg></div>
+</div>
           <h3>Egypt's Landmarks</h3>
           <h4>Discover the History and Beauty of Egypt</h4>
           <p>A bilingual destination website introducing Egypt's historical and touristic landmarks through organized content, photography, and a visual journey across the country.</p>
@@ -222,6 +228,11 @@
 
         <article class="so-project-card">
           <div class="so-project-topline"><span>02 / CURRENT PROJECT</span><span class="so-project-status is-planned">In development</span></div>
+          <div class="so-uiverse-project-visual" aria-hidden="true">
+  <div class="so-uiverse-glass" data-text="Github" style="--r:-15deg"><svg viewBox="0 0 24 24"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.64-1.24-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.62 1.22 3.26.93.1-.72.4-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.29-2.62 5.24-5.11 5.51.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg></div>
+  <div class="so-uiverse-glass" data-text="Code" style="--r:5deg"><svg viewBox="0 0 24 24"><path d="m8.5 5-7 7 7 7M15.5 5l7 7-7 7M14 3l-4 18"/></svg></div>
+  <div class="so-uiverse-glass" data-text="Explore" style="--r:25deg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.4 5.2-5.2 2.4 2.4-5.2 5.2-2.4Z"/></svg></div>
+</div>
           <h3>SpaceOva</h3>
           <h4>A Digital Space for Ideas, Projects, and Collaboration</h4>
           <p>My current project: an evolving digital ecosystem bringing personal workspaces, projects, creative tools, and community experiences into one connected space.</p>
@@ -236,7 +247,26 @@
       </div>
     </section>
 
-    <section class="so-content-section so-contact-section so-reveal" id="contact" aria-labelledby="contactTitle">
+    <section class="so-content-section so-feedback-section so-reveal" id="site-feedback" aria-labelledby="siteFeedbackTitle">
+  <p class="so-section-kicker">YOUR VOICE MATTERS</p>
+  <h2 id="siteFeedbackTitle">How was your <span>experience?</span></h2>
+  <p class="so-section-intro">Choose the face that best describes your experience on SpaceOva.</p>
+  <form class="so-feedback-form" id="soFeedbackForm">
+    <fieldset class="so-feedback-fieldset"><legend class="so-visually-hidden">Rate your experience from very bad to excellent</legend>
+      <label class="so-feedback-face" title="Very bad"><input type="radio" name="site-rating" value="1" required><span class="so-face" aria-hidden="true"><i></i><i></i><b></b></span><small>Very bad</small></label>
+      <label class="so-feedback-face" title="Bad"><input type="radio" name="site-rating" value="2"><span class="so-face" aria-hidden="true"><i></i><i></i><b></b></span><small>Bad</small></label>
+      <label class="so-feedback-face" title="Okay"><input type="radio" name="site-rating" value="3"><span class="so-face" aria-hidden="true"><i></i><i></i><b></b></span><small>Okay</small></label>
+      <label class="so-feedback-face" title="Good"><input type="radio" name="site-rating" value="4"><span class="so-face" aria-hidden="true"><i></i><i></i><b></b></span><small>Good</small></label>
+      <label class="so-feedback-face" title="Excellent"><input type="radio" name="site-rating" value="5"><span class="so-face" aria-hidden="true"><i></i><i></i><b></b></span><small>Excellent</small></label>
+    </fieldset>
+    <label class="so-feedback-comment-label" for="soFeedbackComment">Anything we can improve? <span>(optional)</span></label>
+    <textarea id="soFeedbackComment" maxlength="500" rows="3" placeholder="Share a quick thought..."></textarea>
+    <button class="so-home-primary" type="submit">Send feedback <span aria-hidden="true">↗</span></button>
+    <p class="so-feedback-status" id="soFeedbackStatus" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+  <section class="so-content-section so-contact-section so-reveal" id="contact" aria-labelledby="contactTitle">
       <p class="so-section-kicker">LET'S CONNECT</p>
       <h2 id="contactTitle">Have an idea in <span>mind?</span></h2>
       <p class="so-section-intro">For collaborations, opportunities, or a good conversation about technology, I'd love to hear from you.</p>
@@ -287,6 +317,7 @@
 
   <script type="module" src="./js/navigation.js?v=20261224-achievements"></script>
   <script type="module" src="./js/portfolio-launch.js?v=20261224-achievements"></script>
+  <script type="module" src="./js/uiverse-elements.js?v=20261225-v1"></script>
 
   <script>
     (() => {
