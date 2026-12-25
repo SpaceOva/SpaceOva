@@ -204,7 +204,7 @@ utilityRoot.innerHTML = `
 <button class="so-float-btn so-ai-launch so-help-tooltip" id="soAiLaunch" type="button" aria-label="Open SpaceOva AI Assistant" title="Ask SpaceOva AI" aria-describedby="soAiTooltip">
 <svg viewBox="0 0 320 512" aria-hidden="true"><path d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 0 0 0 80z"/></svg>
 <span class="so-help-tooltip-text" id="soAiTooltip" role="tooltip">Ask SpaceOva AI</span></button>
-<button class="so-top-btn" id="soBackTop" data-so-back-to-top type="button" aria-label="Back to top" title="Back to top">↑</button>
+
 </div>
 <section class="so-panel so-note-panel" id="soNotePanel" aria-label="Note Bot" hidden>
 <header class="so-panel-head"><div><strong>Note Bot</strong><small>Your quick space for ideas</small></div><button type="button" data-close="soNotePanel" aria-label="Close">×</button></header>
@@ -251,10 +251,7 @@ if(/contact|تواصل/.test(q))return "You can reach the creator through the Co
 if(/help|مساعدة/.test(q))return "I can explain navigation, Note Bot, Tools, Projects, and the profile. Try asking: How do I save a note?";
 return "I can currently help with SpaceOva website guidance, Note Bot, Tools, Projects, and profile navigation. The full generative AI engine is not connected yet, so I don't want to pretend this preview can answer anything.";};
 document.getElementById("soChatForm").addEventListener("submit",event=>{event.preventDefault();const input=document.getElementById("soChatInput"),message=input.value.trim();if(!message)return;addChatMessage(message,"user");input.value="";setTimeout(()=>addChatMessage(getAssistantReply(message),"bot"),180);});
-const topButton=document.getElementById("soBackTop");
-const updateTopButton=()=>topButton.classList.toggle("visible",window.scrollY>320);
-window.addEventListener("scroll",updateTopButton,{passive:true});updateTopButton();
-topButton.addEventListener("click",()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+
 
 
 /* From Uiverse.io by andrew-manzyk - https://uiverse.io/andrew-manzyk/unlucky-mouse-21
