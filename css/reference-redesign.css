@@ -114,3 +114,26 @@ body.so-home-page.light .so-login-link {
   background:rgba(255,255,255,.12)!important;
 }
 body.so-home-page .so-project-grid-single>.so-project-card { grid-column:1!important; }
+
+/* Mobile highlights use native horizontal swipe with clear snap points. */
+@media(max-width:760px) {
+  body.so-home-page .so-reference-highlights {
+    display:flex!important;
+    overflow-x:auto;
+    overscroll-behavior-inline:contain;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding:34px 14px 18px!important;
+  }
+  body.so-home-page .so-reference-highlights::-webkit-scrollbar { display:none; }
+  body.so-home-page .so-reference-feature {
+    flex:0 0 min(84vw,340px);
+    min-height:94px!important;
+    scroll-snap-align:center;
+    border-right:1px solid #eceef2!important;
+    border-bottom:0!important;
+    border-radius:10px!important;
+    background:#fff!important;
+  }
+}
