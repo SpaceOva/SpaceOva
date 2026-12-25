@@ -112,6 +112,8 @@ if (header && !isPortfolio) {
 
 
 if (isPortfolio) {
+  // The portfolio uses the same persisted theme preferences as the rest of SpaceOva.
+  initPreferences({ supabase });
   const menu = document.querySelector(".so-nav-toggle");
   const drawer = document.createElement("div");
   drawer.className = "so-portfolio-drawer-backdrop";
