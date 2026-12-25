@@ -1,0 +1,73 @@
+name: Publish Egypt Landmarks project
+
+on:
+  push:
+    paths:
+      - "incoming/Egypt-Landmarks.part-*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Assemble and validate project archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          parts=(incoming/Egypt-Landmarks.part-*)
+          if [ "${#parts[@]}" -eq 0 ]; then
+            echo "No archive parts found in incoming/." >&2
+            exit 1
+          fi
+          cat "${parts[@]}" > /tmp/egypt-landmarks.zip
+          unzip -t /tmp/egypt-landmarks.zip
+          if [ -e projects/egypt-landmarks ]; then
+            echo "projects/egypt-landmarks already exists; refusing to overwrite it." >&2
+            exit 1
+          fi
+
+      - name: Extract project without changing its internal paths
+        run: |
+          mkdir -p projects
+          unzip -q /tmp/egypt-landmarks.zip -d /tmp/egypt-extract
+          test -f /tmp/egypt-extract/egypt-landmarks/index.html
+          mv /tmp/egypt-extract/egypt-landmarks projects/egypt-landmarks
+          rm -f incoming/Egypt-Landmarks.part-*
+
+      - name: Commit the extracted project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/egypt-landmarks incoming
+          git commit -m "Publish Egypt Landmarks project"
+          git push origin HEAD:main
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload complete website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
